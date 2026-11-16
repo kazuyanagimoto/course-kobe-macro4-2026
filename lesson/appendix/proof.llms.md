@@ -361,7 +361,25 @@ Stone-Geary 型 \\F\_{ij} = Z\_{ij}\left(d_m - D_m\right)^{K_m}\left(d_f - D_f\r
 
 4.  \\\underline{\delta} = \min\left\\u' - u, v' - v\right\\\\, \\\bar{\delta} = \max\left\\u' - u, v' - v\right\\\\ とおくと, \\\left(u + \underline{\delta}, v + \underline{\delta}\right) \leq \left(u', v'\right) \leq \left(u + \bar{\delta}, v + \bar{\delta}\right)\\ である. (2) と (3) から \\ D\_{xy}\left(u, v\right) + \underline{\delta} \leq D\_{xy}\left(u', v'\right) \leq D\_{xy}\left(u, v\right) + \bar{\delta} \\ が成り立つ. \\\left(u', v'\right) \to \left(u, v\right)\\ のとき \\\underline{\delta}, \bar{\delta} \to 0\\ なので, \\D\_{xy}\\ は連続である.
 
-### A.6.2 [定理 thm-type-payoffs](#thm-type-payoffs) の証明
+### A.6.2 [命題 prp-tu-duality](#prp-tu-duality) の証明
+
+*証明*. 主問題では \\\mu'\_{ij} \in \left\[0, 1\right\]\\ を \\i\\ と \\j\\ がマッチする確率と読み, 残りの確率は独身とする (制約行列が全ユニモジュラなので, 端点解は \\\left\\0, 1\right\\\\ に値をとる).
+
+Step1 (弱双対性): 主問題の任意の実行可能解 \\\mu'\\ と双対問題の任意の実行可能解 \\\left(u, v\right)\\ に対して, \\ \sum\_{i, j} \mu'\_{ij} \Phi\_{ij} \leq \sum\_{i, j} \mu'\_{ij} \left(u_i + v_j\right) \leq \sum_i u_i + \sum_j v_j. \\ 第1の不等式は双対制約 \\u_i + v_j \geq \Phi\_{ij}\\, 第2の不等式は実行可能性と \\u, v \geq 0\\ による.
+
+Step2 (安定 \\\Rightarrow\\ 最適): \\\left(\mu, u, v\right)\\ が安定なら, [式 eq-tu-stability](#eq-tu-stability) より \\\left(u, v\right)\\ は双対問題の実行可能解である. マッチした組では \\u_i + v_j = \Phi\_{ij}\\, 独身者の利得は \\0\\ なので, Step1 の2つの不等式がともに等号で成り立ち, \\ \sum\_{i, j} \mu\_{ij} \Phi\_{ij} = \sum_i u_i + \sum_j v_j. \\ 弱双対性より, 左辺の値はどの実行可能な \\\mu'\\ でも超えられず, 右辺の値はどの実行可能な \\\left(u', v'\right)\\ でも下回れない. よって \\\mu\\ は主問題の解, \\\left(u, v\right)\\ は双対問題の解である.
+
+Step3 (最適 \\\Rightarrow\\ 安定): \\\mu\\ を主問題の解とする. 線形計画の双対定理より, 双対問題の解 \\\left(u, v\right)\\ が存在して両問題の値が一致する. 値の一致を書き直すと \\ \sum\_{i, j} \mu\_{ij} \left(u_i + v_j - \Phi\_{ij}\right) + \sum_i \left(1 - \sum_j \mu\_{ij}\right) u_i + \sum_j \left(1 - \sum_i \mu\_{ij}\right) v_j = 0 \\ となり, 各項は双対制約と実行可能性より非負である. よってすべての項がゼロ, すなわちマッチした組では \\u_i + v_j = \Phi\_{ij}\\, 独身者の利得はゼロであり, \\\left(\mu, u, v\right)\\ は実行可能かつ [式 eq-tu-stability](#eq-tu-stability) を満たす安定マッチングである. 主問題は有界な線形計画なので解を持ち, 安定マッチングの存在も従う.
+
+### A.6.3 [命題 prp-pam](#prp-pam) の証明
+
+*証明*. [命題 prp-tu-duality](#prp-tu-duality) より, 安定マッチングは総余剰を最大化する. \\x \< x'\\ がそれぞれ \\y'\\, \\y\\ (\\y \< y'\\) とマッチしていたとすると, 相手を交換すれば優モジュラ性より総余剰が厳密に増加し, 最大性に矛盾する. よって安定マッチングは PAM であり, タイプの順位同士を組み合わせる配置として一意に定まる. 劣モジュラ性の場合も同様である.
+
+### A.6.4 [命題 prp-share](#prp-share) の証明
+
+*証明*. [式 eq-tu-max](#eq-tu-max) より \\u\left(x\right) = \max_z \left\\ \Phi\left(x, z\right) - v\left(z\right) \right\\\\ であり, 最大は実際の相手 \\z = \varphi\left(x\right)\\ で達成される. 包絡線定理より, 最大値関数の微分は目的関数の \\x\\ に関する偏微分を最適解で評価したものに等しく, [式 eq-envelope](#eq-envelope) を得る. 積分すれば \\u\\ が定数 \\K\\ を除いて定まり, \\v\\ はマッチした組の実行可能性 \\u + v = \Phi\\ から定まる. \\u\\ の定数を \\+K\\ 動かすことは \\v\\ の定数を \\-K\\ 動かすことと表裏である.
+
+### A.6.5 [定理 thm-type-payoffs](#thm-type-payoffs) の証明
 
 Galichon et al. ([2019](#ref-galichon2019)) の付録に従います.
 
@@ -376,24 +394,6 @@ Galichon et al. ([2019](#ref-galichon2019)) の付録に従います.
 \\U\_{xy}\\ の定義から, タイプ \\x\\ の男性 \\i\\ はすべての \\y\\ について \\u_i \geq U\_{xy} + \varepsilon\_{iy}\\ を満たし, 個人合理性から \\u_i \geq \varepsilon\_{i0}\\ である. よって \\u_i \geq \max\_{y \in \mathcal{Y}\_0}\left\\U\_{xy} + \varepsilon\_{iy}\right\\\\ である. この不等号が狭義だとすると, すべての \\y\\ について \\u_i - \varepsilon\_{iy} \> U\_{xy}\\ である. \\D\_{xy}\\ は狭義増加なので, タイプ \\y\\ の任意の女性 \\j\\ について \\ D\_{xy}\left(u_i - \varepsilon\_{iy},\\ v_j - \eta\_{xj}\right) \> D\_{xy}\left(U\_{xy},\\ v_j - \eta\_{xj}\right) \geq D\_{xy}\left(U\_{xy}, V\_{xy}\right) \geq 0 \\ となり, \\i\\ は誰ともマッチできない (マッチしたペアでは等号が必要). すると \\i\\ は独身なので \\u_i = \varepsilon\_{i0}\\ でなければならないが, これは \\u_i \> \varepsilon\_{i0}\\ に矛盾する. したがって \\u_i = \max\_{y \in \mathcal{Y}\_0}\left\\U\_{xy} + \varepsilon\_{iy}\right\\\\ であり, 女性についても同様である.
 
 各人は自分の最大化の解のタイプと組むので, タイプ \\\left(x, y\right)\\ の組の質量は男性側から見て \\\partial G\left(U\right) / \partial U\_{xy}\\, 女性側から見て \\\partial H\left(V\right) / \partial V\_{xy}\\ であり, 両者は一致する. ショックの分布の密度が消えないので, すべての \\\left(x, y\right)\\ でこの質量は正であり, マッチした組では \\u_i - \varepsilon\_{iy} = U\_{xy}\\, \\v_j - \eta\_{xj} = V\_{xy}\\ かつ \\D\_{xy}\left(U\_{xy}, V\_{xy}\right) = 0\\ が成り立つ. よって \\\left(U, V\right)\\ は集計均衡を与える.
-
-### A.6.3 [命題 prp-tu-duality](#prp-tu-duality) の証明
-
-*証明*. 主問題では \\\mu'\_{ij} \in \left\[0, 1\right\]\\ を \\i\\ と \\j\\ がマッチする確率と読み, 残りの確率は独身とする (制約行列が全ユニモジュラなので, 端点解は \\\left\\0, 1\right\\\\ に値をとる).
-
-Step1 (弱双対性): 主問題の任意の実行可能解 \\\mu'\\ と双対問題の任意の実行可能解 \\\left(u, v\right)\\ に対して, \\ \sum\_{i, j} \mu'\_{ij} \Phi\_{ij} \leq \sum\_{i, j} \mu'\_{ij} \left(u_i + v_j\right) \leq \sum_i u_i + \sum_j v_j. \\ 第1の不等式は双対制約 \\u_i + v_j \geq \Phi\_{ij}\\, 第2の不等式は実行可能性と \\u, v \geq 0\\ による.
-
-Step2 (安定 \\\Rightarrow\\ 最適): \\\left(\mu, u, v\right)\\ が安定なら, [式 eq-tu-stability](#eq-tu-stability) より \\\left(u, v\right)\\ は双対問題の実行可能解である. マッチした組では \\u_i + v_j = \Phi\_{ij}\\, 独身者の利得は \\0\\ なので, Step1 の2つの不等式がともに等号で成り立ち, \\ \sum\_{i, j} \mu\_{ij} \Phi\_{ij} = \sum_i u_i + \sum_j v_j. \\ 弱双対性より, 左辺の値はどの実行可能な \\\mu'\\ でも超えられず, 右辺の値はどの実行可能な \\\left(u', v'\right)\\ でも下回れない. よって \\\mu\\ は主問題の解, \\\left(u, v\right)\\ は双対問題の解である.
-
-Step3 (最適 \\\Rightarrow\\ 安定): \\\mu\\ を主問題の解とする. 線形計画の双対定理より, 双対問題の解 \\\left(u, v\right)\\ が存在して両問題の値が一致する. 値の一致を書き直すと \\ \sum\_{i, j} \mu\_{ij} \left(u_i + v_j - \Phi\_{ij}\right) + \sum_i \left(1 - \sum_j \mu\_{ij}\right) u_i + \sum_j \left(1 - \sum_i \mu\_{ij}\right) v_j = 0 \\ となり, 各項は双対制約と実行可能性より非負である. よってすべての項がゼロ, すなわちマッチした組では \\u_i + v_j = \Phi\_{ij}\\, 独身者の利得はゼロであり, \\\left(\mu, u, v\right)\\ は実行可能かつ [式 eq-tu-stability](#eq-tu-stability) を満たす安定マッチングである. 主問題は有界な線形計画なので解を持ち, 安定マッチングの存在も従う.
-
-### A.6.4 [命題 prp-pam](#prp-pam) の証明
-
-*証明*. [命題 prp-tu-duality](#prp-tu-duality) より, 安定マッチングは総余剰を最大化する. \\x \< x'\\ がそれぞれ \\y'\\, \\y\\ (\\y \< y'\\) とマッチしていたとすると, 相手を交換すれば優モジュラ性より総余剰が厳密に増加し, 最大性に矛盾する. よって安定マッチングは PAM であり, タイプの順位同士を組み合わせる配置として一意に定まる. 劣モジュラ性の場合も同様である.
-
-### A.6.5 [命題 prp-share](#prp-share) の証明
-
-*証明*. [式 eq-tu-max](#eq-tu-max) より \\u\left(x\right) = \max_z \left\\ \Phi\left(x, z\right) - v\left(z\right) \right\\\\ であり, 最大は実際の相手 \\z = \varphi\left(x\right)\\ で達成される. 包絡線定理より, 最大値関数の微分は目的関数の \\x\\ に関する偏微分を最適解で評価したものに等しく, [式 eq-envelope](#eq-envelope) を得る. 積分すれば \\u\\ が定数 \\K\\ を除いて定まり, \\v\\ はマッチした組の実行可能性 \\u + v = \Phi\\ から定まる. \\u\\ の定数を \\+K\\ 動かすことは \\v\\ の定数を \\-K\\ 動かすことと表裏である.
 
 ## A.7 摩擦のない市場
 

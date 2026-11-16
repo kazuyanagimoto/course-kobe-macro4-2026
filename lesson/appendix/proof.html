@@ -98,7 +98,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-eec68b17241c1efd3eae2de50d816e3e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bf05fadc21a7cb902289af04cf595955.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8329bf45af8dbb5f35286e144684c0b9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -343,10 +343,10 @@ window.Quarto = {
   <li><a href="#sec-apdx-matching-proofs" id="toc-sec-apdx-matching-proofs" class="nav-link" data-scroll-target="#sec-apdx-matching-proofs"><span class="header-section-number">A.6</span> マッチング理論</a>
   <ul class="collapse">
   <li><a href="#prf-dist-props" id="toc-prf-dist-props" class="nav-link" data-scroll-target="#prf-dist-props"><span class="header-section-number">A.6.1</span> 補題&nbsp;<span>7.1</span> の証明</a></li>
-  <li><a href="#prf-type-payoffs" id="toc-prf-type-payoffs" class="nav-link" data-scroll-target="#prf-type-payoffs"><span class="header-section-number">A.6.2</span> 定理&nbsp;<span>7.1</span> の証明</a></li>
-  <li><a href="#prf-tu-duality" id="toc-prf-tu-duality" class="nav-link" data-scroll-target="#prf-tu-duality"><span class="header-section-number">A.6.3</span> 命題&nbsp;<span>7.3</span> の証明</a></li>
-  <li><a href="#prf-pam" id="toc-prf-pam" class="nav-link" data-scroll-target="#prf-pam"><span class="header-section-number">A.6.4</span> 命題&nbsp;<span>7.4</span> の証明</a></li>
-  <li><a href="#prf-share" id="toc-prf-share" class="nav-link" data-scroll-target="#prf-share"><span class="header-section-number">A.6.5</span> 命題&nbsp;<span>7.5</span> の証明</a></li>
+  <li><a href="#prf-tu-duality" id="toc-prf-tu-duality" class="nav-link" data-scroll-target="#prf-tu-duality"><span class="header-section-number">A.6.2</span> 命題&nbsp;<span>7.2</span> の証明</a></li>
+  <li><a href="#prf-pam" id="toc-prf-pam" class="nav-link" data-scroll-target="#prf-pam"><span class="header-section-number">A.6.3</span> 命題&nbsp;<span>7.3</span> の証明</a></li>
+  <li><a href="#prf-share" id="toc-prf-share" class="nav-link" data-scroll-target="#prf-share"><span class="header-section-number">A.6.4</span> 命題&nbsp;<span>7.4</span> の証明</a></li>
+  <li><a href="#prf-type-payoffs" id="toc-prf-type-payoffs" class="nav-link" data-scroll-target="#prf-type-payoffs"><span class="header-section-number">A.6.5</span> 定理&nbsp;<span>7.1</span> の証明</a></li>
   </ul></li>
   <li><a href="#sec-apdx-frictionless" id="toc-sec-apdx-frictionless" class="nav-link" data-scroll-target="#sec-apdx-frictionless"><span class="header-section-number">A.7</span> 摩擦のない市場</a>
   <ul class="collapse">
@@ -1011,8 +1011,39 @@ D_{xy}\left(u, v\right) + \underline{\delta} \leq D_{xy}\left(u', v'\right) \leq
 </ol>
 </div>
 </section>
-<section id="prf-type-payoffs" class="level3" data-number="A.6.2">
-<h3 data-number="A.6.2" class="anchored" data-anchor-id="prf-type-payoffs"><span class="header-section-number">A.6.2</span> <a href="../marriage/matching.html#thm-type-payoffs" class="quarto-xref">定理&nbsp;<span>7.1</span></a> の証明</h3>
+<section id="prf-tu-duality" class="level3" data-number="A.6.2">
+<h3 data-number="A.6.2" class="anchored" data-anchor-id="prf-tu-duality"><span class="header-section-number">A.6.2</span> <a href="../marriage/matching.html#prp-tu-duality" class="quarto-xref">命題&nbsp;<span>7.2</span></a> の証明</h3>
+<div class="proof">
+<p><span class="proof-title"><em>証明</em>. </span>主問題では <span class="math inline">\(\mu'_{ij} \in \left[0, 1\right]\)</span> を <span class="math inline">\(i\)</span> と <span class="math inline">\(j\)</span> がマッチする確率と読み, 残りの確率は独身とする (制約行列が全ユニモジュラなので, 端点解は <span class="math inline">\(\left\{0, 1\right\}\)</span> に値をとる).</p>
+<p>Step1 (弱双対性): 主問題の任意の実行可能解 <span class="math inline">\(\mu'\)</span> と双対問題の任意の実行可能解 <span class="math inline">\(\left(u, v\right)\)</span> に対して, <span class="math display">\[
+\sum_{i, j} \mu'_{ij} \Phi_{ij}
+\leq \sum_{i, j} \mu'_{ij} \left(u_i + v_j\right)
+\leq \sum_i u_i + \sum_j v_j.
+\]</span> 第1の不等式は双対制約 <span class="math inline">\(u_i + v_j \geq \Phi_{ij}\)</span>, 第2の不等式は実行可能性と <span class="math inline">\(u, v \geq 0\)</span> による.</p>
+<p>Step2 (安定 <span class="math inline">\(\Rightarrow\)</span> 最適): <span class="math inline">\(\left(\mu, u, v\right)\)</span> が安定なら, <a href="../marriage/matching.html#eq-tu-stability" class="quarto-xref">式&nbsp;<span>7.3</span></a> より <span class="math inline">\(\left(u, v\right)\)</span> は双対問題の実行可能解である. マッチした組では <span class="math inline">\(u_i + v_j = \Phi_{ij}\)</span>, 独身者の利得は <span class="math inline">\(0\)</span> なので, Step1 の2つの不等式がともに等号で成り立ち, <span class="math display">\[
+\sum_{i, j} \mu_{ij} \Phi_{ij} = \sum_i u_i + \sum_j v_j.
+\]</span> 弱双対性より, 左辺の値はどの実行可能な <span class="math inline">\(\mu'\)</span> でも超えられず, 右辺の値はどの実行可能な <span class="math inline">\(\left(u', v'\right)\)</span> でも下回れない. よって <span class="math inline">\(\mu\)</span> は主問題の解, <span class="math inline">\(\left(u, v\right)\)</span> は双対問題の解である.</p>
+<p>Step3 (最適 <span class="math inline">\(\Rightarrow\)</span> 安定): <span class="math inline">\(\mu\)</span> を主問題の解とする. 線形計画の双対定理より, 双対問題の解 <span class="math inline">\(\left(u, v\right)\)</span> が存在して両問題の値が一致する. 値の一致を書き直すと <span class="math display">\[
+\sum_{i, j} \mu_{ij} \left(u_i + v_j - \Phi_{ij}\right)
++ \sum_i \left(1 - \sum_j \mu_{ij}\right) u_i
++ \sum_j \left(1 - \sum_i \mu_{ij}\right) v_j = 0
+\]</span> となり, 各項は双対制約と実行可能性より非負である. よってすべての項がゼロ, すなわちマッチした組では <span class="math inline">\(u_i + v_j = \Phi_{ij}\)</span>, 独身者の利得はゼロであり, <span class="math inline">\(\left(\mu, u, v\right)\)</span> は実行可能かつ <a href="../marriage/matching.html#eq-tu-stability" class="quarto-xref">式&nbsp;<span>7.3</span></a> を満たす安定マッチングである. 主問題は有界な線形計画なので解を持ち, 安定マッチングの存在も従う.</p>
+</div>
+</section>
+<section id="prf-pam" class="level3" data-number="A.6.3">
+<h3 data-number="A.6.3" class="anchored" data-anchor-id="prf-pam"><span class="header-section-number">A.6.3</span> <a href="../marriage/matching.html#prp-pam" class="quarto-xref">命題&nbsp;<span>7.3</span></a> の証明</h3>
+<div class="proof">
+<p><span class="proof-title"><em>証明</em>. </span><a href="../marriage/matching.html#prp-tu-duality" class="quarto-xref">命題&nbsp;<span>7.2</span></a> より, 安定マッチングは総余剰を最大化する. <span class="math inline">\(x &lt; x'\)</span> がそれぞれ <span class="math inline">\(y'\)</span>, <span class="math inline">\(y\)</span> (<span class="math inline">\(y &lt; y'\)</span>) とマッチしていたとすると, 相手を交換すれば優モジュラ性より総余剰が厳密に増加し, 最大性に矛盾する. よって安定マッチングは PAM であり, タイプの順位同士を組み合わせる配置として一意に定まる. 劣モジュラ性の場合も同様である.</p>
+</div>
+</section>
+<section id="prf-share" class="level3" data-number="A.6.4">
+<h3 data-number="A.6.4" class="anchored" data-anchor-id="prf-share"><span class="header-section-number">A.6.4</span> <a href="../marriage/matching.html#prp-share" class="quarto-xref">命題&nbsp;<span>7.4</span></a> の証明</h3>
+<div class="proof">
+<p><span class="proof-title"><em>証明</em>. </span><a href="../marriage/matching.html#eq-tu-max" class="quarto-xref">式&nbsp;<span>7.4</span></a> より <span class="math inline">\(u\left(x\right) = \max_z \left\{ \Phi\left(x, z\right) - v\left(z\right) \right\}\)</span> であり, 最大は実際の相手 <span class="math inline">\(z = \varphi\left(x\right)\)</span> で達成される. 包絡線定理より, 最大値関数の微分は目的関数の <span class="math inline">\(x\)</span> に関する偏微分を最適解で評価したものに等しく, <a href="../marriage/matching.html#eq-envelope" class="quarto-xref">式&nbsp;<span>7.7</span></a> を得る. 積分すれば <span class="math inline">\(u\)</span> が定数 <span class="math inline">\(K\)</span> を除いて定まり, <span class="math inline">\(v\)</span> はマッチした組の実行可能性 <span class="math inline">\(u + v = \Phi\)</span> から定まる. <span class="math inline">\(u\)</span> の定数を <span class="math inline">\(+K\)</span> 動かすことは <span class="math inline">\(v\)</span> の定数を <span class="math inline">\(-K\)</span> 動かすことと表裏である.</p>
+</div>
+</section>
+<section id="prf-type-payoffs" class="level3" data-number="A.6.5">
+<h3 data-number="A.6.5" class="anchored" data-anchor-id="prf-type-payoffs"><span class="header-section-number">A.6.5</span> <a href="../marriage/matching.html#thm-type-payoffs" class="quarto-xref">定理&nbsp;<span>7.1</span></a> の証明</h3>
 <p><span class="citation" data-cites="galichon2019">Galichon et al. (<a href="../../references.html#ref-galichon2019" role="doc-biblioref">2019</a>)</span> の付録に従います.</p>
 <div class="proof">
 <p><span class="proof-title"><em>証明</em>. </span></p>
@@ -1029,37 +1060,6 @@ D_{xy}\left(u_i - \varepsilon_{iy},\ v_j - \eta_{xj}\right) \geq D_{xy}\left(U_{
 D_{xy}\left(u_i - \varepsilon_{iy},\ v_j - \eta_{xj}\right) &gt; D_{xy}\left(U_{xy},\ v_j - \eta_{xj}\right) \geq D_{xy}\left(U_{xy}, V_{xy}\right) \geq 0
 \]</span> となり, <span class="math inline">\(i\)</span> は誰ともマッチできない (マッチしたペアでは等号が必要). すると <span class="math inline">\(i\)</span> は独身なので <span class="math inline">\(u_i = \varepsilon_{i0}\)</span> でなければならないが, これは <span class="math inline">\(u_i &gt; \varepsilon_{i0}\)</span> に矛盾する. したがって <span class="math inline">\(u_i = \max_{y \in \mathcal{Y}_0}\left\{U_{xy} + \varepsilon_{iy}\right\}\)</span> であり, 女性についても同様である.</p>
 <p>各人は自分の最大化の解のタイプと組むので, タイプ <span class="math inline">\(\left(x, y\right)\)</span> の組の質量は男性側から見て <span class="math inline">\(\partial G\left(U\right) / \partial U_{xy}\)</span>, 女性側から見て <span class="math inline">\(\partial H\left(V\right) / \partial V_{xy}\)</span> であり, 両者は一致する. ショックの分布の密度が消えないので, すべての <span class="math inline">\(\left(x, y\right)\)</span> でこの質量は正であり, マッチした組では <span class="math inline">\(u_i - \varepsilon_{iy} = U_{xy}\)</span>, <span class="math inline">\(v_j - \eta_{xj} = V_{xy}\)</span> かつ <span class="math inline">\(D_{xy}\left(U_{xy}, V_{xy}\right) = 0\)</span> が成り立つ. よって <span class="math inline">\(\left(U, V\right)\)</span> は集計均衡を与える.</p>
-</div>
-</section>
-<section id="prf-tu-duality" class="level3" data-number="A.6.3">
-<h3 data-number="A.6.3" class="anchored" data-anchor-id="prf-tu-duality"><span class="header-section-number">A.6.3</span> <a href="../marriage/matching.html#prp-tu-duality" class="quarto-xref">命題&nbsp;<span>7.3</span></a> の証明</h3>
-<div class="proof">
-<p><span class="proof-title"><em>証明</em>. </span>主問題では <span class="math inline">\(\mu'_{ij} \in \left[0, 1\right]\)</span> を <span class="math inline">\(i\)</span> と <span class="math inline">\(j\)</span> がマッチする確率と読み, 残りの確率は独身とする (制約行列が全ユニモジュラなので, 端点解は <span class="math inline">\(\left\{0, 1\right\}\)</span> に値をとる).</p>
-<p>Step1 (弱双対性): 主問題の任意の実行可能解 <span class="math inline">\(\mu'\)</span> と双対問題の任意の実行可能解 <span class="math inline">\(\left(u, v\right)\)</span> に対して, <span class="math display">\[
-\sum_{i, j} \mu'_{ij} \Phi_{ij}
-\leq \sum_{i, j} \mu'_{ij} \left(u_i + v_j\right)
-\leq \sum_i u_i + \sum_j v_j.
-\]</span> 第1の不等式は双対制約 <span class="math inline">\(u_i + v_j \geq \Phi_{ij}\)</span>, 第2の不等式は実行可能性と <span class="math inline">\(u, v \geq 0\)</span> による.</p>
-<p>Step2 (安定 <span class="math inline">\(\Rightarrow\)</span> 最適): <span class="math inline">\(\left(\mu, u, v\right)\)</span> が安定なら, <a href="../marriage/matching.html#eq-tu-stability" class="quarto-xref">式&nbsp;<span>7.5</span></a> より <span class="math inline">\(\left(u, v\right)\)</span> は双対問題の実行可能解である. マッチした組では <span class="math inline">\(u_i + v_j = \Phi_{ij}\)</span>, 独身者の利得は <span class="math inline">\(0\)</span> なので, Step1 の2つの不等式がともに等号で成り立ち, <span class="math display">\[
-\sum_{i, j} \mu_{ij} \Phi_{ij} = \sum_i u_i + \sum_j v_j.
-\]</span> 弱双対性より, 左辺の値はどの実行可能な <span class="math inline">\(\mu'\)</span> でも超えられず, 右辺の値はどの実行可能な <span class="math inline">\(\left(u', v'\right)\)</span> でも下回れない. よって <span class="math inline">\(\mu\)</span> は主問題の解, <span class="math inline">\(\left(u, v\right)\)</span> は双対問題の解である.</p>
-<p>Step3 (最適 <span class="math inline">\(\Rightarrow\)</span> 安定): <span class="math inline">\(\mu\)</span> を主問題の解とする. 線形計画の双対定理より, 双対問題の解 <span class="math inline">\(\left(u, v\right)\)</span> が存在して両問題の値が一致する. 値の一致を書き直すと <span class="math display">\[
-\sum_{i, j} \mu_{ij} \left(u_i + v_j - \Phi_{ij}\right)
-+ \sum_i \left(1 - \sum_j \mu_{ij}\right) u_i
-+ \sum_j \left(1 - \sum_i \mu_{ij}\right) v_j = 0
-\]</span> となり, 各項は双対制約と実行可能性より非負である. よってすべての項がゼロ, すなわちマッチした組では <span class="math inline">\(u_i + v_j = \Phi_{ij}\)</span>, 独身者の利得はゼロであり, <span class="math inline">\(\left(\mu, u, v\right)\)</span> は実行可能かつ <a href="../marriage/matching.html#eq-tu-stability" class="quarto-xref">式&nbsp;<span>7.5</span></a> を満たす安定マッチングである. 主問題は有界な線形計画なので解を持ち, 安定マッチングの存在も従う.</p>
-</div>
-</section>
-<section id="prf-pam" class="level3" data-number="A.6.4">
-<h3 data-number="A.6.4" class="anchored" data-anchor-id="prf-pam"><span class="header-section-number">A.6.4</span> <a href="../marriage/matching.html#prp-pam" class="quarto-xref">命題&nbsp;<span>7.4</span></a> の証明</h3>
-<div class="proof">
-<p><span class="proof-title"><em>証明</em>. </span><a href="../marriage/matching.html#prp-tu-duality" class="quarto-xref">命題&nbsp;<span>7.3</span></a> より, 安定マッチングは総余剰を最大化する. <span class="math inline">\(x &lt; x'\)</span> がそれぞれ <span class="math inline">\(y'\)</span>, <span class="math inline">\(y\)</span> (<span class="math inline">\(y &lt; y'\)</span>) とマッチしていたとすると, 相手を交換すれば優モジュラ性より総余剰が厳密に増加し, 最大性に矛盾する. よって安定マッチングは PAM であり, タイプの順位同士を組み合わせる配置として一意に定まる. 劣モジュラ性の場合も同様である.</p>
-</div>
-</section>
-<section id="prf-share" class="level3" data-number="A.6.5">
-<h3 data-number="A.6.5" class="anchored" data-anchor-id="prf-share"><span class="header-section-number">A.6.5</span> <a href="../marriage/matching.html#prp-share" class="quarto-xref">命題&nbsp;<span>7.5</span></a> の証明</h3>
-<div class="proof">
-<p><span class="proof-title"><em>証明</em>. </span><a href="../marriage/matching.html#eq-tu-max" class="quarto-xref">式&nbsp;<span>7.6</span></a> より <span class="math inline">\(u\left(x\right) = \max_z \left\{ \Phi\left(x, z\right) - v\left(z\right) \right\}\)</span> であり, 最大は実際の相手 <span class="math inline">\(z = \varphi\left(x\right)\)</span> で達成される. 包絡線定理より, 最大値関数の微分は目的関数の <span class="math inline">\(x\)</span> に関する偏微分を最適解で評価したものに等しく, <a href="../marriage/matching.html#eq-envelope" class="quarto-xref">式&nbsp;<span>7.9</span></a> を得る. 積分すれば <span class="math inline">\(u\)</span> が定数 <span class="math inline">\(K\)</span> を除いて定まり, <span class="math inline">\(v\)</span> はマッチした組の実行可能性 <span class="math inline">\(u + v = \Phi\)</span> から定まる. <span class="math inline">\(u\)</span> の定数を <span class="math inline">\(+K\)</span> 動かすことは <span class="math inline">\(v\)</span> の定数を <span class="math inline">\(-K\)</span> 動かすことと表裏である.</p>
 </div>
 </section>
 </section>
@@ -2644,75 +2644,75 @@ Theloudis, Alexandros, Jorge Velilla, Pierre-André Chiappori, José Ignacio Gim
 <span id="cb1-1007"><a href="#cb1-1007" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-1008"><a href="#cb1-1008" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-1009"><a href="#cb1-1009" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1010"><a href="#cb1-1010" aria-hidden="true" tabindex="-1"></a><span class="fu">### @thm-type-payoffs の証明 {#prf-type-payoffs}</span></span>
+<span id="cb1-1010"><a href="#cb1-1010" aria-hidden="true" tabindex="-1"></a><span class="fu">### @prp-tu-duality の証明 {#prf-tu-duality}</span></span>
 <span id="cb1-1011"><a href="#cb1-1011" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1012"><a href="#cb1-1012" aria-hidden="true" tabindex="-1"></a>@galichon2019 の付録に従います.</span>
+<span id="cb1-1012"><a href="#cb1-1012" aria-hidden="true" tabindex="-1"></a>::: {.proof}</span>
 <span id="cb1-1013"><a href="#cb1-1013" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1014"><a href="#cb1-1014" aria-hidden="true" tabindex="-1"></a>::: {.proof}</span>
+<span id="cb1-1014"><a href="#cb1-1014" aria-hidden="true" tabindex="-1"></a>主問題では $\mu'_{ij} \in \left<span class="co">[</span><span class="ot">0, 1\right</span><span class="co">]</span>$ を $i$ と $j$ がマッチする確率と読み, 残りの確率は独身とする (制約行列が全ユニモジュラなので, 端点解は $\left<span class="sc">\{</span>0, 1\right<span class="sc">\}</span>$ に値をとる).</span>
 <span id="cb1-1015"><a href="#cb1-1015" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1016"><a href="#cb1-1016" aria-hidden="true" tabindex="-1"></a>(1) 各男性 $i$ について, $u_i$ を与える最大化の解を $y$ とし, その $y$ ごとに男性を分ける. タイプ $x$ の男性のうち解が $y$ である人の集合 $I_{xy}$ の質量は $\partial G\left(U\right) / \partial U_{xy}$ である. 同様に, タイプ $y$ の女性のうち解が $x$ である人の集合 $J_{xy}$ の質量は $\partial H\left(V\right) / \partial V_{xy}$ である. 市場清算 $\mu = \nabla G\left(U\right) = \nabla H\left(V\right)$ より両者の質量は等しいので, $I_{xy}$ の男性と $J_{xy}$ の女性を任意に組み合わせて $\mu_{ij}$ を作る. 解が独身の人は独身のままにする.</span>
-<span id="cb1-1017"><a href="#cb1-1017" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1018"><a href="#cb1-1018" aria-hidden="true" tabindex="-1"></a>このマッチングが個人均衡の3条件を満たすことを確かめる. 定義から, 任意の男性 $i$ (タイプ $x$) と女性 $j$ (タイプ $y$) について $u_i - \varepsilon_{iy} \geq U_{xy}$, $v_j - \eta_{xj} \geq V_{xy}$ である. 距離関数の単調性 (@lem-dist-props) と実行可能性より</span>
-<span id="cb1-1019"><a href="#cb1-1019" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-1020"><a href="#cb1-1020" aria-hidden="true" tabindex="-1"></a>D_{xy}\left(u_i - \varepsilon_{iy},\ v_j - \eta_{xj}\right) \geq D_{xy}\left(U_{xy}, V_{xy}\right) = 0</span>
+<span id="cb1-1016"><a href="#cb1-1016" aria-hidden="true" tabindex="-1"></a>Step1 (弱双対性): 主問題の任意の実行可能解 $\mu'$ と双対問題の任意の実行可能解 $\left(u, v\right)$ に対して,</span>
+<span id="cb1-1017"><a href="#cb1-1017" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-1018"><a href="#cb1-1018" aria-hidden="true" tabindex="-1"></a>\sum_{i, j} \mu'_{ij} \Phi_{ij}</span>
+<span id="cb1-1019"><a href="#cb1-1019" aria-hidden="true" tabindex="-1"></a>\leq \sum_{i, j} \mu'_{ij} \left(u_i + v_j\right)</span>
+<span id="cb1-1020"><a href="#cb1-1020" aria-hidden="true" tabindex="-1"></a>\leq \sum_i u_i + \sum_j v_j.</span>
 <span id="cb1-1021"><a href="#cb1-1021" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-1022"><a href="#cb1-1022" aria-hidden="true" tabindex="-1"></a>であり, ブロッキングペアは存在しない. マッチした $i \in I_{xy}$, $j \in J_{xy}$ では $u_i - \varepsilon_{iy} = U_{xy}$, $v_j - \eta_{xj} = V_{xy}$ なので等号が成り立つ. 独身者は最大化の解が独身なので $u_i = \varepsilon_{i0}$, $v_j = \eta_{0j}$ であり, 個人合理性も成り立つ.</span>
+<span id="cb1-1022"><a href="#cb1-1022" aria-hidden="true" tabindex="-1"></a>第1の不等式は双対制約 $u_i + v_j \geq \Phi_{ij}$, 第2の不等式は実行可能性と $u, v \geq 0$ による.</span>
 <span id="cb1-1023"><a href="#cb1-1023" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1024"><a href="#cb1-1024" aria-hidden="true" tabindex="-1"></a>(2) 個人均衡の安定性から, すべての $i, j$ について $D_{x_i y_j}\left(u_i - \varepsilon_{i y_j},\ v_j - \eta_{x_i j}\right) \geq 0$ である. $D_{xy}$ の連続性と単調性から, タイプ $x$ の男性とタイプ $y$ の女性について下限をとっても $D_{xy}\left(U_{xy}, V_{xy}\right) \geq 0$ が成り立つ.</span>
-<span id="cb1-1025"><a href="#cb1-1025" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1026"><a href="#cb1-1026" aria-hidden="true" tabindex="-1"></a>$U_{xy}$ の定義から, タイプ $x$ の男性 $i$ はすべての $y$ について $u_i \geq U_{xy} + \varepsilon_{iy}$ を満たし, 個人合理性から $u_i \geq \varepsilon_{i0}$ である. よって $u_i \geq \max_{y \in \mathcal{Y}_0}\left\{U_{xy} + \varepsilon_{iy}\right\}$ である. この不等号が狭義だとすると, すべての $y$ について $u_i - \varepsilon_{iy} &gt; U_{xy}$ である. $D_{xy}$ は狭義増加なので, タイプ $y$ の任意の女性 $j$ について</span>
+<span id="cb1-1024"><a href="#cb1-1024" aria-hidden="true" tabindex="-1"></a>Step2 (安定 $\Rightarrow$ 最適): $\left(\mu, u, v\right)$ が安定なら, @eq-tu-stability より $\left(u, v\right)$ は双対問題の実行可能解である. マッチした組では $u_i + v_j = \Phi_{ij}$, 独身者の利得は $0$ なので, Step1 の2つの不等式がともに等号で成り立ち,</span>
+<span id="cb1-1025"><a href="#cb1-1025" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-1026"><a href="#cb1-1026" aria-hidden="true" tabindex="-1"></a>\sum_{i, j} \mu_{ij} \Phi_{ij} = \sum_i u_i + \sum_j v_j.</span>
 <span id="cb1-1027"><a href="#cb1-1027" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-1028"><a href="#cb1-1028" aria-hidden="true" tabindex="-1"></a>D_{xy}\left(u_i - \varepsilon_{iy},\ v_j - \eta_{xj}\right) &gt; D_{xy}\left(U_{xy},\ v_j - \eta_{xj}\right) \geq D_{xy}\left(U_{xy}, V_{xy}\right) \geq 0</span>
-<span id="cb1-1029"><a href="#cb1-1029" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-1030"><a href="#cb1-1030" aria-hidden="true" tabindex="-1"></a>となり, $i$ は誰ともマッチできない (マッチしたペアでは等号が必要). すると $i$ は独身なので $u_i = \varepsilon_{i0}$ でなければならないが, これは $u_i &gt; \varepsilon_{i0}$ に矛盾する. したがって $u_i = \max_{y \in \mathcal{Y}_0}\left\{U_{xy} + \varepsilon_{iy}\right<span class="sc">\}</span>$ であり, 女性についても同様である.</span>
-<span id="cb1-1031"><a href="#cb1-1031" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1032"><a href="#cb1-1032" aria-hidden="true" tabindex="-1"></a>各人は自分の最大化の解のタイプと組むので, タイプ $\left(x, y\right)$ の組の質量は男性側から見て $\partial G\left(U\right) / \partial U_{xy}$, 女性側から見て $\partial H\left(V\right) / \partial V_{xy}$ であり, 両者は一致する. ショックの分布の密度が消えないので, すべての $\left(x, y\right)$ でこの質量は正であり, マッチした組では $u_i - \varepsilon_{iy} = U_{xy}$, $v_j - \eta_{xj} = V_{xy}$ かつ $D_{xy}\left(U_{xy}, V_{xy}\right) = 0$ が成り立つ. よって $\left(U, V\right)$ は集計均衡を与える.</span>
-<span id="cb1-1033"><a href="#cb1-1033" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1034"><a href="#cb1-1034" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-1035"><a href="#cb1-1035" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1036"><a href="#cb1-1036" aria-hidden="true" tabindex="-1"></a><span class="fu">### @prp-tu-duality の証明 {#prf-tu-duality}</span></span>
+<span id="cb1-1028"><a href="#cb1-1028" aria-hidden="true" tabindex="-1"></a>弱双対性より, 左辺の値はどの実行可能な $\mu'$ でも超えられず, 右辺の値はどの実行可能な $\left(u', v'\right)$ でも下回れない. よって $\mu$ は主問題の解, $\left(u, v\right)$ は双対問題の解である.</span>
+<span id="cb1-1029"><a href="#cb1-1029" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1030"><a href="#cb1-1030" aria-hidden="true" tabindex="-1"></a>Step3 (最適 $\Rightarrow$ 安定): $\mu$ を主問題の解とする. 線形計画の双対定理より, 双対問題の解 $\left(u, v\right)$ が存在して両問題の値が一致する. 値の一致を書き直すと</span>
+<span id="cb1-1031"><a href="#cb1-1031" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-1032"><a href="#cb1-1032" aria-hidden="true" tabindex="-1"></a>\sum_{i, j} \mu_{ij} \left(u_i + v_j - \Phi_{ij}\right)</span>
+<span id="cb1-1033"><a href="#cb1-1033" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>\sum_i \left(1 - \sum_j \mu_{ij}\right) u_i</span>
+<span id="cb1-1034"><a href="#cb1-1034" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>\sum_j \left(1 - \sum_i \mu_{ij}\right) v_j = 0</span>
+<span id="cb1-1035"><a href="#cb1-1035" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-1036"><a href="#cb1-1036" aria-hidden="true" tabindex="-1"></a>となり, 各項は双対制約と実行可能性より非負である. よってすべての項がゼロ, すなわちマッチした組では $u_i + v_j = \Phi_{ij}$, 独身者の利得はゼロであり, $\left(\mu, u, v\right)$ は実行可能かつ @eq-tu-stability を満たす安定マッチングである. 主問題は有界な線形計画なので解を持ち, 安定マッチングの存在も従う.</span>
 <span id="cb1-1037"><a href="#cb1-1037" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1038"><a href="#cb1-1038" aria-hidden="true" tabindex="-1"></a>::: {.proof}</span>
+<span id="cb1-1038"><a href="#cb1-1038" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-1039"><a href="#cb1-1039" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1040"><a href="#cb1-1040" aria-hidden="true" tabindex="-1"></a>主問題では $\mu'_{ij} \in \left<span class="co">[</span><span class="ot">0, 1\right</span><span class="co">]</span>$ を $i$ と $j$ がマッチする確率と読み, 残りの確率は独身とする (制約行列が全ユニモジュラなので, 端点解は $\left<span class="sc">\{</span>0, 1\right<span class="sc">\}</span>$ に値をとる).</span>
+<span id="cb1-1040"><a href="#cb1-1040" aria-hidden="true" tabindex="-1"></a><span class="fu">### @prp-pam の証明 {#prf-pam}</span></span>
 <span id="cb1-1041"><a href="#cb1-1041" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1042"><a href="#cb1-1042" aria-hidden="true" tabindex="-1"></a>Step1 (弱双対性): 主問題の任意の実行可能解 $\mu'$ と双対問題の任意の実行可能解 $\left(u, v\right)$ に対して,</span>
-<span id="cb1-1043"><a href="#cb1-1043" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-1044"><a href="#cb1-1044" aria-hidden="true" tabindex="-1"></a>\sum_{i, j} \mu'_{ij} \Phi_{ij}</span>
-<span id="cb1-1045"><a href="#cb1-1045" aria-hidden="true" tabindex="-1"></a>\leq \sum_{i, j} \mu'_{ij} \left(u_i + v_j\right)</span>
-<span id="cb1-1046"><a href="#cb1-1046" aria-hidden="true" tabindex="-1"></a>\leq \sum_i u_i + \sum_j v_j.</span>
-<span id="cb1-1047"><a href="#cb1-1047" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-1048"><a href="#cb1-1048" aria-hidden="true" tabindex="-1"></a>第1の不等式は双対制約 $u_i + v_j \geq \Phi_{ij}$, 第2の不等式は実行可能性と $u, v \geq 0$ による.</span>
+<span id="cb1-1042"><a href="#cb1-1042" aria-hidden="true" tabindex="-1"></a>::: {.proof}</span>
+<span id="cb1-1043"><a href="#cb1-1043" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1044"><a href="#cb1-1044" aria-hidden="true" tabindex="-1"></a>@prp-tu-duality より, 安定マッチングは総余剰を最大化する. $x &lt; x'$ がそれぞれ $y'$, $y$ ($y &lt; y'$) とマッチしていたとすると, 相手を交換すれば優モジュラ性より総余剰が厳密に増加し, 最大性に矛盾する. よって安定マッチングは PAM であり, タイプの順位同士を組み合わせる配置として一意に定まる. 劣モジュラ性の場合も同様である.</span>
+<span id="cb1-1045"><a href="#cb1-1045" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1046"><a href="#cb1-1046" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-1047"><a href="#cb1-1047" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1048"><a href="#cb1-1048" aria-hidden="true" tabindex="-1"></a><span class="fu">### @prp-share の証明 {#prf-share}</span></span>
 <span id="cb1-1049"><a href="#cb1-1049" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1050"><a href="#cb1-1050" aria-hidden="true" tabindex="-1"></a>Step2 (安定 $\Rightarrow$ 最適): $\left(\mu, u, v\right)$ が安定なら, @eq-tu-stability より $\left(u, v\right)$ は双対問題の実行可能解である. マッチした組では $u_i + v_j = \Phi_{ij}$, 独身者の利得は $0$ なので, Step1 の2つの不等式がともに等号で成り立ち,</span>
-<span id="cb1-1051"><a href="#cb1-1051" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-1052"><a href="#cb1-1052" aria-hidden="true" tabindex="-1"></a>\sum_{i, j} \mu_{ij} \Phi_{ij} = \sum_i u_i + \sum_j v_j.</span>
-<span id="cb1-1053"><a href="#cb1-1053" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-1054"><a href="#cb1-1054" aria-hidden="true" tabindex="-1"></a>弱双対性より, 左辺の値はどの実行可能な $\mu'$ でも超えられず, 右辺の値はどの実行可能な $\left(u', v'\right)$ でも下回れない. よって $\mu$ は主問題の解, $\left(u, v\right)$ は双対問題の解である.</span>
+<span id="cb1-1050"><a href="#cb1-1050" aria-hidden="true" tabindex="-1"></a>::: {.proof}</span>
+<span id="cb1-1051"><a href="#cb1-1051" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1052"><a href="#cb1-1052" aria-hidden="true" tabindex="-1"></a>@eq-tu-max より $u\left(x\right) = \max_z \left<span class="sc">\{</span> \Phi\left(x, z\right) - v\left(z\right) \right<span class="sc">\}</span>$ であり, 最大は実際の相手 $z = \varphi\left(x\right)$ で達成される. 包絡線定理より, 最大値関数の微分は目的関数の $x$ に関する偏微分を最適解で評価したものに等しく, @eq-envelope を得る. 積分すれば $u$ が定数 $K$ を除いて定まり, $v$ はマッチした組の実行可能性 $u + v = \Phi$ から定まる. $u$ の定数を $+K$ 動かすことは $v$ の定数を $-K$ 動かすことと表裏である.</span>
+<span id="cb1-1053"><a href="#cb1-1053" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1054"><a href="#cb1-1054" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-1055"><a href="#cb1-1055" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1056"><a href="#cb1-1056" aria-hidden="true" tabindex="-1"></a>Step3 (最適 $\Rightarrow$ 安定): $\mu$ を主問題の解とする. 線形計画の双対定理より, 双対問題の解 $\left(u, v\right)$ が存在して両問題の値が一致する. 値の一致を書き直すと</span>
-<span id="cb1-1057"><a href="#cb1-1057" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-1058"><a href="#cb1-1058" aria-hidden="true" tabindex="-1"></a>\sum_{i, j} \mu_{ij} \left(u_i + v_j - \Phi_{ij}\right)</span>
-<span id="cb1-1059"><a href="#cb1-1059" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>\sum_i \left(1 - \sum_j \mu_{ij}\right) u_i</span>
-<span id="cb1-1060"><a href="#cb1-1060" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>\sum_j \left(1 - \sum_i \mu_{ij}\right) v_j = 0</span>
-<span id="cb1-1061"><a href="#cb1-1061" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-1062"><a href="#cb1-1062" aria-hidden="true" tabindex="-1"></a>となり, 各項は双対制約と実行可能性より非負である. よってすべての項がゼロ, すなわちマッチした組では $u_i + v_j = \Phi_{ij}$, 独身者の利得はゼロであり, $\left(\mu, u, v\right)$ は実行可能かつ @eq-tu-stability を満たす安定マッチングである. 主問題は有界な線形計画なので解を持ち, 安定マッチングの存在も従う.</span>
+<span id="cb1-1056"><a href="#cb1-1056" aria-hidden="true" tabindex="-1"></a><span class="fu">### @thm-type-payoffs の証明 {#prf-type-payoffs}</span></span>
+<span id="cb1-1057"><a href="#cb1-1057" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1058"><a href="#cb1-1058" aria-hidden="true" tabindex="-1"></a>@galichon2019 の付録に従います.</span>
+<span id="cb1-1059"><a href="#cb1-1059" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1060"><a href="#cb1-1060" aria-hidden="true" tabindex="-1"></a>::: {.proof}</span>
+<span id="cb1-1061"><a href="#cb1-1061" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1062"><a href="#cb1-1062" aria-hidden="true" tabindex="-1"></a>(1) 各男性 $i$ について, $u_i$ を与える最大化の解を $y$ とし, その $y$ ごとに男性を分ける. タイプ $x$ の男性のうち解が $y$ である人の集合 $I_{xy}$ の質量は $\partial G\left(U\right) / \partial U_{xy}$ である. 同様に, タイプ $y$ の女性のうち解が $x$ である人の集合 $J_{xy}$ の質量は $\partial H\left(V\right) / \partial V_{xy}$ である. 市場清算 $\mu = \nabla G\left(U\right) = \nabla H\left(V\right)$ より両者の質量は等しいので, $I_{xy}$ の男性と $J_{xy}$ の女性を任意に組み合わせて $\mu_{ij}$ を作る. 解が独身の人は独身のままにする.</span>
 <span id="cb1-1063"><a href="#cb1-1063" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1064"><a href="#cb1-1064" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-1065"><a href="#cb1-1065" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1066"><a href="#cb1-1066" aria-hidden="true" tabindex="-1"></a><span class="fu">### @prp-pam の証明 {#prf-pam}</span></span>
-<span id="cb1-1067"><a href="#cb1-1067" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1068"><a href="#cb1-1068" aria-hidden="true" tabindex="-1"></a>::: {.proof}</span>
+<span id="cb1-1064"><a href="#cb1-1064" aria-hidden="true" tabindex="-1"></a>このマッチングが個人均衡の3条件を満たすことを確かめる. 定義から, 任意の男性 $i$ (タイプ $x$) と女性 $j$ (タイプ $y$) について $u_i - \varepsilon_{iy} \geq U_{xy}$, $v_j - \eta_{xj} \geq V_{xy}$ である. 距離関数の単調性 (@lem-dist-props) と実行可能性より</span>
+<span id="cb1-1065"><a href="#cb1-1065" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-1066"><a href="#cb1-1066" aria-hidden="true" tabindex="-1"></a>D_{xy}\left(u_i - \varepsilon_{iy},\ v_j - \eta_{xj}\right) \geq D_{xy}\left(U_{xy}, V_{xy}\right) = 0</span>
+<span id="cb1-1067"><a href="#cb1-1067" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-1068"><a href="#cb1-1068" aria-hidden="true" tabindex="-1"></a>であり, ブロッキングペアは存在しない. マッチした $i \in I_{xy}$, $j \in J_{xy}$ では $u_i - \varepsilon_{iy} = U_{xy}$, $v_j - \eta_{xj} = V_{xy}$ なので等号が成り立つ. 独身者は最大化の解が独身なので $u_i = \varepsilon_{i0}$, $v_j = \eta_{0j}$ であり, 個人合理性も成り立つ.</span>
 <span id="cb1-1069"><a href="#cb1-1069" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1070"><a href="#cb1-1070" aria-hidden="true" tabindex="-1"></a>@prp-tu-duality より, 安定マッチングは総余剰を最大化する. $x &lt; x'$ がそれぞれ $y'$, $y$ ($y &lt; y'$) とマッチしていたとすると, 相手を交換すれば優モジュラ性より総余剰が厳密に増加し, 最大性に矛盾する. よって安定マッチングは PAM であり, タイプの順位同士を組み合わせる配置として一意に定まる. 劣モジュラ性の場合も同様である.</span>
+<span id="cb1-1070"><a href="#cb1-1070" aria-hidden="true" tabindex="-1"></a>(2) 個人均衡の安定性から, すべての $i, j$ について $D_{x_i y_j}\left(u_i - \varepsilon_{i y_j},\ v_j - \eta_{x_i j}\right) \geq 0$ である. $D_{xy}$ の連続性と単調性から, タイプ $x$ の男性とタイプ $y$ の女性について下限をとっても $D_{xy}\left(U_{xy}, V_{xy}\right) \geq 0$ が成り立つ.</span>
 <span id="cb1-1071"><a href="#cb1-1071" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1072"><a href="#cb1-1072" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-1073"><a href="#cb1-1073" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1074"><a href="#cb1-1074" aria-hidden="true" tabindex="-1"></a><span class="fu">### @prp-share の証明 {#prf-share}</span></span>
-<span id="cb1-1075"><a href="#cb1-1075" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1076"><a href="#cb1-1076" aria-hidden="true" tabindex="-1"></a>::: {.proof}</span>
+<span id="cb1-1072"><a href="#cb1-1072" aria-hidden="true" tabindex="-1"></a>$U_{xy}$ の定義から, タイプ $x$ の男性 $i$ はすべての $y$ について $u_i \geq U_{xy} + \varepsilon_{iy}$ を満たし, 個人合理性から $u_i \geq \varepsilon_{i0}$ である. よって $u_i \geq \max_{y \in \mathcal{Y}_0}\left\{U_{xy} + \varepsilon_{iy}\right\}$ である. この不等号が狭義だとすると, すべての $y$ について $u_i - \varepsilon_{iy} &gt; U_{xy}$ である. $D_{xy}$ は狭義増加なので, タイプ $y$ の任意の女性 $j$ について</span>
+<span id="cb1-1073"><a href="#cb1-1073" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-1074"><a href="#cb1-1074" aria-hidden="true" tabindex="-1"></a>D_{xy}\left(u_i - \varepsilon_{iy},\ v_j - \eta_{xj}\right) &gt; D_{xy}\left(U_{xy},\ v_j - \eta_{xj}\right) \geq D_{xy}\left(U_{xy}, V_{xy}\right) \geq 0</span>
+<span id="cb1-1075"><a href="#cb1-1075" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-1076"><a href="#cb1-1076" aria-hidden="true" tabindex="-1"></a>となり, $i$ は誰ともマッチできない (マッチしたペアでは等号が必要). すると $i$ は独身なので $u_i = \varepsilon_{i0}$ でなければならないが, これは $u_i &gt; \varepsilon_{i0}$ に矛盾する. したがって $u_i = \max_{y \in \mathcal{Y}_0}\left\{U_{xy} + \varepsilon_{iy}\right<span class="sc">\}</span>$ であり, 女性についても同様である.</span>
 <span id="cb1-1077"><a href="#cb1-1077" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1078"><a href="#cb1-1078" aria-hidden="true" tabindex="-1"></a>@eq-tu-max より $u\left(x\right) = \max_z \left<span class="sc">\{</span> \Phi\left(x, z\right) - v\left(z\right) \right<span class="sc">\}</span>$ であり, 最大は実際の相手 $z = \varphi\left(x\right)$ で達成される. 包絡線定理より, 最大値関数の微分は目的関数の $x$ に関する偏微分を最適解で評価したものに等しく, @eq-envelope を得る. 積分すれば $u$ が定数 $K$ を除いて定まり, $v$ はマッチした組の実行可能性 $u + v = \Phi$ から定まる. $u$ の定数を $+K$ 動かすことは $v$ の定数を $-K$ 動かすことと表裏である.</span>
+<span id="cb1-1078"><a href="#cb1-1078" aria-hidden="true" tabindex="-1"></a>各人は自分の最大化の解のタイプと組むので, タイプ $\left(x, y\right)$ の組の質量は男性側から見て $\partial G\left(U\right) / \partial U_{xy}$, 女性側から見て $\partial H\left(V\right) / \partial V_{xy}$ であり, 両者は一致する. ショックの分布の密度が消えないので, すべての $\left(x, y\right)$ でこの質量は正であり, マッチした組では $u_i - \varepsilon_{iy} = U_{xy}$, $v_j - \eta_{xj} = V_{xy}$ かつ $D_{xy}\left(U_{xy}, V_{xy}\right) = 0$ が成り立つ. よって $\left(U, V\right)$ は集計均衡を与える.</span>
 <span id="cb1-1079"><a href="#cb1-1079" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-1080"><a href="#cb1-1080" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-1081"><a href="#cb1-1081" aria-hidden="true" tabindex="-1"></a></span>

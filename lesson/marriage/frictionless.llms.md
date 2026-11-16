@@ -114,7 +114,9 @@ TU の場合, quasi-demand と quasi-supply を足し合わせると移転 \\\ta
 
 #### TU の場合
 
-[sec-matching-tu](#sec-matching-tu)節で見たように, \\D\_{xy}\left(u, v\right) = \frac{1}{2}\left(u + v - \Phi\_{xy}\right)\\ なので, マッチング関数は次のように書けます. \\ \mathcal{M}\_{xy}(\mu\_{x0}, \mu\_{0y}) = \sqrt{\mu\_{x0}\\\mu\_{0y}}\\ e^{\Phi\_{xy}/2}. \tag{8.6}\\ これが Choo and Siow ([2006](#ref-choo2006)) の TU-logit のマッチング関数です. 移転可能性が完全であることは, マッチング関数の形に現れます. つまり, データから \\\Phi\_{xy}\\ が推定することが可能ということです. \\ \hat{\Phi}\_{xy} = 2\log \mu\_{xy} - \log \mu\_{x0} - \log \mu\_{0y}. \\ ただし, 識別されるのは総余剰 \\\Phi\_{xy}\\ だけで, 男女への配分は識別されません ([Galichon and Salanié 2022](#ref-galichon2022)).
+[例 exm-dist-tu](#exm-dist-tu) で見たように, \\D\_{xy}\left(u, v\right) = \frac{1}{2}\left(u + v - \Phi\_{xy}\right)\\ なので, マッチング関数は次のように書けます. \\ \mathcal{M}\_{xy}(\mu\_{x0}, \mu\_{0y}) = \sqrt{\mu\_{x0}\\\mu\_{0y}}\\ e^{\Phi\_{xy}/2}. \tag{8.6}\\ これが Choo and Siow ([2006](#ref-choo2006)) の TU-logit のマッチング関数です. 移転可能性が完全であることは, マッチング関数の形に現れます. つまり, データから \\\Phi\_{xy}\\ が推定することが可能ということです. \\ \hat{\Phi}\_{xy} = 2\log \mu\_{xy} - \log \mu\_{x0} - \log \mu\_{0y}. \\ ただし, 識別されるのは総余剰 \\\Phi\_{xy}\\ だけで, 男女への配分は識別されません ([Galichon and Salanié 2022](#ref-galichon2022)).
+
+同類婚についての Becker の条件 ([命題 prp-pam](#prp-pam)) も, このマッチング関数ではオッズ比の形で現れます. 2つのタイプ \\x, x'\\ と \\y, y'\\ について [式 eq-cs-mmf](#eq-cs-mmf) を代入すると, 独身者数が打ち消し合って \\ \log\frac{\mu\_{xy}\\\mu\_{x'y'}}{\mu\_{xy'}\\\mu\_{x'y}} = \frac{1}{2}\left(\Phi\_{xy} + \Phi\_{x'y'} - \Phi\_{xy'} - \Phi\_{x'y}\right) \\ となります. 補完性がなく余剰が \\\Phi\_{xy} = a_x + b_y\\ と分離できるなら, 右辺は \\0\\ です. \\x \< x'\\, \\y \< y'\\ のとき, \\\Phi\\ が優モジュラ ([定義 def-supermodularity](#def-supermodularity)) なら右辺は正で, 似たタイプ同士の組が相対的に多くなります. 決定論的なモデルでは優モジュラ性が完全な PAM を生みましたが, ショックがあると似た者同士が「どれだけ多いか」という程度の問題になり, その程度は対数オッズ比で測れます.
 
 ### 8.2.3 マッチング関数均衡
 
