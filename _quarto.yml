@@ -119,6 +119,10 @@ crossref:
   exm-prefix: "例"
   cor-title: "系"
   cor-prefix: "系"
+  # Quarto has no assumption environment and custom crossref types can only
+  # be floats, so the unused conjecture type (`cnj-`) stands in for 仮定.
+  cnj-title: "仮定"
+  cnj-prefix: "仮定"
 
 # Titles that crossref: does not take. The website is not `lang: ja`, so
 # the proof and remark labels would otherwise be in English.

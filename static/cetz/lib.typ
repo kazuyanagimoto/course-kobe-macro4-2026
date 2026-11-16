@@ -18,11 +18,13 @@
 
 // ---- text -------------------------------------------------------------------
 // The notes include every figure at its natural size (`width` = SVG width /
-// 450pt, the PDF text width), so this is the size the reader sees: a step
-// below the 10pt body, like jsbook's \small, in the body's latin font. Apply
-// with `#show: fig-style` and draw a figure larger through the canvas
-// `length`, never by scaling it in the notes.
-#let fig-text-size = 9pt
+// 450pt, the PDF text width), so this is the size the reader sees: the 10pt
+// of the body, in the body's latin font. A step below (9pt) read as much
+// smaller than the body, since figure labels are mostly single math letters
+// with subscripts next to full-width Japanese text. Apply with
+// `#show: fig-style` and draw a figure larger through the canvas `length`,
+// never by scaling it in the notes.
+#let fig-text-size = 10pt
 #let fig-style(body) = {
   set text(font: "New Computer Modern", size: fig-text-size)
   body

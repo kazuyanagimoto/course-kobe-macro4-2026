@@ -25,8 +25,8 @@
 /* Theorem-like environments (HTML only; the PDF keeps the jsbook look).
    A quiet callout: a coloured rule on the left, a faint tint of the same
    colour, and the label on its own line. The colours are the three dots of
-   the course logo: purple for statements, green for definitions, red for
-   algorithms. Examples and remarks only get a thin grey rule. */
+   the course logo: purple for statements, green for definitions and
+   assumptions (the conjecture type stands in for 仮定), red for algorithms. Examples and remarks only get a thin grey rule. */
 .theorem {
   --thm-rgb: 149, 88, 178;   /* logo purple #9558b2 */
   --thm-label: #7a3f98;      /* darker shade for the label text (AA on the tint) */
@@ -37,7 +37,8 @@
   background: rgba(var(--thm-rgb), 0.045);
 }
 
-.theorem.definition {
+.theorem.definition,
+.theorem.conjecture {
   --thm-rgb: 56, 152, 38;    /* logo green #389826 */
   --thm-label: #2a7a1c;
 }

@@ -242,7 +242,7 @@ $$
 
 #### TU の場合
 
-@sec-matching-tu で見たように, $D_{xy}\left(u, v\right) = \frac{1}{2}\left(u + v - \Phi_{xy}\right)$ なので, マッチング関数は次のように書けます.
+@exm-dist-tu で見たように, $D_{xy}\left(u, v\right) = \frac{1}{2}\left(u + v - \Phi_{xy}\right)$ なので, マッチング関数は次のように書けます.
 $$
 \mathcal{M}_{xy}(\mu_{x0}, \mu_{0y}) = \sqrt{\mu_{x0}\,\mu_{0y}}\ e^{\Phi_{xy}/2}.
 $${#eq-cs-mmf}
@@ -251,6 +251,12 @@ $$
 \hat{\Phi}_{xy} = 2\log \mu_{xy} - \log \mu_{x0} - \log \mu_{0y}.
 $$
 ただし, 識別されるのは総余剰 $\Phi_{xy}$ だけで, 男女への配分は識別されません [@galichon2022].
+
+同類婚についての Becker の条件 (@prp-pam) も, このマッチング関数ではオッズ比の形で現れます. 2つのタイプ $x, x'$ と $y, y'$ について @eq-cs-mmf を代入すると, 独身者数が打ち消し合って
+$$
+\log\frac{\mu_{xy}\,\mu_{x'y'}}{\mu_{xy'}\,\mu_{x'y}} = \frac{1}{2}\left(\Phi_{xy} + \Phi_{x'y'} - \Phi_{xy'} - \Phi_{x'y}\right)
+$$
+となります. 補完性がなく余剰が $\Phi_{xy} = a_x + b_y$ と分離できるなら, 右辺は $0$ です. $x < x'$, $y < y'$ のとき, $\Phi$ が優モジュラ (@def-supermodularity) なら右辺は正で, 似たタイプ同士の組が相対的に多くなります. 決定論的なモデルでは優モジュラ性が完全な PAM を生みましたが, ショックがあると似た者同士が「どれだけ多いか」という程度の問題になり, その程度は対数オッズ比で測れます.
 
 ### マッチング関数均衡
 

@@ -29,6 +29,8 @@
 
   // feedback loop: S(r) != 0 -> update r (bisection)
   line((2.3, -2.0), (4.2, -2.0), (4.2, 6.0), (2.3, 6.0), ..arrow-style)
-  content((4.55, 2.0), angle: 90deg, anchor: "south",
+  // anchored on the side facing the line, so a larger text size grows away
+  // from it instead of across it
+  content((4.3, 2.0), angle: 90deg, anchor: "north",
     [$S(r) eq.not 0$: update $r$ (bisection)])
 })
