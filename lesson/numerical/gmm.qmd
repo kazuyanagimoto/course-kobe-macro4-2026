@@ -38,7 +38,7 @@ default(size=(500, 308), titlefontsize=10, fmt=:svg, grid=false,
 
 ## 一階条件による GMM {#sec-gmm-micro}
 
-データ $\{\boldsymbol{x}_i\}_{i=1}^N$ と, 真のパラメータ $\boldsymbol{\theta}_0$ のもとで期待値がゼロになるモーメント条件 $\mathbb{E}[\boldsymbol{g}(\boldsymbol{x}_i, \boldsymbol{\theta}_0)] = \boldsymbol{0}$ が与えられたとします. 典型的には $\boldsymbol{g}$ は最適化の一階条件で, 複数の条件を束ねてベクトルにできます. その標本版 $\bar{\boldsymbol{g}}_N(\boldsymbol{\theta}) = \frac{1}{N} \sum_{i} \boldsymbol{g}(\boldsymbol{x}_i, \boldsymbol{\theta})$ を可能な限りゼロに近づける $\boldsymbol{\theta}$ を選ぶのが GMM です.
+データ $\{\boldsymbol{x}_i\}_{i=1}^N$ と, 真のパラメータ $\boldsymbol{\theta}^{*}$ のもとで期待値がゼロになるモーメント条件 $\mathbb{E}[\boldsymbol{g}(\boldsymbol{x}_i, \boldsymbol{\theta}^{*})] = \boldsymbol{0}$ が与えられたとします. 典型的には $\boldsymbol{g}$ は最適化の一階条件で, 複数の条件を束ねてベクトルにできます. その標本版 $\bar{\boldsymbol{g}}_N(\boldsymbol{\theta}) = \frac{1}{N} \sum_{i} \boldsymbol{g}(\boldsymbol{x}_i, \boldsymbol{\theta})$ を可能な限りゼロに近づける $\boldsymbol{\theta}$ を選ぶのが GMM です.
 
 ::: {#def-gmm}
 
@@ -60,15 +60,15 @@ $$
 
 ## GMM 推定量の漸近分布
 
-モーメント条件 $\mathbb{E}\left[\boldsymbol{g}\left(\boldsymbol{x}_i, \boldsymbol{\theta}_0\right)\right] = \boldsymbol{0}$ が正しく, $\boldsymbol{\theta}_0$ が識別され, 標準的な正則条件が成り立つとする. $G = \partial\, \mathbb{E}\left[\boldsymbol{g}\right] / \partial \boldsymbol{\theta}^\top$ ($p \times k$), $V = \lim_{N \to \infty} \text{Var}\left(\sqrt{N}\, \bar{\boldsymbol{g}}_N\left(\boldsymbol{\theta}_0\right)\right)$ とおくと,
+モーメント条件 $\mathbb{E}\left[\boldsymbol{g}\left(\boldsymbol{x}_i, \boldsymbol{\theta}^{*}\right)\right] = \boldsymbol{0}$ が正しく, $\boldsymbol{\theta}^{*}$ が識別され, 標準的な正則条件が成り立つとする. $G = \partial\, \mathbb{E}\left[\boldsymbol{g}\right] / \partial \boldsymbol{\theta}^\top$ ($p \times k$), $V = \lim_{N \to \infty} \text{Var}\left(\sqrt{N}\, \bar{\boldsymbol{g}}_N\left(\boldsymbol{\theta}^{*}\right)\right)$ とおくと,
 $$
-\sqrt{N}\left(\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}_0\right) \xrightarrow{\ d\ } \mathcal{N}\left(\boldsymbol{0},\ \left(G^\top W G\right)^{-1} G^\top W V W G \left(G^\top W G\right)^{-1}\right).
+\sqrt{N}\left(\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}^{*}\right) \xrightarrow{\ d\ } \mathcal{N}\left(\boldsymbol{0},\ \left(G^\top W G\right)^{-1} G^\top W V W G \left(G^\top W G\right)^{-1}\right).
 $${#eq-gmm-avar}
 特に $W = V^{-1}$ のとき, 分散は $\left(G^\top V^{-1} G\right)^{-1}$ に簡約され, これが $W$ の選び方の中で最小になる (効率的 GMM).
 
 :::
 
-証明は @newey1994 などを参考にしてください. @eq-gmm-avar は, 重み行列 $W$ の選び方が推定量の効率を左右することを言っています. 最適なのは $W = V^{-1}$ ですが, ここに循環があります. $V = \lim_N \operatorname{Var}\left(\sqrt{N}\, \bar{\boldsymbol{g}}_N\left(\boldsymbol{\theta}_0\right)\right)$ は真値のまわりで定義される量なので, $V$ を推定するには $\boldsymbol{\theta}$ の推定値が必要です. 一方, 効率的に $\boldsymbol{\theta}$ を推定するには $V$ が必要です. この鶏と卵の順番を決めるのが2段階 GMM です.
+証明は @newey1994 などを参考にしてください. @eq-gmm-avar は, 重み行列 $W$ の選び方が推定量の効率を左右することを言っています. 最適なのは $W = V^{-1}$ ですが, ここに循環があります. $V = \lim_N \operatorname{Var}\left(\sqrt{N}\, \bar{\boldsymbol{g}}_N\left(\boldsymbol{\theta}^{*}\right)\right)$ は真値のまわりで定義される量なので, $V$ を推定するには $\boldsymbol{\theta}$ の推定値が必要です. 一方, 効率的に $\boldsymbol{\theta}$ を推定するには $V$ が必要です. この鶏と卵の順番を決めるのが2段階 GMM です.
 
 ::: {#alg-two-step-gmm}
 
@@ -380,8 +380,8 @@ plot(panels..., layout=(5, 1), size=(520, 620), left_margin=4Plots.mm)
 
 モーメント写像 $\boldsymbol{m} \colon \Theta \to \mathbb{R}^p$ ($p$ 本のモーメント, $k$ 個のパラメータ) に対して,
 
-- **大域識別**: $\boldsymbol{m}\left(\boldsymbol{\theta}\right) = \boldsymbol{m}\left(\boldsymbol{\theta}_0\right)$ ならば $\boldsymbol{\theta} = \boldsymbol{\theta}_0$.
-- **局所識別**: ヤコビアン $G = \dfrac{\partial \boldsymbol{m}\left(\boldsymbol{\theta}_0\right)}{\partial \boldsymbol{\theta}^\top}$ ($p \times k$ 行列) のランクが $k$ (ランク条件) であれば, $\boldsymbol{\theta}_0$ の近傍で識別される.
+- **大域識別**: $\boldsymbol{m}\left(\boldsymbol{\theta}\right) = \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right)$ ならば $\boldsymbol{\theta} = \boldsymbol{\theta}^{*}$.
+- **局所識別**: ヤコビアン $G = \dfrac{\partial \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right)}{\partial \boldsymbol{\theta}^\top}$ ($p \times k$ 行列) のランクが $k$ (ランク条件) であれば, $\boldsymbol{\theta}^{*}$ の近傍で識別される.
 
 ランク条件が成り立つには少なくとも $p \geq k$ (次数条件) が必要である.
 
@@ -389,25 +389,25 @@ plot(panels..., layout=(5, 1), size=(520, 620), left_margin=4Plots.mm)
 
 #### ランク条件の解釈
 
-真値 $\boldsymbol{\theta}_0$ の近くでは, モーメント写像は1次近似できます.
+真値 $\boldsymbol{\theta}^{*}$ の近くでは, モーメント写像は1次近似できます.
 $$
-\boldsymbol{m}\left(\boldsymbol{\theta}\right) \approx \boldsymbol{m}\left(\boldsymbol{\theta}_0\right) + G\left(\boldsymbol{\theta} - \boldsymbol{\theta}_0\right).
+\boldsymbol{m}\left(\boldsymbol{\theta}\right) \approx \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right) + G\left(\boldsymbol{\theta} - \boldsymbol{\theta}^{*}\right).
 $$
 推定は, データから得た $\hat{\boldsymbol{m}}$ に $\boldsymbol{m}\left(\boldsymbol{\theta}\right)$ を合わせる $\boldsymbol{\theta}$ を探すことなので, 真値の近くでは連立1次方程式
 $$
-G\left(\boldsymbol{\theta} - \boldsymbol{\theta}_0\right) = \hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}_0\right)
+G\left(\boldsymbol{\theta} - \boldsymbol{\theta}^{*}\right) = \hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right)
 $$
-を $\boldsymbol{\theta} - \boldsymbol{\theta}_0$ について解く問題に帰着します. この解 ($p > k$ なら両辺の距離を最小にする解) が一意に決まるのは, $G$ の $k$ 本の列が1次独立なとき, すなわち $\operatorname{rank} G = k$ のときです. これがランク条件の意味です.
+を $\boldsymbol{\theta} - \boldsymbol{\theta}^{*}$ について解く問題に帰着します. この解 ($p > k$ なら両辺の距離を最小にする解) が一意に決まるのは, $G$ の $k$ 本の列が1次独立なとき, すなわち $\operatorname{rank} G = k$ のときです. これがランク条件の意味です.
 
-パラメータが2つ $\boldsymbol{\theta} = \left(\theta_1, \theta_2\right)^\top$, モーメントが2本の場合を考えます. 真値からのずれを $\Delta\boldsymbol{\theta} = \boldsymbol{\theta} - \boldsymbol{\theta}_0$, $\Delta\boldsymbol{m} = \hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}_0\right)$ と書くと, 解くのは $G \Delta\boldsymbol{\theta} = \Delta\boldsymbol{m}$ です.
+パラメータが2つ $\boldsymbol{\theta} = \left(\theta_1, \theta_2\right)^\top$, モーメントが2本の場合を考えます. 真値からのずれを $\Delta\boldsymbol{\theta} = \boldsymbol{\theta} - \boldsymbol{\theta}^{*}$, $\Delta\boldsymbol{m} = \hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right)$ と書くと, 解くのは $G \Delta\boldsymbol{\theta} = \Delta\boldsymbol{m}$ です.
 
 ヤコビアンのランクが2の場合.
 $$
 \begin{pmatrix} \Delta m_1 \\ \Delta m_2 \end{pmatrix}
-= \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+= \begin{pmatrix} 1 & 1 \\ 1/2 & -1/2 \end{pmatrix}
 \begin{pmatrix} \Delta\theta_1 \\ \Delta\theta_2 \end{pmatrix}
 \quad \Longrightarrow \quad
-\Delta\theta_1 = \frac{\Delta m_1 + \Delta m_2}{2}, \qquad \Delta\theta_2 = \frac{\Delta m_1 - \Delta m_2}{2}.
+\Delta\theta_1 = \frac{\Delta m_1}{2} + \Delta m_2, \qquad \Delta\theta_2 = \frac{\Delta m_1}{2} - \Delta m_2.
 $$
 2本の式は独立な情報を持っているので, $\Delta \boldsymbol{\theta}$ は一意に決まります.
 
@@ -421,7 +421,7 @@ $$
 
 #### 識別の強さと特異値
 
-ここまでは 「解ける・解けない」という2値の話でした. しかし, 実際に数値計算の場面で遭遇するのは, その中間である 「理屈上解けはするが, 現実的な時間で収束しない」という 「弱識別」の状態になります. 極端な話, 上のランク条件は, 2本目の式の係数を $\left(2, 2\right)$ から $\left(2, 2.001\right)$ にズラせばランク条件を満たしたことになります. しかし, 2本目の式は1本目の式とほとんど同じなので, 識別という観点からするとほとんど意味がありません. そのため, ランクという離散的な判定ではなく, 「いちばん効かない方向でも, モーメントはどれだけ動くのか」という連続的な量が要ります. それを与えるのが特異値分解です.
+ここまでは 「解ける・解けない」という2値の話でした. しかし, 実際に数値計算の場面で遭遇するのは, その中間である 「理屈上解けはするが, 現実的な時間で収束しない」という 「弱識別」の状態になります. 極端な話, 上のランク条件は, 2本目の式の係数を $\left(2, 2\right)$ から $\left(2, 2.01\right)$ にズラせばランク条件を満たしたことになります. しかし, 2本目の式は1本目の式とほとんど同じなので, 識別という観点からするとほとんど意味がありません. そのため, ランクという離散的な判定ではなく, 「いちばん効かない方向でも, モーメントはどれだけ動くのか」という連続的な量が要ります. それを与えるのが特異値分解です.
 
 ::: {#prp-svd}
 
@@ -445,7 +445,7 @@ $$
 
 :::
 
-さきほどの2つの $G$ に, 2行目を $\left(2, 2.001\right)$ にずらしたものを加えた3つで計算します.
+さきほどの2つの $G$ に, 2行目を $\left(2, 2.01\right)$ にずらしたものを加えた3つで計算します.
 
 ```{julia}
 #| label: tbl-svd-rank
@@ -453,14 +453,22 @@ $$
 #| output: asis
 #| tbl-cap: "3つの $G$ の特異値と右特異ベクトル"
 #| tbl-notes: "どの $G$ も1行目は $(1, 1)$."
-Gs = ([1.0 1.0; 1.0 -1.0], [1.0 1.0; 2.0 2.001], [1.0 1.0; 2.0 2.0])
+Gs = ([1.0 1.0; 0.5 -0.5], [1.0 1.0; 2.0 2.01], [1.0 1.0; 2.0 2.0])
+
+# singular values and right singular vectors, signed so that the first entry is positive
+function singular_axes(G)
+    svd_G = svd(G)
+    vs = [svd_G.V[:, j] .* sign(svd_G.V[1, j]) for j in 1:2]
+    return svd_G.S, vs
+end
+
 svd_rows = Any[]
 for G in Gs
-    svd_G = svd(G)
+    s, vs = singular_axes(G)
     push!(svd_rows, Any["($(G[2, 1]), $(G[2, 2]))", rank(G),
-        round(svd_G.S[1], digits=3), round(svd_G.S[2], sigdigits=3),
-        round(svd_G.S[1] / svd_G.S[2], sigdigits=3),
-        "("*join(round.(svd_G.V[:, end], digits=3), ", ")*")"])
+        round(s[1], digits=3), round(s[2], sigdigits=3),
+        round(s[1] / s[2], sigdigits=3),
+        "("*join(round.(vs[2], digits=3), ", ")*")"])
 end
 
 pretty_table(permutedims(hcat(svd_rows...));
@@ -469,32 +477,41 @@ pretty_table(permutedims(hcat(svd_rows...));
     backend=:markdown, allow_markdown_in_cells=true)
 ```
 
-1行目が局所識別であり, 特異値が十分大きい値であることがわかります. 3行目がランク落ちのケースであり, $s_2$ がほとんどゼロであり, 識別されないことが表現されています (解析的には $s_2 = 0$ ですが, 浮動小数点の計算ではごく小さい値になります). そして, 2行目が弱識別のケースです. ランク条件は満たしていますが, $v_2$ の方向にほとんどモーメントが動かないことが $s_2$ が非常に小さいことからわかります.
+1行目が局所識別であり, 特異値が十分大きい値であることがわかります. 3行目がランク落ちのケースであり, $s_2$ がほとんどゼロであり, 識別されないことが表現されています (解析的には $s_2 = 0$ ですが, 浮動小数点の計算ではごく小さい値になります). そして, 2行目が弱識別のケースです. ランク条件は満たしていますが, $\boldsymbol{v}_2$ の方向にほとんどモーメントが動かないことが $s_2$ が非常に小さいことからわかります. 1行目と2行目の $\boldsymbol{v}_2$ はほぼ同じ向きなので, 2つの違いは $s_2$ の大きさだけです.
 
-目的関数 $\left\|G\left(\boldsymbol{\theta} - \boldsymbol{\theta}_0\right)\right\|^2$ の等高線を描くと, このことがそのまま図形になります. 等高線は $\boldsymbol{v}_1, \ldots, \boldsymbol{v}_k$ を軸とする楕円で, 軸の長さは $1/s_j$ に比例します. 特異値が小さい方向ほど楕円は細長く伸び, $s_k = 0$ では無限に伸びて平行な溝になります.
+目的関数 $\left\|G\left(\boldsymbol{\theta} - \boldsymbol{\theta}^{*}\right)\right\|^2$ の等高線を描くと, このことがそのまま図形になります. 等高線は $\boldsymbol{v}_1, \ldots, \boldsymbol{v}_k$ を軸とする楕円で, 軸の長さは $1/s_j$ に比例します. 特異値が小さい方向ほど楕円は細長く伸び, $s_k = 0$ では無限に伸びて平行な溝になります.
 
 ```{julia}
 #| label: fig-rank
 #| fig-cap: "Strong and weak identification"
-#| fig-notes: "Contours of $\\|G(\\boldsymbol{\\theta} - \\boldsymbol{\\theta}_0)\\|^2$ around the truth, for the first two $G$ of @tbl-svd-rank. Both have full rank, but at this scale the right one looks flat along $\\boldsymbol{v}_2$."
+#| fig-notes: "Contours of $\\|G(\\boldsymbol{\\theta} - \\boldsymbol{\\theta}^{*})\\|^2$ around the truth, for the first two $G$ of @tbl-svd-rank. Arrows: right singular vectors $\\boldsymbol{v}_j$. Top of each panel: singular values $s_j$. Both have full rank, but at this scale the right one looks flat along $\\boldsymbol{v}_2$."
 #| code-fold: true
 d_grid = range(-1, 1, length=201)
 objective_lin(G, Δθ1, Δθ2) = sum(abs2, G * [Δθ1, Δθ2])
 titles = ["rank 2", "rank 2, weak"]
 
-ps = [contour(d_grid, d_grid, (Δθ1, Δθ2) -> objective_lin(G, Δθ1, Δθ2),
-    levels=12, colorbar=false, title=panel_title, aspect_ratio=1,
-    xlabel=L"\theta_1 - \theta_{10}",
-    ylabel=(k == 1 ? L"\theta_2 - \theta_{20}" : ""))
-      for (k, (G, panel_title)) in enumerate(zip(Gs[1:2], titles))]
-scatter!(ps[1], [0], [0], ms=4, c=:black, label="")
-plot!(ps[2], [-1, 1], [1, -1], lw=2, ls=:dash, c=:black, label="")
-Plots.annotate!(ps[2], 0.42, -0.2, Plots.text(L"\mathbf{v}_2", 11))
-plot(ps..., layout=(1, 2), size=(540, 300), bottom_margin=3Plots.mm,
+ps = map(enumerate(zip(Gs[1:2], titles))) do (k, (G, panel_title))
+    s, vs = singular_axes(G)
+    s_labels = (round(s[1], digits=3), round(s[2], sigdigits=3))
+    p = contour(d_grid, d_grid, (Δθ1, Δθ2) -> objective_lin(G, Δθ1, Δθ2),
+        levels=12, colorbar=false, linealpha=0.6, aspect_ratio=1,
+        title=panel_title, ylims=(-1.05, 1.35),
+        xlabel=L"\theta_1 - \theta_1^*",
+        ylabel=(k == 1 ? L"\theta_2 - \theta_2^*" : ""))
+    Plots.annotate!(p, 0, 1.2, Plots.text(
+        latexstring("s_1 = $(s_labels[1]),\\ s_2 = $(s_labels[2])"), 9))
+    for j in 1:2
+        plot!(p, [0, vs[j][1]], [0, vs[j][2]], arrow=true, lw=1.5, c=:black, label="")
+        Plots.annotate!(p, 1.2 * vs[j][1], 1.2 * vs[j][2],
+            Plots.text(latexstring("\\mathbf{v}_$(j)"), 10))
+    end
+    p
+end
+plot(ps..., layout=(1, 2), size=(540, 320), bottom_margin=3Plots.mm,
     left_margin=3Plots.mm)
 ```
 
-左は同心円で, 底が1点に定まっています. 右は $\boldsymbol{v}_2$ 方向に伸びた溝で, 目で見るかぎり, 谷底に沿ってどこまで動いても目的関数の値は変わりません. 実際には $\boldsymbol{v}_2$ 方向にも $\left(3.2 \times 10^{-4}\right)^2$ の傾きがあり, 谷は $\left|\boldsymbol{\theta} - \boldsymbol{\theta}_0\right| \sim 3000$ のはるか遠方で閉じているのですが, この縮尺ではランク落ち ($s_2 = 0$) の平らな溝とほぼ同じものです.
+左は $\boldsymbol{v}_2$ 方向に伸びた楕円で, 底が1点に定まっています. 長軸と短軸の比は $s_1 / s_2 = 2$ です. 右もほぼ同じ向きの楕円ですが, $s_1 / s_2$ が約1000なので, この縮尺では $\boldsymbol{v}_2$ 方向に伸びた溝にしか見えず, 谷底に沿ってどこまで動いても目的関数の値は変わらないように見えます. 実際には $\boldsymbol{v}_2$ 方向に $t$ だけ動くと目的関数は $s_2^2 t^2 = \left(3.2 \times 10^{-3}\right)^2 t^2$ だけ増えるので, 値が $1$ の等高線は $\boldsymbol{v}_2$ 方向に $1/s_2 \approx 317$ の距離まで伸びています. この縮尺では, ランク落ち ($s_2 = 0$) の平らな溝とほぼ同じものです.
 
 最適化アルゴリズムは谷底のどこかで「収束」しますが, どこに止まるかを決めているのは初期値と丸め誤差です. 識別ができているかどうかの判定は, 収束した点の近くでのヤコビアンの特異値を見ればできます. また, 特異値の計算は候補となるパラメータ値でモデルを微分するだけなので, 推定の前にモデルとモーメントの設計を点検する道具になります.
 
@@ -591,9 +608,9 @@ $$
 
 ## 最小距離推定量の漸近分布と最適な重み
 
-@prp-gmm-avar の条件が成り立つとし, $G = \partial \boldsymbol{m}\left(\boldsymbol{\theta}_0\right) / \partial \boldsymbol{\theta}^\top$ ($p \times k$), $V = \lim_{N \to \infty} \operatorname{Var}\left(\sqrt{N}\left(\hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}_0\right)\right)\right)$ とおくと,
+@prp-gmm-avar の条件が成り立つとし, $G = \partial \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right) / \partial \boldsymbol{\theta}^\top$ ($p \times k$), $V = \lim_{N \to \infty} \operatorname{Var}\left(\sqrt{N}\left(\hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right)\right)\right)$ とおくと,
 $$
-\sqrt{N}\left(\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}_0\right) \xrightarrow{\ d\ } \mathcal{N}\left(\boldsymbol{0},\ \Lambda V \Lambda^\top\right),
+\sqrt{N}\left(\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}^{*}\right) \xrightarrow{\ d\ } \mathcal{N}\left(\boldsymbol{0},\ \Lambda V \Lambda^\top\right),
 \qquad
 \Lambda = \left(G^\top W G\right)^{-1} G^\top W.
 $$ {#eq-md-avar}
@@ -603,11 +620,11 @@ $$ {#eq-md-avar}
 
 これは @prp-gmm-avar を最小距離推定に当てはめただけです. $\boldsymbol{g}\left(\boldsymbol{x}_i, \boldsymbol{\theta}\right) = \boldsymbol{h}\left(\boldsymbol{x}_i\right) - \boldsymbol{m}\left(\boldsymbol{\theta}\right)$ なので $\bar{\boldsymbol{g}}_N\left(\boldsymbol{\theta}\right) = \hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}\right)$ です. したがって @prp-gmm-avar のヤコビアンは $-G$ で, モーメントの分散共分散行列は
 $$
-V = \lim_{N \to \infty} \operatorname{Var}\left(\sqrt{N}\left(\hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}_0\right)\right)\right) = \lim_{N \to \infty} \operatorname{Var}\left(\sqrt{N}\, \hat{\boldsymbol{m}}\right)
+V = \lim_{N \to \infty} \operatorname{Var}\left(\sqrt{N}\left(\hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right)\right)\right) = \lim_{N \to \infty} \operatorname{Var}\left(\sqrt{N}\, \hat{\boldsymbol{m}}\right)
 $$ {#eq-md-v}
-です. $\boldsymbol{m}\left(\boldsymbol{\theta}_0\right)$ は確率変数ではなくただの定数なので, 分散を取ると消えます. つまり $V$ はデータのモーメント $\hat{\boldsymbol{m}}$ の分散共分散行列そのもので, モデルにもパラメータにも依存しません. @eq-gmm-avar に代入すると $-G$ の符号は打ち消し合って $\left(G^\top W G\right)^{-1} G^\top W V W G \left(G^\top W G\right)^{-1} = \Lambda V \Lambda^\top$ となり, 最適な重みも @prp-gmm-avar の $W = V^{-1}$ そのままです. 最適な重みがパラメータに依存せずデータから計算できるので, 最小距離推定の場合は2段階推定をする必要はありません.
+です. $\boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right)$ は確率変数ではなくただの定数なので, 分散を取ると消えます. つまり $V$ はデータのモーメント $\hat{\boldsymbol{m}}$ の分散共分散行列そのもので, モデルにもパラメータにも依存しません. @eq-gmm-avar に代入すると $-G$ の符号は打ち消し合って $\left(G^\top W G\right)^{-1} G^\top W V W G \left(G^\top W G\right)^{-1} = \Lambda V \Lambda^\top$ となり, 最適な重みも @prp-gmm-avar の $W = V^{-1}$ そのままです. 最適な重みがパラメータに依存せずデータから計算できるので, 最小距離推定の場合は2段階推定をする必要はありません.
 
-$\Lambda$ は「データのモーメントが1単位動いたとき推定値がどれだけ動くか」を並べた $k \times p$ 行列で, 推定量は漸近的に $\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}_0 \simeq \Lambda\left(\hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}_0\right)\right)$ と書けます. モーメントの誤差の分散 $V$ が $\Lambda$ を通って推定値の分散になる, ということです. この $\Lambda$ は, 標準誤差 (@sec-md-estimation) にも感応度 (@sec-md-sensitivity) にも出てきます. 最適な重み $V^{-1}$ は, 分散の小さい, つまり精度よく測れているモーメントのずれほど重く数え, 互いに相関するモーメントは重なっている情報を割り引いて数える重み付けです.
+$\Lambda$ は「データのモーメントが1単位動いたとき推定値がどれだけ動くか」を並べた $k \times p$ 行列で, 推定量は漸近的に $\hat{\boldsymbol{\theta}} - \boldsymbol{\theta}^{*} \simeq \Lambda\left(\hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right)\right)$ と書けます. モーメントの誤差の分散 $V$ が $\Lambda$ を通って推定値の分散になる, ということです. この $\Lambda$ は, 標準誤差 (@sec-md-estimation) にも感応度 (@sec-md-sensitivity) にも出てきます. 最適な重み $V^{-1}$ は, 分散の小さい, つまり精度よく測れているモーメントのずれほど重く数え, 互いに相関するモーメントは重なっている情報を割り引いて数える重み付けです.
 
 モデル側 $\boldsymbol{m}\left(\boldsymbol{\theta}\right)$ を, シミュレーションによって計算する場合を, とくに SMM (simulated method of moments) と呼びます. 推定量が変わるわけではなく, $\boldsymbol{m}\left(\boldsymbol{\theta}\right)$ の計算方法の名前です. 以下の例ではモデル側の量が2次元の積分になるので, シミュレーション (モンテカルロ法) は使わず求積で計算します.
 
@@ -1105,9 +1122,9 @@ $$
 $$
 ここで, $W$ は $p \times p$ の半正定値な重み行列である.
 
-$G = \partial \boldsymbol{m}\left(\boldsymbol{\theta}_0\right) / \partial \boldsymbol{\theta}^\top$, $V$ を $\sqrt{N}\left(\hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}_0\right)\right)$ の漸近分散共分散行列とする. この時, 関心のある量 $r\left(\boldsymbol{\theta}\right)$ について, $\boldsymbol{\lambda} = \partial r\left(\boldsymbol{\theta}_0\right) / \partial \boldsymbol{\theta}$, $\boldsymbol{x} = W G \left(G^\top W G\right)^{-1} \boldsymbol{\lambda}$ とおくと, デルタ法 (@prp-delta-method) よりつぎの漸近分布が得られる.
+$G = \partial \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right) / \partial \boldsymbol{\theta}^\top$, $V$ を $\sqrt{N}\left(\hat{\boldsymbol{m}} - \boldsymbol{m}\left(\boldsymbol{\theta}^{*}\right)\right)$ の漸近分散共分散行列とする. この時, 関心のある量 $r\left(\boldsymbol{\theta}\right)$ について, $\boldsymbol{\lambda} = \partial r\left(\boldsymbol{\theta}^{*}\right) / \partial \boldsymbol{\theta}$, $\boldsymbol{x} = W G \left(G^\top W G\right)^{-1} \boldsymbol{\lambda}$ とおくと, デルタ法 (@prp-delta-method) よりつぎの漸近分布が得られる.
 $$
-\sqrt{N}\left(r\left(\hat{\boldsymbol{\theta}}\right) - r\left(\boldsymbol{\theta}_0\right)\right) \xrightarrow{d} \mathcal{N}\left(0,\ \boldsymbol{x}^\top V \boldsymbol{x}\right)
+\sqrt{N}\left(r\left(\hat{\boldsymbol{\theta}}\right) - r\left(\boldsymbol{\theta}^{*}\right)\right) \xrightarrow{d} \mathcal{N}\left(0,\ \boldsymbol{x}^\top V \boldsymbol{x}\right)
 $$
 $V$ の対角成分 $\left(\sigma_1^2, \ldots, \sigma_p^2\right)$ だけが既知のとき,
 $$
