@@ -469,31 +469,49 @@ $$
 
 :::
 
-### @eq-lc-weight の導出 {#prf-lc-weight}
-
-@eq-lc-weight を導きます. 導出は @theloudis2025 に従います.
+### @prp-lc-weight の証明 {#prf-lc-weight}
 
 ::: {.proof}
 
-期 $t$ までに実現したショック (賃金 $\boldsymbol{W}_t$, distribution factor $\boldsymbol{Z}_t$ など) の履歴を $s^t$ と書き, 簡単のためショックは離散的とする. 家計が選ぶのは労働時間 $h_{1t}, h_{2t}$ と貯蓄 $a_{t+1}$ で, 履歴 $s^t$ に応じて決めてよい. 消費 $q_t$ は予算制約から
+@theloudis2025 [Section 2.3.2, p. 365] の更新則を, 各期の効用に掛かる係数を集めて導く.
+
+期 $t$ までに実現したショック (賃金 $\boldsymbol{W}_t$, distribution factor $\boldsymbol{Z}_t$ など) の履歴を $s^t$ と書き, 簡単のためショックは離散的とする. 家計が選ぶのは労働時間 $h_{1t}, h_{2t}$ と貯蓄 $a_{t+1}$ で, 履歴 $s^t$ に応じて決めてよい. @eq-commit-budget から消費 $q_t$ は
 $$
-q_t = \left(1 + r\right) a_t + w_{1t} h_{1t} + w_{2t} h_{2t} - a_{t+1}
+q_t = \left(1 + r\right) a_t + T_t\left(w_{1t}h_{1t} + w_{2t}h_{2t}\right) - a_{t+1}
 $$
-と決まるので ($r$ は利子率, $a_0$ は所与で $a_{\bar{t} + 1} = 0$), これを効用に代入し, $u_{jt} = u_j\left(q_t, h_{jt}\right)$ と略記する. 予算制約は @theloudis2025 では税・給付を通した可処分所得で書かれているが, 以下の導出には関係しないので省いた. 結婚時のウェイト $\mu_{j0} = \mu_j\left(\Omega_0\right)$ のもとで, 限定コミットメントの家計の問題は
+と決まる ($a_0$ は所与で $a_{\bar{t} + 1} = 0$). これを効用に代入し, $u_{jt} = u_j\left(q_t, h_{jt}\right)$ と略記する. 以下ではラグランジアンで各期の効用に掛かる係数を集めるため, $T_t$ の関数形は任意でよい. 結婚時のウェイト $\mu_{j0} = \mu_j\left(\Omega_0\right)$ のもとで, 限定コミットメントの家計の問題は
 $$
 \begin{aligned}
 \max_{\left\{h_{1t}, h_{2t}\right\}_{t=0}^{\bar{t}},\ \left\{a_{t+1}\right\}_{t=0}^{\bar{t} - 1}}\ & \sum_{j=1}^{2} \mu_{j0}\, \mathbb{E}_0 \sum_{t=0}^{\bar{t}} \beta^t u_{jt} \\
 \text{s.t.}\ & \mathbb{E}_t \sum_{\tau = t}^{\bar{t}} \beta^{\tau - t} u_{j\tau} \geq \tilde{V}_{jt}\left(\Omega_{jt}\right), \quad t = 1, \ldots, \bar{t},\ j = 1, 2
 \end{aligned}
 $$
-である. 制約は参加制約 @eq-participation で, 各期のすべての履歴 $s^t$ で課される. 参加制約を外せば完全コミットメントの問題になる.
+である. 制約は参加制約 @eq-participation で, 各期の実現確率が正のすべての履歴 $s^t$ で課される. 参加制約を外せば完全コミットメントの問題になる.
 
-参加制約に Lagrange 乗数を掛けて目的関数に入れる. 履歴 $s^t$ での $j$ の参加制約の乗数を $\beta^t \Pr\left(s^t\right) \nu_{jt}\left(s^t\right)$ と基準化する. $\nu_{jt}\left(s^t\right) \geq 0$ で, 制約が等号で成り立たない履歴ではゼロである (相補スラック条件). 確率で重み付けた和は期待値なので, 期 $t$ の参加制約に乗数を掛けてすべての履歴について足したものは
+各人 $j$, 各期 $t \geq 1$, 各履歴 $s^t$ の参加制約に, それぞれ乗数 $\lambda_{jt}\left(s^t\right) \geq 0$ を割り当てる. その履歴での外部オプションを $\tilde{V}_{jt}\left(s^t\right)$ と略記する. 目的関数に, 各制約の左辺から右辺を引いて乗数を掛けた項を足すと, ラグランジアンは
 $$
-\sum_{s^t} \beta^t \Pr\left(s^t\right) \nu_{jt}\left(s^t\right) \left(\mathbb{E}_t \sum_{\tau = t}^{\bar{t}} \beta^{\tau - t} u_{j\tau} - \tilde{V}_{jt}\right)
-= \mathbb{E}_0 \left[\beta^t \nu_{jt} \left(\mathbb{E}_t \sum_{\tau = t}^{\bar{t}} \beta^{\tau - t} u_{j\tau} - \tilde{V}_{jt}\right)\right]
+\begin{aligned}
+\mathcal{L}
+&= \sum_{j=1}^{2} \mu_{j0}\, \mathbb{E}_0 \sum_{t=0}^{\bar{t}} \beta^t u_{jt} \\
+&\quad + \sum_{j=1}^{2} \sum_{t=1}^{\bar{t}} \sum_{s^t} \lambda_{jt}\left(s^t\right)
+\left(\mathbb{E}\left[\left.\sum_{\tau=t}^{\bar{t}} \beta^{\tau-t} u_{j\tau} \,\right|\, s^t\right] - \tilde{V}_{jt}\left(s^t\right)\right).
+\end{aligned}
 $$
-となる. したがって Lagrangian は
+相補スラック条件より, 参加制約が厳密な不等号で成り立つ履歴では $\lambda_{jt}\left(s^t\right) = 0$ である.
+
+期 $0$ の情報のもとで履歴 $s^t$ が実現する確率を $p_t\left(s^t\right)$ と書く. 実現しうる履歴について, 乗数を
+$$
+\nu_{jt}\left(s^t\right) := \frac{\lambda_{jt}\left(s^t\right)}{\beta^t p_t\left(s^t\right)}
+$$
+と正規化する. この定義を代入すると, ラグランジアンの第2項にある各 $j,t$ の履歴についての和は, 確率 $p_t\left(s^t\right)$ で重み付けた期待値になる.
+$$
+\begin{aligned}
+&\sum_{s^t} p_t\left(s^t\right) \beta^t \nu_{jt}\left(s^t\right)
+\left(\mathbb{E}\left[\left.\sum_{\tau=t}^{\bar{t}} \beta^{\tau-t} u_{j\tau} \,\right|\, s^t\right] - \tilde{V}_{jt}\left(s^t\right)\right) \\
+&\qquad = \mathbb{E}_0 \left[\beta^t \nu_{jt} \left(\mathbb{E}_t \sum_{\tau=t}^{\bar{t}} \beta^{\tau-t} u_{j\tau} - \tilde{V}_{jt}\right)\right].
+\end{aligned}
+$$
+この式で, $\nu_{jt}$ と $\tilde{V}_{jt}$ は実現した履歴で評価する. 各 $j,t$ の項を足し合わせると, ラグランジアンは
 $$
 \mathcal{L}
 = \sum_{j} \mu_{j0}\, \mathbb{E}_0 \sum_{t=0}^{\bar{t}} \beta^t u_{jt}
@@ -501,7 +519,7 @@ $$
 $$
 である.
 
-あとは第2項を整理する. $\nu_{jt}$ は履歴 $s^t$ の関数で期 $t$ に分かっているので, 繰り返し期待値の法則から
+第2項のうち, まず効用を含む部分を整理する. $\nu_{jt}$ は履歴 $s^t$ の関数で期 $t$ に分かっているので, 繰り返し期待値の法則を適用できる. また, $\beta^t \beta^{\tau-t} = \beta^\tau$ なので,
 $$
 \mathbb{E}_0 \left[\beta^t \nu_{jt}\, \mathbb{E}_t \sum_{\tau = t}^{\bar{t}} \beta^{\tau - t} u_{j\tau}\right]
 = \mathbb{E}_0 \sum_{\tau = t}^{\bar{t}} \beta^{\tau} \nu_{jt}\, u_{j\tau}
@@ -511,15 +529,140 @@ $$
 \sum_{t=1}^{\bar{t}} \sum_{\tau = t}^{\bar{t}} \beta^{\tau} \nu_{jt}\, u_{j\tau}
 = \sum_{\tau = 1}^{\bar{t}} \beta^{\tau} u_{j\tau} \sum_{t=1}^{\tau} \nu_{jt}
 $$
-なので, Lagrangian は
+である. したがって, 期 $\tau$ の効用には初期ウェイト $\mu_{j0}$ に加えて, 期 $1$ から期 $\tau$ までの乗数がかかる. 外部オプションの項も含めると, ラグランジアンは
 $$
+\begin{aligned}
 \mathcal{L}
-= \mathbb{E}_0 \sum_{\tau = 0}^{\bar{t}} \beta^{\tau} \sum_j \mu_{j\tau}\, u_{j\tau}
+&= \mathbb{E}_0 \sum_{\tau = 0}^{\bar{t}} \beta^{\tau} \sum_j \left(\mu_{j0} + \sum_{t=1}^{\tau} \nu_{jt}\right) u_{j\tau}
+- \sum_j \mathbb{E}_0 \sum_{t=1}^{\bar{t}} \beta^t \nu_{jt}\, \tilde{V}_{jt} \\
+&= \mathbb{E}_0 \sum_{\tau = 0}^{\bar{t}} \beta^{\tau} \sum_j \mu_{j\tau}\, u_{j\tau}
 - \sum_j \mathbb{E}_0 \sum_{t=1}^{\bar{t}} \beta^t \nu_{jt}\, \tilde{V}_{jt},
 \qquad
 \mu_{j\tau} := \mu_{j0} + \sum_{t=1}^{\tau} \nu_{jt}
+\end{aligned}
 $$
 と書ける. 第1項は, 期ごと・履歴ごとに変わるウェイト $\mu_{j\tau}$ を付けた効用の加重和である. 期 $\tau$ の効用にかかる重みは $\mu_{j\tau}$ であり, 定義から $\mu_{j\tau} = \mu_{j, \tau - 1} + \nu_{j\tau}$ が成り立つ. これが @eq-lc-weight である. 参加制約のない完全コミットメントでは $\nu_{jt} = 0$ なので, $\mu_{j\tau} = \mu_{j0}$ が一定になる. 外部オプションの価値 $\tilde{V}_{jt}$ が家計の選択 (離婚時に分ける資産など) に依存する場合は, 第2項から各期の目的関数に追加の項が加わるが [@theloudis2025], 効用にかかる重みの動きは変わらない.
+
+:::
+
+### @prp-commitment-framework の証明 {#prf-commitment-framework}
+
+::: {.proof}
+
+労働時間の一階条件と Pareto ウェイトの更新則を一次近似する. 以下は @theloudis2025 [Sections 3.1–3.2, pp. 369–372] の式 (7)–(9) に対応する.
+
+#### 労働時間の一階条件
+
+$j \in \{1,2\}$ を配偶者の一方, $-j$ をその相手とする. $q_t$ は共同消費, $h_{jt} > 0$ は労働時間, $w_{jt}$ は賃金, $y_{jt} = w_{jt}h_{jt}$ は個人の稼ぎ, $y_t = y_{jt} + y_{-jt}$ は世帯の稼ぎである. 選好に入る人口学的変数はここでは固定し, $\Delta x_t = x_t - x_{t-1}$ と書く. @eq-commit-tax の近似を @eq-commit-budget に代入すると, 労働時間の内点条件は
+$$
+\mu_{jt}\bigl[-u_{j,h}(q_t,h_{jt})\bigr]
+= \lambda_t T_t'(y_t) w_{jt}
+= \lambda_t(1-\chi_t)(1-\kappa_t)y_t^{-\kappa_t}w_{jt}
+$$ {#eq-commitment-hours-foc}
+となる. $\lambda_t$ は期ごとの予算制約の乗数である. 追加の1時間がもたらす限界不効用に自分の Pareto ウェイトを掛けたものが, 税引き後の限界的な稼ぎを資産の限界効用で評価したものに等しい.
+
+隣り合う期の累進度を $\kappa_t = \kappa_{t-1} = \kappa$ と置き, @eq-commitment-hours-foc の両辺の対数の一階差をとると,
+$$
+\Delta\log(-u_{j,h})
+= \Delta\log(1-\chi_t) + \Delta\log\lambda_t
+- \kappa\Delta\log y_t + \Delta\log w_{jt} - \Delta\log\mu_{jt}
+$$ {#eq-commitment-hours-difference}
+を得る. @eq-commitment-hours-difference の左辺を前期の消費・時間のまわりで一次近似する. 微分を前期で評価して $\alpha_j = u_{j,h}/u_{j,hh} > 0$, $\zeta_j = u_{j,hq}/u_{j,h}$ と書けば,
+$$
+\Delta\log(-u_{j,h})
+\approx \alpha_j^{-1} h_{j,t-1}\Delta\log h_{jt}
++ \zeta_j q_{t-1}\Delta\log q_t .
+$$ {#eq-commitment-marginal-disutility}
+となる. 一方, $s_{j,t-1} = y_{j,t-1}/y_{t-1}$ を前期の稼ぎのシェアとすると, $\Delta\log y_{jt} = \Delta\log w_{jt} + \Delta\log h_{jt}$ より,
+$$
+\Delta\log y_t \approx
+s_{j,t-1}\bigl(\Delta\log w_{jt}+\Delta\log h_{jt}\bigr)
++ s_{-j,t-1}\Delta\log y_{-jt}.
+$$ {#eq-commitment-earnings-growth}
+と近似できる. @eq-commitment-marginal-disutility と @eq-commitment-earnings-growth を @eq-commitment-hours-difference に代入し, $\Delta\log h_{jt}$ を左辺に集めると, その係数は $\alpha_j^{-1}h_{j,t-1} + \kappa s_{j,t-1}$ となる. $\delta_{jt} = \bigl(\alpha_j^{-1} + \kappa s_{j,t-1}/h_{j,t-1}\bigr)^{-1} > 0$ とおくと,
+$$
+\begin{aligned}
+\Delta\log h_{jt} \approx \frac{\delta_{jt}}{h_{j,t-1}}
+\bigl[&
+\Delta\log(1-\chi_t)
+-\kappa s_{-j,t-1}\Delta\log y_{-jt}
++\Delta\log\lambda_t
+-\zeta_j q_{t-1}\Delta\log q_t \\
+&+(1-\kappa s_{j,t-1})\Delta\log w_{jt}
+-\Delta\log\mu_{jt}\bigr].
+\end{aligned}
+$$ {#eq-commitment-hours}
+を得る. @eq-commitment-hours では, 配偶者の賃金による税・所得効果は配偶者の稼ぎ $y_{-jt}$ と $\lambda_t$ を通じて入る. これらを制御すると, 配偶者の現在の賃金が効く経路は $\mu_{jt}$ に限られる. 自分の現在の賃金には代替効果もある.
+
+#### Pareto ウェイトの成長率
+
+限定コミットメントでは, @eq-lc-weight の更新則を, 時間とともに変わる分配要因 $z_t$ が1つの場合に $\mu_{jt} = g_j(z_t,\mu_{j,t-1})$ と書ける. 参加制約が拘束的になるとウェイトは跳ぶ. 論文にならい, ここでは $g_j$ を滑らかに近似する. $x_t = \log z_t$, $m_t = \log \mu_{jt}$, $G_j(x,m) = \log g_j(\exp x,\exp m)$ と書くと, $t \geq 2$ では
+$$
+\begin{aligned}
+\Delta m_t
+&\approx G_j(x_t,m_{t-1}) - G_j(x_{t-1},m_{t-2}) \\
+&\approx e_z\Delta x_t + e_L\Delta m_{t-1},
+\end{aligned}
+$$ {#eq-commitment-weight-recursion}
+となる. $e_z$ と $e_L$ は $G_j$ の第1, 第2引数の偏微分である. 論文の近似では限定コミットメントの持続性を $0 < e_L \leq 1$ とする. 結婚直前のウェイト $m_{-1}$ を世帯間で共通とし, 結婚時のウェイト形成を $\Delta m_0 = m_0-m_{-1} = e_{\theta}\theta_0$ とする. 結婚直後の更新にも @eq-commitment-weight-recursion を用い, 係数を時点間で一定とおいて結婚時までさかのぼって代入すると,
+$$
+\begin{aligned}
+\Delta m_t
+&\approx e_z\Delta x_t + e_L e_z\Delta x_{t-1}
++ \cdots + e_L^{t-1} e_z\Delta x_1 + e_L^t\Delta m_0 \\
+&= \sum_{\tau=0}^{t-1} e_L^{\tau} e_z\,\Delta\log z_{t-\tau}
++ e_L^t e_{\theta}\theta_0.
+\end{aligned}
+$$ {#eq-commitment-weight-growth}
+を得る. @eq-commitment-weight-growth で $\tau=1$ とすると, 1期前のショックによるウェイト成長率への寄与は $e_L e_z\Delta\log z_{t-1}$ である. $0 < e_L < 1$ なら, 古いショックほど係数の絶対値は小さくなる. 係数を時点別に評価する場合は, $e_L^\tau$ に代わって介在する $\tau$ 期の持続性の積が掛かる.
+
+完全コミットメントでは $\mu_{jt} = \mu_{j0}$ のため, $t \geq 1$ で $\Delta\log\mu_{jt}=0$ である. 成長率の式では $e_z=e_L=0$ と置けばこの制約を表せる. コミットメントなしでは, 現在の状態と所与の結婚時の要因から毎期ウェイトを決める. 論文の一次近似では $e_L=0$ となり, 現在の分配要因の変化だけがウェイト成長率に入る. 結婚時の要因はウェイトの水準に効きうるが, この近似の成長率では $e_L^t e_{\theta}\theta_0$ を通じてのみ現れる.
+
+:::
+
+### @prp-commitment-test の証明 {#prf-commitment-test}
+
+::: {.proof}
+
+@prp-commitment-framework の2つの式から回帰式と係数制約を導く. 以下は @theloudis2025 [Sections 3.3, 4.3, pp. 372–377] の式 (10)–(11) に対応する.
+
+夫婦それぞれの賃金変化を $\Delta\log w_{kt} = \boldsymbol{\pi}_k^\top\boldsymbol{x}_{kt}^{w}+\omega_{kt}$ と分け, 予期されなかった成分 $\omega_{kt}$ だけが賃金を通じて交渉力を動かすと仮定する. 自分の賃金の予期された成分は @eq-commitment-hours の代替効果に残る. @eq-commitment-weight-growth を両者の賃金, 資産, 結婚時の分配要因に拡張し, 賃金ショックの係数を $\eta^{w_k}_{j\tau}$, 結婚時の年齢差ダミー $D_k$ の係数を $\eta^{\theta_k}_{jt}$ と書く. 例えば一定係数の近似では $\eta^{w_k}_{j0}=e_{w_k}$, $\eta^{w_k}_{j\tau}=e_L^\tau e_{w_k}$ ($\tau\geq1$), $\eta^{\theta_k}_{jt}=e_L^t e_{\theta_k}$ である.
+
+これを @eq-commitment-hours に代入し, 観察できない $\Delta\log\lambda_t$ を世帯所得と資産の変化や前期の水準で近似する. 税, 配偶者の稼ぎ, 消費, 資産, 人口学的変数に関する項を $\boldsymbol{x}_{jt}$ にまとめると, 賃金を用いる仕様の回帰式は
+$$
+\begin{aligned}
+\Delta\log h_{jt}
+= \frac{1}{h_{j,t-1}}\biggl[
+&\beta_{j[w_{jt}]}\omega_{jt}
++\beta_{j[w_{-jt}]}\omega_{-jt}
++\sum_{\tau=1}^{L}\sum_{k=1}^{2}
+\beta_{j[w_{k,t-\tau}]}\omega_{k,t-\tau}\\
+&+\sum_{k=1}^{2}\beta_{j[\text{young}_k]}D_k
++\boldsymbol{\psi}_j^\top\boldsymbol{x}_{jt}\biggr]
++ \varepsilon_{jt},
+\end{aligned}
+$$ {#eq-commitment-regression}
+となる. $L$ は回帰に含めるラグの数で, 論文の縮約形では観察期間に応じて1期前または2期前までを使い, $\beta$ は一定係数として推定する. 代入した時点での係数と構造の対応は
+$$
+\begin{aligned}
+\beta_{j[w_{jt}]} &= \delta_{jt}\bigl(1-\kappa s_{j,t-1}-\eta^{w_j}_{j0}\bigr),\\
+\beta_{j[w_{-jt}]} &= -\delta_{jt}\eta^{w_{-j}}_{j0},\\
+\beta_{j[w_{k,t-\tau}]} &= -\delta_{jt}\eta^{w_k}_{j\tau}
+\qquad (\tau\geq 1),\\
+\beta_{j[\text{young}_k]} &= -\delta_{jt}\eta^{\theta_k}_{jt}.
+\end{aligned}
+$$
+完全コミットメントでは現在と過去の交渉効果がすべて消える. コミットメントなしでは $e_L=0$ なのでラグと結婚時のダミーの係数が消える. よって各配偶者の式における同時制約は
+$$
+\begin{aligned}
+\mathcal{H}_0^{\mathrm{FC}} &:\
+\beta_{j[w_{-jt}]} = \beta_{j[w_{k,t-\tau}]} = \beta_{j[\text{young}_k]} = 0,\\
+\mathcal{H}_0^{\mathrm{NC}} &:\
+\beta_{j[w_{k,t-\tau}]} = \beta_{j[\text{young}_k]} = 0
+\qquad (k\in\{1,2\},\ 1\leq\tau\leq L).
+\end{aligned}
+$$
+自分の現在の賃金の係数には代替効果が含まれるため, どちらの帰無仮説もこの係数を制約しない. 限定コミットメントの符号予測は $\delta_{jt}>0$ から従う. 賃金ショックがその賃金を得る人の交渉力を高めるなら, 自分の過去のショックの係数は負で, 配偶者の現在と過去のショックの係数は正になる. 結婚時のダミーも, どちらの交渉力を高めると仮定するかで符号が決まる.
 
 :::
 
@@ -1089,28 +1232,28 @@ $$
 
 ::: {.proof}
 
-$\varepsilon_{ni} = s$ で条件付けると, 選択肢 $i$ が選ばれるのは $\varepsilon_{nj} < s + V_{ni} - V_{nj}$ がすべての $j \neq i$ で成り立つときである. $\varepsilon_{nj}$ は独立なので, 条件付き確率は分布関数の積になる.
+$\varepsilon_{ni} = s$ で条件付けると, 選択肢 $i$ が選ばれるのは $\varepsilon_{nj} < s + U_{ni} - U_{nj}$ がすべての $j \neq i$ で成り立つときである. $\varepsilon_{nj}$ は独立なので, 条件付き確率は分布関数の積になる.
 $$
 \text{Prob}\left(\text{choose } i \mid \varepsilon_{ni} = s\right)
-= \prod_{j \neq i} e^{-e^{-\left(s + V_{ni} - V_{nj}\right)}}.
+= \prod_{j \neq i} e^{-e^{-\left(s + U_{ni} - U_{nj}\right)}}.
 $$
 これを $\varepsilon_{ni}$ の密度で積分すると
 $$
-P_{ni} = \int_{-\infty}^{\infty} \left(\prod_{j \neq i} e^{-e^{-\left(s + V_{ni} - V_{nj}\right)}}\right) e^{-s} e^{-e^{-s}}\, ds.
+P_{ni} = \int_{-\infty}^{\infty} \left(\prod_{j \neq i} e^{-e^{-\left(s + U_{ni} - U_{nj}\right)}}\right) e^{-s} e^{-e^{-s}}\, ds.
 $$
-$V_{ni} - V_{ni} = 0$ に注意すると, 最後の因子 $e^{-e^{-s}}$ は積の $j = i$ の項として取り込める. 指数をまとめると
+$U_{ni} - U_{ni} = 0$ に注意すると, 最後の因子 $e^{-e^{-s}}$ は積の $j = i$ の項として取り込める. 指数をまとめると
 $$
 P_{ni}
-= \int_{-\infty}^{\infty} \exp\left(-\sum_{j} e^{-\left(s + V_{ni} - V_{nj}\right)}\right) e^{-s}\, ds
-= \int_{-\infty}^{\infty} \exp\left(-e^{-s} \sum_{j} e^{-\left(V_{ni} - V_{nj}\right)}\right) e^{-s}\, ds.
+= \int_{-\infty}^{\infty} \exp\left(-\sum_{j} e^{-\left(s + U_{ni} - U_{nj}\right)}\right) e^{-s}\, ds
+= \int_{-\infty}^{\infty} \exp\left(-e^{-s} \sum_{j} e^{-\left(U_{ni} - U_{nj}\right)}\right) e^{-s}\, ds.
 $$
 $t = e^{-s}$ と置換する ($dt = -e^{-s}\, ds$ で, $s \colon -\infty \to \infty$ のとき $t \colon \infty \to 0$).
 $$
 P_{ni}
-= \int_{0}^{\infty} \exp\left(-t \sum_{j} e^{-\left(V_{ni} - V_{nj}\right)}\right) dt
-= \left[\frac{\exp\left(-t \sum_{j} e^{-\left(V_{ni} - V_{nj}\right)}\right)}{-\sum_{j} e^{-\left(V_{ni} - V_{nj}\right)}}\right]_{0}^{\infty}
-= \frac{1}{\sum_{j} e^{-\left(V_{ni} - V_{nj}\right)}}
-= \frac{e^{V_{ni}}}{\sum_{j} e^{V_{nj}}}.
+= \int_{0}^{\infty} \exp\left(-t \sum_{j} e^{-\left(U_{ni} - U_{nj}\right)}\right) dt
+= \left[\frac{\exp\left(-t \sum_{j} e^{-\left(U_{ni} - U_{nj}\right)}\right)}{-\sum_{j} e^{-\left(U_{ni} - U_{nj}\right)}}\right]_{0}^{\infty}
+= \frac{1}{\sum_{j} e^{-\left(U_{ni} - U_{nj}\right)}}
+= \frac{e^{U_{ni}}}{\sum_{j} e^{U_{nj}}}.
 $$
 
 :::
@@ -1121,16 +1264,16 @@ $$
 
 独立性より, 最大値の分布関数は各分布関数の積である.
 $$
-\text{Prob}\left(\max_j U_j \leq x\right)
-= \prod_{j} \text{Prob}\left(\varepsilon_j \leq x - V_j\right)
-= \prod_{j} e^{-e^{-\left(x - V_j\right)}}
-= \exp\left(-\sum_j e^{-\left(x - V_j\right)}\right).
+\text{Prob}\left(\max_j u_j \leq x\right)
+= \prod_{j} \text{Prob}\left(\varepsilon_j \leq x - U_j\right)
+= \prod_{j} e^{-e^{-\left(x - U_j\right)}}
+= \exp\left(-\sum_j e^{-\left(x - U_j\right)}\right).
 $$
 指数の中を整理すると
 $$
-\sum_j e^{-\left(x - V_j\right)} = e^{-x} \sum_j e^{V_j} = e^{-\left(x - \ln \sum_j e^{V_j}\right)}
+\sum_j e^{-\left(x - U_j\right)} = e^{-x} \sum_j e^{U_j} = e^{-\left(x - \ln \sum_j e^{U_j}\right)}
 $$
-となり, これは位置パラメータ $\ln \sum_j e^{V_j}$ の第一種極値分布の分布関数である.
+となり, これは位置パラメータ $\ln \sum_j e^{U_j}$ の第一種極値分布の分布関数である.
 
 :::
 
@@ -1147,7 +1290,37 @@ $$
 $$
 最後の等号はガンマ関数の微分に関する既知の結果 $\int_0^{\infty} e^{-t} \ln t\, dt = \Gamma'\left(1\right) = -\gamma$ による.
 
-Step2: @prp-gumbel-max より, $\max_j U_j$ は「標準的な第一種極値分布に従う確率変数に定数 $\ln \sum_j e^{V_j}$ を足したもの」と同じ分布を持つ. よって期待値は $\ln \sum_j e^{V_j} + \gamma$ である.
+Step2: @prp-gumbel-max より, $\max_j u_j$ は「標準的な第一種極値分布に従う確率変数に定数 $\ln \sum_j e^{U_j}$ を足したもの」と同じ分布を持つ. よって期待値は $\ln \sum_j e^{U_j} + \gamma$ である.
+
+:::
+
+### @thm-mfe-existence の証明 {#prf-mfe-existence}
+
+::: {.proof}
+
+男性の独身者数を並べたベクトルを $\boldsymbol{a} = \left(a_x\right)_{x \in \mathcal{X}}$, 女性の独身者数を並べたベクトルを $\boldsymbol{b} = \left(b_y\right)_{y \in \mathcal{Y}}$ と書き, ベクトルの不等号は成分ごとに読む. $\boldsymbol{b}$ を与えたときの @alg-mfe の Step $2t+1$ の方程式
+$$
+f_x\left(a_x; \boldsymbol{b}\right) := a_x + \sum_{y \in \mathcal{Y}} \mathcal{M}_{xy}\left(a_x, b_y\right) = n_x
+$$
+の解を並べたものを $A\left(\boldsymbol{b}\right)$, $\boldsymbol{a}$ を与えたときの Step $2t+2$ の方程式
+$$
+g_y\left(b_y; \boldsymbol{a}\right) := b_y + \sum_{x \in \mathcal{X}} \mathcal{M}_{xy}\left(a_x, b_y\right) = m_y
+$$
+の解を並べたものを $B\left(\boldsymbol{a}\right)$ と書く. アルゴリズムの列は $\boldsymbol{b}^{0} = \left(m_y\right)_{y \in \mathcal{Y}}$, $\boldsymbol{a}^{2t+1} = A\left(\boldsymbol{b}^{2t}\right)$, $\boldsymbol{b}^{2t+2} = B\left(\boldsymbol{a}^{2t+1}\right)$ であり, $a_x^{2t+1} = \mu_{x0}^{2t+1}$, $b_y^{2t} = \mu_{0y}^{2t}$ である.
+
+Step1: $A$ と $B$ は減少写像である. すなわち $\boldsymbol{b} \leq \boldsymbol{b}'$ ならば $A\left(\boldsymbol{b}\right) \geq A\left(\boldsymbol{b}'\right)$ である. $f_x\left(a_x; \boldsymbol{b}\right)$ は $a_x$ について狭義増加であり, @prp-mmf-props より $\boldsymbol{b}$ について増加である. $a = A_x\left(\boldsymbol{b}\right)$, $a' = A_x\left(\boldsymbol{b}'\right)$ とおくと
+$$
+f_x\left(a'; \boldsymbol{b}'\right) = n_x = f_x\left(a; \boldsymbol{b}\right) \leq f_x\left(a; \boldsymbol{b}'\right)
+$$
+であり, $f_x\left(\cdot; \boldsymbol{b}'\right)$ が狭義増加なので $a' \leq a$ を得る. 独身女性が減ると, 同じ独身男性の数のもとでのマッチ数が減るので, 方程式を満たす独身男性の数は小さくならない, ということである. $B$ についても, $g_y$ を使って同様に示せる.
+
+Step2: $\boldsymbol{b}^{2t}$ は $t$ について非増加である. Step1 より, 合成写像 $T = B \circ A$ は順序を保つ. $\boldsymbol{b} \leq \boldsymbol{b}'$ ならば $A\left(\boldsymbol{b}\right) \geq A\left(\boldsymbol{b}'\right)$ であり, したがって $T\left(\boldsymbol{b}\right) \leq T\left(\boldsymbol{b}'\right)$ だからである. $\mathcal{M}_{xy} \geq 0$ なので, $g_y$ の方程式の解は必ず $b_y \leq m_y$ を満たし, $\boldsymbol{b}^{2} \leq \boldsymbol{b}^{0}$ である. $\boldsymbol{b}^{2t+2} \leq \boldsymbol{b}^{2t}$ を仮定すると
+$$
+\boldsymbol{b}^{2t+4} = T\left(\boldsymbol{b}^{2t+2}\right) \leq T\left(\boldsymbol{b}^{2t}\right) = \boldsymbol{b}^{2t+2}
+$$
+となり, 帰納法によりすべての $t$ で $\boldsymbol{b}^{2t+2} \leq \boldsymbol{b}^{2t}$ が成り立つ. さらに Step1 より $\boldsymbol{a}^{2t+3} = A\left(\boldsymbol{b}^{2t+2}\right) \geq A\left(\boldsymbol{b}^{2t}\right) = \boldsymbol{a}^{2t+1}$ なので, $\boldsymbol{a}^{2t+1}$ は $t$ について非減少である.
+
+Step3: 収束. $\left(\mu_{0y}^{t}\right)$ は $0$ を下界とする非増加列なので収束し, $\left(\mu_{x0}^{t}\right)$ は $n_x$ を上界とする非減少列なので収束する. $\mathcal{M}_{xy}$ が連続なので, Step $2t+1$ と Step $2t+2$ の方程式で極限をとると, 極限は @eq-mfe-system を満たす.
 
 :::
 

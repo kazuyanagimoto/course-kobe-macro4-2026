@@ -388,7 +388,7 @@ $$
 
 男性のタイプ $i$, 女性のタイプ $j$ は, それぞれ (賃金 $w$, 学歴, 家族観指数) の組です. タイプ $i$ の独身男性の分布を $n_m\left(i\right)$, タイプ $j$ の独身女性の分布を $n_f\left(j\right)$, タイプの組 $\left(i, j\right)$ の夫婦の分布を $m\left(i, j\right)$ と書き, 独身の総数を $N_m = \int n_m\left(i\right) di$, $N_f = \int n_f\left(j\right) dj$ とします. これらはいずれも内生変数です.
 
-サーチをするのは独身者だけです. 出会いは CRS のマッチング関数で生まれ, 1人あたりの出会い率は $\lambda = \xi \left(N_m N_f\right)^{-1/2}$ です. 出会った男女はマッチの質 $z \sim \log \mathcal{N}(0, \sigma)$ (CDF を $G(z)$ とおく) を引き, 双方が合意すれば結婚します. 合意するかどうかはタイプの組と $z$ の実現で決まるので, 観察される $i, j$ から結婚に至る確率は @eq-gousse2017-alpha で表されます.
+サーチをするのは独身者だけです. 出会いは CRS のマッチング関数で生まれ,^[ここでのマッチング関数はサーチ理論の意味で, 探している人の数から出会いの数を与えます. @sec-frictionless で扱う @galichon2019 のマッチング関数 (@prp-matching-function) は, 独身者の数から夫婦の数を与える均衡の関係で, 別のものです.] 1人あたりの出会い率は $\lambda = \xi \left(N_m N_f\right)^{-1/2}$ です. 出会った男女はマッチの質 $z \sim \log \mathcal{N}(0, \sigma)$ (CDF を $G(z)$ とおく) を引き, 双方が合意すれば結婚します. 合意するかどうかはタイプの組と $z$ の実現で決まるので, 観察される $i, j$ から結婚に至る確率は @eq-gousse2017-alpha で表されます.
 $$
 \alpha_{ij} = \int \mathbb{1}_{ij}\left(z\right) dG\left(z\right).
 $$ {#eq-gousse2017-alpha}
