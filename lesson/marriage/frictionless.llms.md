@@ -14,9 +14,9 @@ Code
 
 意思決定者 \\n\\ が \\J\\ 個の選択肢から1つを選ぶ状況を考えます. 意思決定者自身は各選択肢の効用を知って選んでいますが, 研究者はその一部しか観察できません. そこで, 効用を研究者が観察・特定できる部分と, できない部分に分解します.
 
-**定義 8.1 (確率効用モデル (Random Utility Model))** 意思決定者 \\n\\ は選択肢 \\j = 1, \ldots, J\\ のうち, 効用 \\U\_{nj}\\ が最大になるものを選ぶ. 効用を \\ U\_{nj} = V\_{nj} + \varepsilon\_{nj} \\ と分解する. \\V\_{nj}\\ は研究者が観察できる属性から特定する部分 (代表効用, representative utility), \\\varepsilon\_{nj}\\ はその残差である. \\\boldsymbol{\varepsilon}\_n = \left(\varepsilon\_{n1}, \ldots, \varepsilon\_{nJ}\right)\\ が同時密度 \\f\left(\boldsymbol{\varepsilon}\_n\right)\\ に従うとき, 選択肢 \\i\\ が選ばれる確率は \\ \begin{aligned} P\_{ni} &= \text{Pr}\left(V\_{ni} + \varepsilon\_{ni} \> V\_{nj} + \varepsilon\_{nj} \quad \forall j \neq i\right) \\ &= \int \mathbb{1}\left(\varepsilon\_{nj} - \varepsilon\_{ni} \< V\_{ni} - V\_{nj} \quad \forall j \neq i\right) f\left(\boldsymbol{\varepsilon}\_n\right)\\ d\boldsymbol{\varepsilon}\_n. \end{aligned} \tag{8.1}\\ ここで \\\mathbb{1}\left(\cdot\right)\\ は指示関数.
+**定義 8.1 (確率効用モデル (Random Utility Model))** 意思決定者 \\n\\ は選択肢 \\j = 1, \ldots, J\\ のうち, 効用 \\u\_{nj}\\ が最大になるものを選ぶ. 効用を \\ u\_{nj} = U\_{nj} + \varepsilon\_{nj} \\ と分解する. \\U\_{nj}\\ は研究者が観察できる属性から特定する部分 (代表効用, representative utility), \\\varepsilon\_{nj}\\ はその残差である. \\\boldsymbol{\varepsilon}\_n = \left(\varepsilon\_{n1}, \ldots, \varepsilon\_{nJ}\right)\\ が同時密度 \\f\left(\boldsymbol{\varepsilon}\_n\right)\\ に従うとき, 選択肢 \\i\\ が選ばれる確率は \\ \begin{aligned} P\_{ni} &= \text{Pr}\left(U\_{ni} + \varepsilon\_{ni} \> U\_{nj} + \varepsilon\_{nj} \quad \forall j \neq i\right) \\ &= \int \mathbb{1}\left(\varepsilon\_{nj} - \varepsilon\_{ni} \< U\_{ni} - U\_{nj} \quad \forall j \neq i\right) f\left(\boldsymbol{\varepsilon}\_n\right)\\ d\boldsymbol{\varepsilon}\_n. \end{aligned} \tag{8.1}\\ ここで \\\mathbb{1}\left(\cdot\right)\\ は指示関数.
 
-重要なのは, \\\varepsilon\_{nj}\\ が「選択そのものに内在するランダムネス」ではなく, 研究者の特定した \\V\_{nj}\\ に対して定義される残差だという点です. どの分布を \\\boldsymbol{\varepsilon}\_n\\ に仮定するかは, \\V\_{nj}\\ をどれだけうまく特定できたかに依存する, 研究者側のモデリング上の選択です. \\P\_{ni}\\ は「観察可能な部分が同じ人々の集団のうち, 選択肢 \\i\\ を選ぶ人の割合」と解釈できます.
+重要なのは, \\\varepsilon\_{nj}\\ が「選択そのものに内在するランダムネス」ではなく, 研究者の特定した \\U\_{nj}\\ に対して定義される残差だという点です. どの分布を \\\boldsymbol{\varepsilon}\_n\\ に仮定するかは, \\U\_{nj}\\ をどれだけうまく特定できたかに依存する, 研究者側のモデリング上の選択です. \\P\_{ni}\\ は「観察可能な部分が同じ人々の集団のうち, 選択肢 \\i\\ を選ぶ人の割合」と解釈できます.
 
 [式 eq-rum-prob](#eq-rum-prob) の密度 \\f\left(\boldsymbol{\varepsilon}\_n\right)\\ の仮定を変えることで, さまざまな離散選択モデルが得られます.
 
@@ -29,11 +29,11 @@ Code
 
 #### 1. 効用の差のみが識別可能
 
-[式 eq-rum-prob](#eq-rum-prob) から明らかなように, 選択確率は効用の差 \\U\_{ni} - U\_{nj}\\ のみに依存します. したがって次のようなモデルを考えると識別できるのは \\k_j - k_l\\ だけになります. \\ V\_{nj} = \boldsymbol{x}\_{nj}^{\top} \boldsymbol{\beta} + k_j. \\ したがって, 定数項は高々 \\J-1\\ 個しか入れられず, 1つを \\0\\ に基準化する必要があります.
+[式 eq-rum-prob](#eq-rum-prob) から明らかなように, 選択確率は効用の差 \\u\_{ni} - u\_{nj}\\ のみに依存します. したがって次のようなモデルを考えると識別できるのは \\k_j - k_l\\ だけになります. \\ U\_{nj} = \boldsymbol{x}\_{nj}^{\top} \boldsymbol{\beta} + k_j. \\ したがって, 定数項は高々 \\J-1\\ 個しか入れられず, 1つを \\0\\ に基準化する必要があります.
 
 #### 2. 効用のスケールは任意
 
-\\\lambda \> 0\\ に対して, \\U\_{nj} = V\_{nj} + \varepsilon\_{nj}\\ と \\\lambda U\_{nj} = \lambda V\_{nj} + \lambda \varepsilon\_{nj}\\ は同じ行動を意味します. したがって, 効用のスケールを固定する基準化が必要で, 慣習的には誤差項の分散を固定します. 例えば \\\operatorname{Var}(\varepsilon\_{nj}) = \sigma^2\\, かつ \\V\_{nj} = \boldsymbol{x}\_{nj}^{\top} \boldsymbol{\beta}\\ のモデルの分散を1に基準化すると, \\ U\_{nj} = \boldsymbol{x}\_{nj}^{\top} \left(\frac{\boldsymbol{\beta}}{\sigma}\right) + \frac{\varepsilon\_{nj}}{\sigma}. \\ 隣, 推定されるのは \\\boldsymbol{\beta} / \sigma\\ になります.
+\\\lambda \> 0\\ に対して, \\u\_{nj} = U\_{nj} + \varepsilon\_{nj}\\ と \\\lambda u\_{nj} = \lambda U\_{nj} + \lambda \varepsilon\_{nj}\\ は同じ行動を意味します. したがって, 効用のスケールを固定する基準化が必要で, 慣習的には誤差項の分散を固定します. 例えば \\\operatorname{Var}(\varepsilon\_{nj}) = \sigma^2\\, かつ \\U\_{nj} = \boldsymbol{x}\_{nj}^{\top} \boldsymbol{\beta}\\ のモデルの分散を1に基準化すると, \\ u\_{nj} = \boldsymbol{x}\_{nj}^{\top} \left(\frac{\boldsymbol{\beta}}{\sigma}\right) + \frac{\varepsilon\_{nj}}{\sigma}. \\ となり, 推定されるのは \\\boldsymbol{\beta} / \sigma\\ になります.
 
 ### 8.1.2 ロジットモデル
 
@@ -47,27 +47,27 @@ Code
 
 第一種極値分布の仮定のもとで, 選択確率は閉形式で求まります.
 
-**命題 8.1 (ロジットの選択確率)** \\\varepsilon\_{nj}\\ が iid で第一種極値分布に従うとき, \\ P\_{ni} = \frac{e^{V\_{ni}}}{\sum\_{j=1}^{J} e^{V\_{nj}}}. \tag{8.2}\\
+**命題 8.1 (ロジットの選択確率)** \\\varepsilon\_{nj}\\ が iid で第一種極値分布に従うとき, \\ P\_{ni} = \frac{e^{U\_{ni}}}{\sum\_{j=1}^{J} e^{U\_{nj}}}. \tag{8.2}\\
 
 [証明→](../../lesson/appendix/proof.llms.md#sec-apdx-logit "付録の証明")
 
-[式 eq-logit](#eq-logit) はいくつかの望ましい性質を持ちます. 選択確率は必ず \\0 \< P\_{ni} \< 1\\ の範囲に収まり, 全選択肢について足すと \\1\\ になります. また \\P\_{ni}\\ は \\V\_{ni}\\ の増加に対してシグモイド型に変化し, \\P\_{ni} = 1/2\\ の付近で限界効果が最大になります. 線形の特定 \\V\_{nj} = \boldsymbol{x}\_{nj}^{\top} \boldsymbol{\beta}\\ のもとでは対数尤度が \\\boldsymbol{\beta}\\ について大域的に凹になることが知られており, 最尤推定が数値的に安定するのもロジットの利点です ([Train 2009, sec. 3.1](#ref-train2009)).
+[式 eq-logit](#eq-logit) はいくつかの望ましい性質を持ちます. 選択確率は必ず \\0 \< P\_{ni} \< 1\\ の範囲に収まり, 全選択肢について足すと \\1\\ になります. また \\P\_{ni}\\ は \\U\_{ni}\\ の増加に対してシグモイド型に変化し, \\P\_{ni} = 1/2\\ の付近で限界効果が最大になります. 線形の特定 \\U\_{nj} = \boldsymbol{x}\_{nj}^{\top} \boldsymbol{\beta}\\ のもとでは対数尤度が \\\boldsymbol{\beta}\\ について大域的に凹になることが知られており, 最尤推定が数値的に安定するのもロジットの利点です ([Train 2009, sec. 3.1](#ref-train2009)).
 
 #### 対数和と期待効用
 
 ロジットのもう1つの強力な性質は, 効用の最大値の分布と期待値が閉形式で求まることです.
 
-**命題 8.2 (最大効用の分布)** \\U_j = V_j + \varepsilon_j\\ (\\j = 1, \ldots, J\\) で \\\varepsilon_j\\ が iid の第一種極値分布に従うとき, 最大値 \\\max_j U_j\\ は位置パラメータ \\\ln \sum_j e^{V_j}\\ の第一種極値分布に従う. \\ \text{Prob}\left(\max_j U_j \leq x\right) = \exp\left(-e^{-\left(x - \ln \sum_j e^{V_j}\right)}\right). \\
+**命題 8.2 (最大効用の分布)** \\u_j = U_j + \varepsilon_j\\ (\\j = 1, \ldots, J\\) で \\\varepsilon_j\\ が iid の第一種極値分布に従うとき, 最大値 \\\max_j u_j\\ は位置パラメータ \\\ln \sum_j e^{U_j}\\ の第一種極値分布に従う. \\ \text{Prob}\left(\max_j u_j \leq x\right) = \exp\left(-e^{-\left(x - \ln \sum_j e^{U_j}\right)}\right). \\
 
-つまり, 第一種極値分布は最大値をとる操作に関して閉じており, 位置パラメータが対数和 (log-sum) \\\ln \sum_j e^{V_j}\\ にずれるだけです. これが「極値分布」という名前の由来でもあります. 期待値をとると, 次の対数和公式が得られます.
+つまり, 第一種極値分布は最大値をとる操作に関して閉じており, 位置パラメータが対数和 (log-sum) \\\ln \sum_j e^{U_j}\\ にずれるだけです. これが「極値分布」という名前の由来でもあります. 期待値をとると, 次の対数和公式が得られます.
 
-**命題 8.3 (期待最大効用 (対数和公式))** [命題 prp-gumbel-max](#prp-gumbel-max) と同じ仮定のもとで, \\ \mathbb{E}\left\[\max_j U_j\right\] = \ln \sum\_{j=1}^{J} e^{V_j} + \gamma. \tag{8.3}\\ ここで \\\gamma \approx 0.5772\\ はオイラー・マスケローニ定数.
+**命題 8.3 (期待最大効用 (対数和公式))** [命題 prp-gumbel-max](#prp-gumbel-max) と同じ仮定のもとで, \\ \mathbb{E}\left\[\max_j u_j\right\] = \ln \sum\_{j=1}^{J} e^{U_j} + \gamma. \tag{8.3}\\ ここで \\\gamma \approx 0.5772\\ はオイラー・マスケローニ定数.
 
-2つの命題の証明も付録 ([sec-apdx-logit](#sec-apdx-logit)節) にあります. 対数和 \\\ln \sum_j e^{V_j}\\ は [式 eq-logit](#eq-logit) の分母の対数にほかなりません. この量はそのまま厚生分析の道具になります. 選択環境の変化の厚生効果 (選択肢の質の変化はもちろん, 選択肢の追加・削除も) は, 変化前後の対数和の差で測れるからです ([Train 2009, sec. 3.5](#ref-train2009)). 効用の水準が測れないことに対応する定数 (\\\gamma\\ を含む) は, 差をとると消えます.
+2つの命題の証明も付録 ([sec-apdx-logit](#sec-apdx-logit)節) にあります. 対数和 \\\ln \sum_j e^{U_j}\\ は [式 eq-logit](#eq-logit) の分母の対数にほかなりません. この量はそのまま厚生分析の道具になります. 選択環境の変化の厚生効果 (選択肢の質の変化はもちろん, 選択肢の追加・削除も) は, 変化前後の対数和の差で測れるからです ([Train 2009, sec. 3.5](#ref-train2009)). 効用の水準が測れないことに対応する定数 (\\\gamma\\ を含む) は, 差をとると消えます.
 
 #### 無関係な選択肢からの独立 (IIA)
 
-[式 eq-logit](#eq-logit) から, 2つの選択肢 \\i, k\\ の選択確率の比は \\ \frac{P\_{ni}}{P\_{nk}} = \frac{e^{V\_{ni}}}{e^{V\_{nk}}} = e^{V\_{ni} - V\_{nk}} \\ となり, 他の選択肢の存在や質に一切依存しません. この性質を無関係な選択肢からの独立 (independence from irrelevant alternatives, IIA) と呼びます. IIA は便利な性質でもあり (選択肢の一部だけを使った推定が一致性を持つ), 深刻な制約でもあります. 制約としての側面を示すのが, 有名な赤バス・青バスの例です ([Train 2009, sec. 3.3.2](#ref-train2009)).
+[式 eq-logit](#eq-logit) から, 2つの選択肢 \\i, k\\ の選択確率の比は \\ \frac{P\_{ni}}{P\_{nk}} = \frac{e^{U\_{ni}}}{e^{U\_{nk}}} = e^{U\_{ni} - U\_{nk}} \\ となり, 他の選択肢の存在や質に一切依存しません. この性質を無関係な選択肢からの独立 (independence from irrelevant alternatives, IIA) と呼びます. IIA は便利な性質でもあり (選択肢の一部だけを使った推定が一致性を持つ), 深刻な制約でもあります. 制約としての側面を示すのが, 有名な赤バス・青バスの例です ([Train 2009, sec. 3.3.2](#ref-train2009)).
 
 **例 8.1 (赤バス・青バス問題)** 通勤手段として車と青いバスがあり, 選択確率がそれぞれ \\1/2\\ だとする. ここに, 色以外は青いバスと同一の赤いバスが導入されたとする. 現実には, 色以外は同一のバスなので, バスを使う人が2つのバスに割れるだけで \\P\_{\text{car}} = 1/2\\, \\P\_{\text{blue}} = P\_{\text{red}} = 1/4\\ となるはずである.
 
@@ -96,6 +96,8 @@ TU の場合, quasi-demand と quasi-supply を足し合わせると移転 \\\ta
 
 ### 8.2.2 マッチング関数
 
+タイプの組ごとの夫婦の数 \\\mu\_{xy}\\ を独身者の数 \\\left(\mu\_{x0}, \mu\_{0y}\right)\\ の関数として表したものを, マッチング関数 (marriage matching function) と呼びます. 人口学では調和平均などの関数形を外から与えて使ってきましたが, ITU-logit ではこの関数が均衡条件から導かれます ([Galichon et al. 2019, 2900](#ref-galichon2019)).
+
 実行可能性の条件に [式 eq-log-odds](#eq-log-odds) を代入します. 平行移動不変性 [式 eq-dist-translation](#eq-dist-translation) を \\a = \log\mu\_{xy}\\ について使うと \\ 0 = D\_{xy}\left(\log\mu\_{xy} - \log\mu\_{x0},\\ \log\mu\_{xy} - \log\mu\_{0y}\right) = \log\mu\_{xy} + D\_{xy}\left(-\log\mu\_{x0},\\ -\log\mu\_{0y}\right) \\ となり, \\\mu\_{xy}\\ について解けてしまいます.
 
 **命題 8.4 (ITU-logit のマッチング関数 ([Galichon et al. 2019](#ref-galichon2019)))** 第一種極値分布のもとで, 均衡のマッチ数は独身者数の関数として次のように書ける. \\ \mu\_{xy} = \mathcal{M}\_{xy}\left(\mu\_{x0}, \mu\_{0y}\right) = \exp\left(-D\_{xy}\left(-\log\mu\_{x0},\\ -\log\mu\_{0y}\right)\right). \tag{8.5}\\
@@ -122,13 +124,11 @@ TU の場合, quasi-demand と quasi-supply を足し合わせると移転 \\\ta
 
 [式 eq-mmf](#eq-mmf) は \\\mu\_{xy}\\ を独身者数で表しますが, その独身者数自体は会計制約から決まります. 残った未知数は独身者数だけです.
 
-**定義 8.3 (マッチング関数均衡 (matching function equilibrium) ([Galichon and Weber 2024](#ref-galichon2024)))** \\\left(\mu\_{xy}, \mu\_{x0}, \mu\_{0y}\right)\\ がマッチング関数均衡であるとは, [式 eq-mmf](#eq-mmf) が成り立ち, かつ \\ \mu\_{x0} + \sum\_{y \in \mathcal{Y}} \mathcal{M}\_{xy}\left(\mu\_{x0}, \mu\_{0y}\right) = n_x, \qquad \mu\_{0y} + \sum\_{x \in \mathcal{X}} \mathcal{M}\_{xy}\left(\mu\_{x0}, \mu\_{0y}\right) = m_y \tag{8.7}\\ がすべての \\x \in \mathcal{X}\\, \\y \in \mathcal{Y}\\ について満たされることをいう.
+**定義 8.3 (マッチング関数均衡 (matching function equilibrium) ([Galichon and Weber 2024](#ref-galichon2024)))** \\\left(\mu\_{xy}, \mu\_{x0}, \mu\_{0y}\right)\\ がマッチング関数均衡であるとは, [式 eq-mmf](#eq-mmf) が成り立ち, かつ \\ \begin{aligned} \mu\_{x0} + \sum\_{y \in \mathcal{Y}} \mathcal{M}\_{xy}\left(\mu\_{x0}, \mu\_{0y}\right) &= n_x,\\ \mu\_{0y} + \sum\_{x \in \mathcal{X}} \mathcal{M}\_{xy}\left(\mu\_{x0}, \mu\_{0y}\right) &= m_y \end{aligned} \tag{8.7}\\ がすべての \\x \in \mathcal{X}\\, \\y \in \mathcal{Y}\\ について満たされることをいう.
+
+[定義 def-aggregate-equilibrium](#def-aggregate-equilibrium) の内点性の条件は課していませんが, 自動的に満たされます. 独身者数 \\\mu\_{x0}, \mu\_{0y}\\ は [式 eq-mmf](#eq-mmf) の対数の中に現れるので正であり, \\\mu\_{xy}\\ も [式 eq-mmf](#eq-mmf) の右辺が正なので正になるからです.
 
 均衡を求めることは, \\\left\|\mathcal{X}\right\| + \left\|\mathcal{Y}\right\|\\ 本の非線形方程式系 [式 eq-mfe-system](#eq-mfe-system) を解くことに帰着します. 未知数は独身者数だけで, マッチ数 \\\left\|\mathcal{X}\right\| \times \left\|\mathcal{Y}\right\|\\ 個は [式 eq-mmf](#eq-mmf) から復元されます.
-
-*注意* (安定性との関係). [定義 def-matching-function-equilibrium](#def-matching-function-equilibrium) は方程式系としての定義で, 個人レベルの安定性 (ブロッキングペアが存在しないこと) には言及していません. それでもマッチング関数均衡は, ロジットのもとでの集計均衡の言い換えにすぎず, [定理 thm-type-payoffs](#thm-type-payoffs) によって個人均衡と結びつきます. つまり, 方程式系を解いて得た均衡は, 個人レベルでも安定です.
-
-なお, 内点性 (\\\mu\_{xy} \> 0\\) を条件として課す必要はありません. 第一種極値分布は実数全体に support を持つので, どのタイプの組にも「相手を極端に高く評価する個人」が存在し, 均衡ではすべてのセルが正になります.
 
 #### 存在とアルゴリズム
 
@@ -144,7 +144,104 @@ TU の場合, quasi-demand と quasi-supply を足し合わせると移転 \\\ta
 
 **定理 8.1 (収束 ([Galichon and Weber 2024](#ref-galichon2024)))** [補題 lem-dist-props](#lem-dist-props) のもとで, 上のアルゴリズムが生成する \\\left(\mu\_{0y}^{t}\right)\\ は非増加, \\\left(\mu\_{x0}^{t}\right)\\ は非減少であり, 両者は収束する. その極限は [式 eq-mfe-system](#eq-mfe-system) の解である.
 
-証明は短いです. \\\left(\mu\_{0y}^{t}\right)\\ は \\0\\ を下界とする非増加列なので収束し, したがって \\\left(\mu\_{x0}^{t}\right)\\ も収束します. \\\mathcal{M}\_{xy}\\ が連続なので, 極限は [式 eq-mfe-system](#eq-mfe-system) を満たします.
+[証明→](../../lesson/appendix/proof.llms.md#prf-mfe-existence "付録の証明")
+
+[アルゴリズム alg-mfe](#alg-mfe) を TU-logit の小さな例で動かしてみます. 男女とも3つのタイプがあり, タイプ別の人口は男性が \\\left(n_1, n_2, n_3\right) = \left(0.40, 0.35, 0.25\right)\\, 女性が \\\left(m_1, m_2, m_3\right) = \left(0.30, 0.40, 0.30\right)\\, 総余剰は \\\Phi\_{xy} = 1 - \left\|x - y\right\|\\ とします. 各ステップの1変数の方程式は二分法で解きます. 図はタイプごとの独身者の割合 \\\mu\_{x0} / n_x\\, \\\mu\_{0y} / m_y\\ を示します. スライダー (Step) を動かすと, 奇数ステップでは男性の独身者数が, 偶数ステップでは女性の独身者数が更新されます. 女性全員が独身の状態から出発し, 男性の独身者数は増え, 女性の独身者数は減りながら, どちらも均衡の値に収束していきます ([定理 thm-mfe-existence](#thm-mfe-existence)).
+
+``` js
+mfe_path = {
+  // Algorithm for the matching function equilibrium in a TU-logit example.
+  // Each step solves one scalar equation per type by bisection.
+  const ns = [0.40, 0.35, 0.25];               // men by type x
+  const ms = [0.30, 0.40, 0.30];               // women by type y
+  const Φ = (x, y) => 1 - Math.abs(x - y);     // joint surplus
+  const M = (μ_x0, μ_0y, x, y) =>              // TU-logit matching function
+    Math.sqrt(μ_x0 * μ_0y) * Math.exp(Φ(x, y) / 2);
+  // root of an increasing f on (0, upper) with f(0) < 0 <= f(upper)
+  const bisect = (f, upper) => {
+    let [lo, hi] = [0, upper];
+    for (let k = 0; k < 100; k++) {
+      const mid = (lo + hi) / 2;
+      if (f(mid) < 0) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  };
+  const max_step = 20;
+  const type_labels = ["Type 1", "Type 2", "Type 3"];
+  const rows = [];
+  // store the share single of each type, μ_x0 / n_x and μ_0y / m_y
+  const record = (step, side, singles, populations) => singles.forEach(
+    (single, i) => rows.push({step, side, type: type_labels[i],
+                              value: single / populations[i]}));
+
+  let μ_0ys = ms.slice();                      // Step 0: all women single
+  let μ_x0s = null;
+  record(0, "Single women", μ_0ys, ms);
+  for (let step = 1; step <= max_step; step++) {
+    if (step % 2 === 1) {
+      // men's equations given the women's singles
+      μ_x0s = ns.map((n_x, i_x) => bisect(μ_x0 => μ_x0 +
+        d3.sum(ms, (_, i_y) => M(μ_x0, μ_0ys[i_y], i_x + 1, i_y + 1)) - n_x, n_x));
+    } else {
+      // women's equations given the men's singles
+      μ_0ys = ms.map((m_y, i_y) => bisect(μ_0y => μ_0y +
+        d3.sum(ns, (_, i_x) => M(μ_x0s[i_x], μ_0y, i_x + 1, i_y + 1)) - m_y, m_y));
+    }
+    record(step, "Single men", μ_x0s, ns);
+    record(step, "Single women", μ_0ys, ms);
+  }
+  return {rows, max_step, type_labels};
+}
+```
+
+``` js
+viewof mfe_step = {
+  const input = Inputs.range([0, mfe_path.max_step],
+    {step: 1, value: 0, label: "Step", width: 420});
+  input.style.fontSize = "17px";
+  return input;
+}
+```
+
+``` js
+{
+  const {rows, max_step, type_labels} = mfe_path;
+  const shown = rows.filter(d => d.step <= mfe_step);
+  const current = rows.filter(d => d.step === mfe_step);
+  const status = mfe_step === 0
+    ? {side: "Single women", text: "Start: all women single"}
+    : mfe_step % 2 === 1
+      ? {side: "Single men", text: `Step ${mfe_step}: men's equations`}
+      : {side: "Single women", text: `Step ${mfe_step}: women's equations`};
+  return Plot.plot({
+    width: 680,
+    height: 380,
+    marginLeft: 55,
+    marginBottom: 48,
+    style: {fontSize: "16px"},
+    fx: {label: null, domain: ["Single men", "Single women"]},
+    x: {label: "Step", domain: [0, max_step]},
+    y: {label: "Share single", domain: [0, 1], grid: true},
+    color: {legend: true, domain: type_labels,
+            range: ["#0f6a81", "#c2676d", "#5c363a"]},
+    caption: "Model: TU-logit with three types per side, n = (0.40, 0.35, 0.25), m = (0.30, 0.40, 0.30), Φxy = 1 − |x − y|.",
+    marks: [
+      Plot.ruleX([mfe_step], {stroke: "#999999", strokeDasharray: "3 3"}),
+      // the whole path, faded, and the path up to the current step
+      Plot.line(rows, {fx: "side", x: "step", y: "value", z: "type",
+        stroke: "type", strokeOpacity: 0.2, strokeWidth: 2,
+        curve: "step-after"}),
+      Plot.line(shown, {fx: "side", x: "step", y: "value", z: "type",
+        stroke: "type", strokeWidth: 2, curve: "step-after"}),
+      Plot.dot(current, {fx: "side", x: "step", y: "value", fill: "type",
+        r: 5, stroke: "white", strokeWidth: 1.5,
+        tip: true, title: d => `${d.side}, ${d.type}: ${d.value.toFixed(4)}`}),
+      Plot.text([status], {fx: "side", text: "text", frameAnchor: "top-right",
+        dx: -8, dy: 8, fontSize: 16, fontWeight: 600})
+    ]
+  });
+}
+```
 
 一意性は, マッチング理論の章で一般の関数形について示した [定理 thm-gkw-unique](#thm-gkw-unique) から従います. マッチング関数均衡は集計均衡の言い換えなので, [式 eq-mfe-system](#eq-mfe-system) の解も一意です. その根拠は, TU のような凸性ではなく総代替性です.
 
@@ -344,19 +441,19 @@ Pareto ウェイト \\\lambda_0^{s_f s_m}\\ を動かすと, [式 eq-reynoso-ho
 
 **識別.** 識別の鍵は複数の結婚市場です. 選好と所得過程のパラメータは市場間で共通で, 市場間で異なるのは学歴の分布だけだと仮定します. すると学歴の分布の違いは, 選好にも予算にも入らず Pareto ウェイトにだけ効く distribution factor ([sec-allocation](#sec-allocation)節) として働き, Pareto ウェイトを選好とは別に識別します ([Galichon et al. 2019](#ref-galichon2019); [Gayle and Shephard 2019](#ref-gayle2019)). Pareto ウェイトが分かれば, 残りのパラメータは, それぞれが強く効く行動 (結婚のパターン, 妻の就業, 離婚) から識別されます. モーメントは, 市場ごとの学歴別の独身率 (24 個), 夫婦のタイプの頻度 (72 個), 夫婦のタイプ別の専業主婦の割合 (36 個) と離婚確率 (36 個), 学歴・性別の平均賃金 (24 個) と賃金の経験プロファイル (60 個) の計 252 個です.
 
-**均衡制約つきの SMM.** パラメータは, 市場清算を制約とする simulated method of moments で推定します. \\ \begin{aligned} \left(\hat{\boldsymbol{\Pi}}, \hat{\Lambda}\right) = \arg\min\_{\boldsymbol{\Pi}, \Lambda}\\ & \left(\boldsymbol{\mathrm{mom}}^{\text{sim}}\left(\boldsymbol{\Pi}, \Lambda\right) - \boldsymbol{\mathrm{mom}}^{\text{data}}\right)^{\top} V \left(\boldsymbol{\mathrm{mom}}^{\text{sim}}\left(\boldsymbol{\Pi}, \Lambda\right) - \boldsymbol{\mathrm{mom}}^{\text{data}}\right) \\ \text{s.t.}\\ & \mu\_{s_f \to s_m}\left(\boldsymbol{\Pi}, \Lambda\right) = \mu\_{s_f \leftarrow s_m}\left(\boldsymbol{\Pi}, \Lambda\right) \qquad \forall \left(s_f, s_m\right) \in \mathcal{S}^2 \end{aligned} \\ \\V\\ はデータのモーメントの分散の逆数を対角に並べた重み行列です. Pareto ウェイト \\\Lambda\\ は, 本来ならパラメータ \\\boldsymbol{\Pi}\\ を与えるごとに市場清算から決まる内生変数ですが, ここでは推定するパラメータに含め, 市場清算の条件を制約として課しています. これが次に見る MPEC の考え方です.
+**均衡制約つきの MD.** パラメータは, 市場清算を制約とする simulated method of moments で推定します. \\ \begin{aligned} \left(\hat{\boldsymbol{\Pi}}, \hat{\Lambda}\right) = \arg\min\_{\boldsymbol{\Pi}, \Lambda}\\ & \left(\boldsymbol{\mathrm{mom}}^{\text{sim}}\left(\boldsymbol{\Pi}, \Lambda\right) - \boldsymbol{\mathrm{mom}}^{\text{data}}\right)^{\top} V \left(\boldsymbol{\mathrm{mom}}^{\text{sim}}\left(\boldsymbol{\Pi}, \Lambda\right) - \boldsymbol{\mathrm{mom}}^{\text{data}}\right) \\ \text{s.t.}\\ & \mu\_{s_f \to s_m}\left(\boldsymbol{\Pi}, \Lambda\right) = \mu\_{s_f \leftarrow s_m}\left(\boldsymbol{\Pi}, \Lambda\right) \qquad \forall \left(s_f, s_m\right) \in \mathcal{S}^2 \end{aligned} \\ \\V\\ はデータのモーメントの分散の逆数を対角に並べた重み行列です. Pareto ウェイト \\\Lambda\\ は, 本来ならパラメータ \\\boldsymbol{\Pi}\\ を与えるごとに市場清算から決まる内生変数ですが, ここでは推定するパラメータに含め, 市場清算の条件を制約として課しています. これが次に見る MPEC の考え方です.
 
 #### MPEC
 
 [sec-gmm-micro](#sec-gmm-micro)節の家計モデルは, パラメータを与えれば配分が閉じた形で解けました. しかし Reynoso ([2024](#ref-reynoso2024)) のような一般均衡モデルの推定では, パラメータ \\\boldsymbol{\Pi}\\ を与えるたびに均衡を解く内側のループが必要になります. ここでは結婚市場を清算する Pareto ウェイト (と期待価値の行列) が, Aiyagari モデルなら資産市場を清算する金利が, パラメータごとの不動点計算として挟まるわけです. この入れ子構造 (nested fixed point) は計算コストの大部分を占めがちで, 最適化の1ステップごとに高精度で均衡を解き直すのは大きな無駄になります.
 
-Su and Judd ([2012](#ref-su2012)) が提案した **MPEC** (mathematical programming with equilibrium constraints) は, この入れ子を解消します. アイデアは単純で, 均衡条件を「パラメータごとに解いてから目的関数を評価する」のではなく, 内生変数を最適化の変数に昇格させ, 均衡条件を制約として最適化ソルバに渡すことです. 上の constrained SMM がまさにこの形で, 均衡価格にあたる \\\Lambda\\ が最適化の変数に昇格し, 結婚市場の清算条件 \\\mu\_{s_f \rightarrow s_m} = \mu\_{s_f \leftarrow s_m}\\ が制約として課されています.
+Su and Judd ([2012](#ref-su2012)) が提案した **MPEC** (mathematical programming with equilibrium constraints) は, この入れ子を解消します. アイデアは単純で, 均衡条件を「パラメータごとに解いてから目的関数を評価する」のではなく, 内生変数を最適化の変数に昇格させ, 均衡条件を制約として最適化ソルバに渡すことです. 上の constrained MD がまさにこの形で, 均衡価格にあたる \\\Lambda\\ が最適化の変数に昇格し, 結婚市場の清算条件 \\\mu\_{s_f \rightarrow s_m} = \mu\_{s_f \leftarrow s_m}\\ が制約として課されています.
 
-最適化の途中では均衡が満たされていなくてよく, 収束時に満たされていればよい, というのが要点です. 制約付き最適化は[sec-constrained-opt](#sec-constrained-opt)節で学んだ手法 (内点法など) がそのまま使えます. 代表的な解き方のひとつが拡張ラグランジュ法です.
+最適化の途中では均衡が満たされていなくてよく, 収束時に満たされていればよい, というのが要点です. 制約付き最適化は[sec-constrained-opt](#sec-constrained-opt)節で学んだ手法 (内点法など) がそのまま使えます. 代表的な解き方のひとつが拡張ラグランジュ法 (Augmented Lagrangian method) です.
 
-**アルゴリズム 8.2 (拡張ラグランジュ法 (Augmented Lagrangian method))** 制約付き最適化問題 \\ \min\_{\boldsymbol{x}} f\left(\boldsymbol{x}\right) \quad \text{s.t.} \quad c_i\left(\boldsymbol{x}\right) = 0 \quad \forall i \\ に対して, 乗数項とペナルティ項を加えた無制約問題 \\ \min\_{\boldsymbol{x}}\\ f\left(\boldsymbol{x}\right) + \sum\_{i} \nu_i c_i\left(\boldsymbol{x}\right) + \frac{\rho}{2} \sum\_{i} c_i\left(\boldsymbol{x}\right)^2 \\ を, 乗数 \\\nu_i\\ とペナルティの重み \\\rho\\ を更新しながら繰り返し解く.
+**アルゴリズム 8.2 (拡張ラグランジュ法)** 制約付き最適化問題 \\ \min\_{\boldsymbol{x}} f\left(\boldsymbol{x}\right) \quad \text{s.t.} \quad c_i\left(\boldsymbol{x}\right) = 0 \quad \forall i \\ に対して, 乗数項とペナルティ項を加えた無制約問題 \\ \min\_{\boldsymbol{x}}\\ f\left(\boldsymbol{x}\right) + \sum\_{i} \nu_i c_i\left(\boldsymbol{x}\right) + \frac{\rho}{2} \sum\_{i} c_i\left(\boldsymbol{x}\right)^2 \\ を, 乗数 \\\nu_i\\ とペナルティの重み \\\rho\\ を更新しながら繰り返し解く.
 
-\\\boldsymbol{x} = \left(\boldsymbol{\Pi}, \Lambda\right)\\, \\f\\ を SMM の目的関数, \\c_i\\ を各市場の均衡条件とすれば, 実用上はターゲットが制約条件の数だけ増えた SMM とみなすことができます. Gayle and Shephard ([2019](#ref-gayle2019)) も, 結婚市場均衡を制約とするこの形の constrained SMM でモデルを推定しています.
+\\\boldsymbol{x} = \left(\boldsymbol{\Pi}, \Lambda\right)\\, \\f\\ を MD の目的関数, \\c_i\\ を各市場の均衡条件とすれば, 実用上はターゲットが制約条件の数だけ増えた MD とみなすことができます. Gayle and Shephard ([2019](#ref-gayle2019)) も, 結婚市場均衡を制約とするこの形の constrained MD でモデルを推定しています.
 
 ### 8.4.5 推定結果
 
@@ -426,7 +523,7 @@ Reynoso ([2024](#ref-reynoso2024)) は, 結婚市場の均衡モデルと, 離�
 
 推定したモデルでは, 単意離婚によって学歴の同類婚が強まり, 妻が家庭に入る割合が下がり, 離婚が増え, 多くのグループで結婚の利益が下がります. 単意離婚に協議離婚の要素を戻すと効果が和らぐことから, 効果の大部分は結婚中の協力とリスクの共有が弱まることによるものです. 政策を評価するには, すでに結婚している夫婦への効果だけでなく, これから結婚市場に入る世代が直面する均衡の変化を考える必要がある, というのが論文の主張です.
 
-手法の面では, [sec-itu-logit](#sec-itu-logit)節の ITU-logit の応用として読めます. 距離関数の関数形を特定する代わりに, 家計のライフサイクルのモデルからフロンティアを導いています. 均衡の存在と一意性は Galichon et al. ([2019](#ref-galichon2019)) の定理から, Pareto ウェイトの識別は複数の市場の学歴分布の違いから得ており, 推定は均衡を制約とする SMM (MPEC) で行っています.
+手法の面では, [sec-itu-logit](#sec-itu-logit)節の ITU-logit の応用として読めます. 距離関数の関数形を特定する代わりに, 家計のライフサイクルのモデルからフロンティアを導いています. 均衡の存在と一意性は Galichon et al. ([2019](#ref-galichon2019)) の定理から, Pareto ウェイトの識別は複数の市場の学歴分布の違いから得ており, 推定は均衡を制約とする MD (MPEC) で行っています.
 
 Becker, Gary S. 1973. “A Theory of Marriage: Part I.” *Journal of Political Economy* 81 (4): 813–46. <https://doi.org/10.1086/260084>.
 

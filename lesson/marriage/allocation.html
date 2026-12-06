@@ -98,7 +98,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-eec68b17241c1efd3eae2de50d816e3e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8329bf45af8dbb5f35286e144684c0b9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9a41bb1664097a83451a62edfaf6840e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -515,7 +515,7 @@ S\left(\boldsymbol{\pi}, Y\right) = \Sigma\left(\boldsymbol{\pi}, Y\right) + \bo
 \min_{\boldsymbol{\eta}}\ \left(\hat{\boldsymbol{\theta}} - \boldsymbol{f}\left(\boldsymbol{\eta}\right)\right)^{\top} \widehat{\mathrm{Var}}\left(\hat{\boldsymbol{\theta}}\right)^{-1} \left(\hat{\boldsymbol{\theta}} - \boldsymbol{f}\left(\boldsymbol{\eta}\right)\right)
 \]</span> を解くと, 最小値は制約が正しいという帰無仮説のもとで自由度 <span class="math inline">\(\dim \boldsymbol{\theta} - \dim \boldsymbol{\eta}\)</span> (制約の本数) の <span class="math inline">\(\chi^2\)</span> 分布に従います <span class="citation" data-cites="browning1998">(<a href="../../references.html#ref-browning1998" role="doc-biblioref">Browning and Chiappori 1998, sec. 5.2</a>)</span>. 制約をかけない推定値が制約を満たす値からどれだけ離れているかを, 推定のばらつきと比べて測っているわけです. <span class="math inline">\(\hat{\boldsymbol{\theta}}\)</span> をデータのモーメント, <span class="math inline">\(\boldsymbol{f}\left(\boldsymbol{\eta}\right)\)</span> をモデル側の対応物とみなせば, <a href="../numerical/gmm.html#sec-md" class="quarto-xref"><span>4.2</span></a>節の最小距離推定と同じ形です.</p>
 <p><a href="#fig-browning1998-unitary" class="quarto-xref">図&nbsp;<span>5.2</span></a> は, 3つの標本で unitary model を推定した結果です. 各セルは <span class="math inline">\(\chi^2\)</span> 統計量, 括弧内が自由度, 角括弧内が <span class="math inline">\(p\)</span> 値です. 単身者ではどちらの制約も棄却されず, 夫婦ではどちらも 1% 水準で棄却されます. なお著者たちは, 標本が大きいほど棄却の基準を厳しくする Schwarz の基準を使えば夫婦でも unitary model が選ばれる, という読み方もありうることを認めたうえで, 単身者との対比から unitary model の方を疑う立場をとっています.</p>
-<div id="fig-browning1998-unitary" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-notes="@browning1998 の Table I." data-fig-notes-title="出典:">
+<div id="fig-browning1998-unitary" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-align="center" data-fig-notes="@browning1998 の Table I.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-browning1998-unitary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../static/img/article/browning1998/table1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="図&nbsp;5.2: Tests of the unitary model@browning1998 の Table I."><img src="../../static/img/article/browning1998/table1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
@@ -526,7 +526,7 @@ S\left(\boldsymbol{\pi}, Y\right) = \Sigma\left(\boldsymbol{\pi}, Y\right) + \bo
 </figure>
 </div>
 <p><a href="#fig-browning1998-collective" class="quarto-xref">図&nbsp;<span>5.3</span></a> は, 夫婦の標本で, 妻と夫の稼ぎの対数の差と妻の稼ぎの対数を distribution factor <span class="math inline">\(\boldsymbol{z}_h\)</span> として式に加えた collective model の結果です. 過剰識別の検定は 5% 水準では棄却されなくなり (<span class="math inline">\(p\)</span> = 9.3%), 個人の所得を式から除く制約は棄却されます (<span class="math inline">\(p\)</span> = 2.7%). Unitary model で過剰識別が棄却されたのは, 所得の内訳が需要に直接効いていたためだと読めます. 対称性はやはり棄却されます (<span class="math inline">\(p\)</span> = 0.41%) が, collective model の制約である SR1 (<span class="math inline">\(p\)</span> = 44.3%), 比例条件 (<span class="math inline">\(p\)</span> = 26.0%), それらに本文では扱わない線形性の条件を加えた同時検定 (<span class="math inline">\(p\)</span> = 15.7%) はどれも棄却されません.</p>
-<div id="fig-browning1998-collective" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-notes="@browning1998 の Table III." data-fig-notes-title="出典:">
+<div id="fig-browning1998-collective" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-align="center" data-fig-notes="@browning1998 の Table III.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-browning1998-collective-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../static/img/article/browning1998/table3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="図&nbsp;5.3: Tests of the collective model, couples@browning1998 の Table III."><img src="../../static/img/article/browning1998/table3.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%"></a>
@@ -619,18 +619,20 @@ S\left(\boldsymbol{\pi}, Y\right) = \Sigma\left(\boldsymbol{\pi}, Y\right) + \bo
 <h3 data-number="5.3.1" class="anchored" data-anchor-id="つのコミットメント"><span class="header-section-number">5.3.1</span> 3つのコミットメント</h3>
 <p>家計は <span class="math inline">\(t = 0\)</span> (結婚時) から <span class="math inline">\(\bar{t}\)</span> まで生き, 各期の夫婦の賃金 <span class="math inline">\(\boldsymbol{W}_t\)</span>, 資産 <span class="math inline">\(a_t\)</span>, 交渉力にだけ影響する distribution factor <span class="math inline">\(\boldsymbol{Z}_t\)</span> (結婚市場の性比, 離婚法制, 個人に帰属する給付など) を観測します. 結婚時の情報を <span class="math inline">\(\Omega_0\)</span> と書きます. どの型でも, 家計の問題は Pareto ウェイト <span class="math inline">\(\left(\mu_{1t}, \mu_{2t}\right)\)</span> を付けた再帰的な形 <span id="eq-commit-recursive"><span class="math display">\[
 V_t\left(\Omega_t\right) = \max_{\boldsymbol{C}_t}\ \mu_{1t}\, u_1\left(q_t, h_{1t}\right) + \mu_{2t}\, u_2\left(q_t, h_{2t}\right) + \beta\, \mathbb{E}_t V_{t+1}\left(\Omega_{t+1}\right)
-\tag{5.9}\]</span></span> に書けます (予算制約のもとで. <span class="math inline">\(\boldsymbol{C}_t\)</span> は消費・労働時間・貯蓄の選択). 3つの型の違いは, ウェイト <span class="math inline">\(\mu_{jt}\)</span> の動きに課される制約の違いとして表れます.</p>
+\tag{5.9}\]</span></span> に書けます. <span class="math inline">\(\boldsymbol{C}_t\)</span> は消費 <span class="math inline">\(q_t\)</span>, 労働時間 <span class="math inline">\(h_{1t}, h_{2t}\)</span>, 次期の資産 <span class="math inline">\(a_{t+1}\)</span> の選択です. 世帯の税引き前の稼ぎを <span class="math inline">\(y_t = w_{1t}h_{1t} + w_{2t}h_{2t}\)</span>, 税・給付を反映した可処分所得を <span class="math inline">\(T_t(y_t)\)</span> とすると, 利子率 <span class="math inline">\(r\)</span> のもとで予算制約は <span id="eq-commit-budget"><span class="math display">\[
+q_t + a_{t+1} = (1+r)a_t + T_t(y_t)
+\tag{5.10}\]</span></span> となります. 3つの型の違いは, ウェイト <span class="math inline">\(\mu_{jt}\)</span> の動きに課される制約の違いとして表れます. ウェイトの更新則を導く段階では <span class="math inline">\(T_t\)</span> を一般の関数として扱い, 労働供給の検定式を導く段階で関数形を特定します.</p>
 <section id="完全コミットメント-full-commitment-fc" class="level4">
 <h4 class="anchored" data-anchor-id="完全コミットメント-full-commitment-fc">完全コミットメント (full commitment, FC)</h4>
 <p>結婚時に, 将来のあらゆる状態に応じた配分計画に完全に約束できる. 計画は事前に (ex ante) 第一最善で効率的で, Pareto ウェイトは結婚時の情報だけで決まり, その後は一定です. <span class="math display">\[
 \mu_{jt} = \mu_j\left(\Omega_0\right) \qquad \text{for all } t.
-\]</span> 賃金や distribution factor に事後的にどんなショックが来ても, 夫婦は余剰の分け方を変えずにリスクを完全に共有します. 結婚後に女性の交渉力を高めようとする政策 (女性に帰属する給付など) は, <span class="math inline">\(\Omega_0\)</span> を変えない限り配分に影響しません. 誓いの言葉の 「病めるときも, 健やかなるときも, 富めるときも, 貧しきときも」のように規範的には美しい仮定ですが, これを法的に強制する手段はほとんどなく, 現実性は疑問視されています.</p>
+\]</span> 賃金や distribution factor に事後的にどんなショックが来ても, 夫婦は余剰の分け方を変えずにリスクを完全に共有します. 結婚後に給付の受取人だけを変える政策は, 家計の可処分所得も Pareto ウェイトも変えないため, 配分に影響しません. 誓いの言葉の 「病めるときも, 健やかなるときも, 富めるときも, 貧しきときも」のように規範的には美しい仮定ですが, これを法的に強制する手段はほとんどなく, 現実性は疑問視されています.</p>
 </section>
 <section id="コミットメントなし-no-commitment-nc" class="level4">
 <h4 class="anchored" data-anchor-id="コミットメントなし-no-commitment-nc">コミットメントなし (no commitment, NC)</h4>
 <p>逆に, 結婚時に将来の配分について何も約束しない. 各期の配分は, そのときの環境 (賃金, distribution factor, 資産) を所与とする交渉ゲームで決まり, <span id="eq-nc-weight"><span class="math display">\[
 \mu_{jt} = \mu_j\left(\Omega_0, \boldsymbol{W}_t, \boldsymbol{Z}_t, a_t\right)
-\tag{5.10}\]</span></span> と, 現在の情報だけに連続的に反応します. 過去のショックは (資産を通じる以外は) 忘れられ, ウェイトに履歴はありません. 各期の配分は事後的には効率的ですが, 期をまたぐ移転を約束できないので事前には非効率で, リスクの共有は大きく制限されます. 関係が短期の交渉ゲームの繰り返しになる, というこの見方の理論的な分析が Lundberg と Pollak の一連の研究で <span class="citation" data-cites="lundberg1993">(<a href="../../references.html#ref-lundberg1993" role="doc-biblioref">Lundberg and Pollak 1993</a>)</span>, 実証的な応用が結婚の部で読む <span class="citation" data-cites="gousse2017">Goussé et al. (<a href="../../references.html#ref-gousse2017" role="doc-biblioref">2017</a>)</span> です. <a href="#sec-allocation-nash" class="quarto-xref"><span>5.2</span></a>節の Nash 交渉を毎期やり直すモデルは, ちょうどこの型です. 脅威点 <span class="math inline">\(\boldsymbol{T}_t\)</span> が毎期の外部オプションで更新されれば, <a href="#eq-nash-weight" class="quarto-xref">式&nbsp;<span>5.8</span></a> の <span class="math inline">\(\mu_t^*\)</span> は現在の <span class="math inline">\(\boldsymbol{T}_t\)</span> だけの関数になり, 履歴を持ちません.</p>
+\tag{5.11}\]</span></span> と, 現在の情報だけに連続的に反応します. 過去のショックは (資産を通じる以外は) 忘れられ, ウェイトに履歴はありません. 各期の配分は事後的には効率的ですが, 期をまたぐ移転を約束できないので事前には非効率で, リスクの共有は大きく制限されます. 関係が短期の交渉ゲームの繰り返しになる, というこの見方の理論的な分析が Lundberg と Pollak の一連の研究で <span class="citation" data-cites="lundberg1993">(<a href="../../references.html#ref-lundberg1993" role="doc-biblioref">Lundberg and Pollak 1993</a>)</span>, 実証的な応用が結婚の部で読む <span class="citation" data-cites="gousse2017">Goussé et al. (<a href="../../references.html#ref-gousse2017" role="doc-biblioref">2017</a>)</span> です. <a href="#sec-allocation-nash" class="quarto-xref"><span>5.2</span></a>節の Nash 交渉を毎期やり直すモデルは, ちょうどこの型です. 脅威点 <span class="math inline">\(\boldsymbol{T}_t\)</span> が毎期の外部オプションで更新されれば, <a href="#eq-nash-weight" class="quarto-xref">式&nbsp;<span>5.8</span></a> の <span class="math inline">\(\mu_t^*\)</span> は現在の <span class="math inline">\(\boldsymbol{T}_t\)</span> だけの関数になり, 履歴を持ちません.</p>
 </section>
 <section id="限定コミットメント-limited-commitment-lc" class="level4">
 <h4 class="anchored" data-anchor-id="限定コミットメント-limited-commitment-lc">限定コミットメント (limited commitment, LC)</h4>
@@ -638,9 +640,15 @@ V_t\left(\Omega_t\right) = \max_{\boldsymbol{C}_t}\ \mu_{1t}\, u_1\left(q_t, h_{
 \underbrace{\mathbb{E}_t \sum_{\tau \geq t} \beta^{\tau - t} u_j\left(q_\tau, h_{j\tau}\right)}_{\text{inside value}}
 \ \geq\
 \underbrace{\tilde{V}_{jt}\left(\Omega_{jt}\right)}_{\text{outside value}}
-\tag{5.11}\]</span></span> を満たす範囲で, 結婚時の計画に約束します. 配分は参加制約つきの第二最善で効率的です. 参加制約の Lagrange 乗数を <span class="math inline">\(\nu_{jt}\)</span> と書くと, Pareto ウェイトは <span id="eq-lc-weight"><span class="math display">\[
-\mu_{jt} = \mu_{j,t-1} + \nu_{jt}, \qquad \mu_{j0} = \mu_j\left(\Omega_0\right)
-\tag{5.12}\]</span></span> と動きます (導出は<a href="../../lesson/appendix/proof.html#prf-lc-weight">付録</a>にあります). 前期までの配分を続けると誰かの参加制約が破れるときだけ, その人のウェイトが「留まることと去ることが無差別になる最小の幅」だけ跳ね上がり, それ以外の期には動きません.</p>
+\tag{5.12}\]</span></span> を満たす範囲で, 結婚時の計画に約束します. 配分は参加制約つきの第二最善で効率的です.</p>
+<div id="prp-lc-weight" class="theorem proposition">
+<p><span class="theorem-title"><strong>命題 5.5 (限定コミットメントの Pareto ウェイトの更新則)</strong></span> 家計が結婚時に <a href="#eq-participation" class="quarto-xref">式&nbsp;<span>5.12</span></a> を満たす配分計画を選び, 最適な計画に対する Lagrange 乗数が存在するとする. 実現した履歴での <span class="math inline">\(j\)</span> の参加制約の乗数を, その履歴の実現確率と割引因子 <span class="math inline">\(\beta^t\)</span> の積で割ったものを <span class="math inline">\(\nu_{jt} \geq 0\)</span> とする. このとき, 効用に掛かる正規化前の Pareto ウェイトは <span id="eq-lc-weight"><span class="math display">\[
+\mu_{jt} = \mu_{j,t-1} + \nu_{jt} \quad (t \geq 1), \qquad \mu_{j0} = \mu_j\left(\Omega_0\right)
+\tag{5.13}\]</span></span> を満たす. 参加制約に余裕があれば <span class="math inline">\(\nu_{jt}=0\)</span> でウェイトは据え置かれ, <span class="math inline">\(\nu_{jt}&gt;0\)</span> なら参加制約は等号で成り立つ.</p>
+<div class="proof-link">
+<a href="../../lesson/appendix/proof.html#prf-lc-weight" title="付録の証明">証明<span class="arrow" aria-hidden="true">→</span></a>
+</div>
+</div>
 <p>限定コミットメントの夫婦は, 結婚時に「どちらかが別れたくなる事態にならない限り, 決めた分け方を守る」と約束しています. 妻によい仕事の話が来て, 今の分け方のままだと別れて一人になった方が得になる時だけ, 妻が残ってもいいと思えるところまで妻の取り分を増やします. そして増やした取り分は, 妻の外の条件が元に戻っても減らしません. 減るのは, 今度は夫の側が出て行きそうになり, 夫の取り分を増やすときだけです. ウェイトが「必要なときに必要なだけ上がり, 上がったまま残る」のはこのためです.</p>
 </section>
 <section id="コミットメントの比較" class="level4">
@@ -693,12 +701,24 @@ V_t\left(\Omega_t\right) = \max_{\boldsymbol{C}_t}\ \mu_{1t}\, u_1\left(q_t, h_{
 <h3 data-number="5.3.2" class="anchored" data-anchor-id="実証"><span class="header-section-number">5.3.2</span> 実証</h3>
 <p>3つの型は, 家計の行動が<strong>いつの</strong>ショックに反応するかで区別できます. <span class="citation" data-cites="theloudis2025">Theloudis et al. (<a href="../../references.html#ref-theloudis2025" role="doc-biblioref">2025</a>)</span> はこれを労働供給の検定にしました. Distribution factor へのショックが労働供給に及ぼす「交渉効果」(予算集合を通じる効果を除いた, Pareto ウェイト経由の効果) を考えると, 完全コミットメントでは現在のショックも過去のショックも効かず, コミットメントなしでは現在のショックだけが効き, 限定コミットメントでは現在と過去の両方が効きます. しかも効き方には符号の制約があります. 女性に帰属する給付が女性のウェイトを上げれば, 女性の余暇は増えて労働供給は減り, 男性は逆に働くようになる, という夫婦で非対称な反応です. 米国の PSID を使った推定では, 完全コミットメントとコミットメントなしは棄却され, 限定コミットメントが強く支持されました. ただし家計間の異質性は大きく, 約束の強さは家計によって違います.</p>
 <p><span class="citation" data-cites="mazzocco2007">Mazzocco (<a href="../../references.html#ref-mazzocco2007" role="doc-biblioref">2007</a>)</span> の先駆的な検定は「現在のニュースが消費の分け方を動かすか」を見るもので, 完全コミットメントを棄却しました. <span class="citation" data-cites="lise2019">Lise and Yamada (<a href="../../references.html#ref-lise2019" role="doc-biblioref">2019</a>)</span> も同様です. しかしこの種の検定は, 限定コミットメントとコミットメントなしを区別できません. どちらも現在のショックに反応するからです. 両者を分けるのは過去のショックの役割で, それが <span class="citation" data-cites="theloudis2025">Theloudis et al. (<a href="../../references.html#ref-theloudis2025" role="doc-biblioref">2025</a>)</span> の検定の要点です.</p>
-<p><strong>検定の枠組み.</strong> <span class="citation" data-cites="theloudis2025">Theloudis et al. (<a href="../../references.html#ref-theloudis2025" role="doc-biblioref">2025</a>)</span> の検定は2つの式を組み合わせたものです. 1つ目は労働時間の式です. 労働時間の一階条件を対数線形化すると, 労働時間の成長率は <span class="math display">\[
-\Delta \log h_{jt} = \underbrace{\cdots}_{\text{taxes, income and wealth, own wage}} - \delta_{jt}\, h_{jt-1}^{-1}\, \Delta \log \mu_{jt}, \qquad \delta_{jt} &gt; 0
-\]</span> と書けます (<span class="math inline">\(j = 1\)</span> が夫, <span class="math inline">\(j = 2\)</span> が妻). Pareto ウェイトは最後の項にだけ現れ, 自分のウェイトが上がると自分の労働時間は減ります. この式は3つの型に共通で, 型の違いは <span class="math inline">\(\Delta \log \mu_{jt}\)</span> の動き方にだけ現れます.</p>
-<p>2つ目は Pareto ウェイトの式です. 限定コミットメントのウェイト <span class="math inline">\(\mu_{jt} = \mu_j\left(z_t, \mu_{j,t-1}\right)\)</span> を対数線形化し, 前期のウェイトを結婚時までさかのぼって代入すると <span class="math display">\[
+<section id="検定の枠組み" class="level4">
+<h4 class="anchored" data-anchor-id="検定の枠組み">検定の枠組み</h4>
+<p><span class="citation" data-cites="theloudis2025">Theloudis et al. (<a href="../../references.html#ref-theloudis2025" role="doc-biblioref">2025</a>)</span> にならい, <a href="#eq-commit-budget" class="quarto-xref">式&nbsp;<span>5.10</span></a> の税・給付関数を <span id="eq-commit-tax"><span class="math display">\[
+T_t(y_t) \approx (1-\chi_t)y_t^{1-\kappa_t}
+\tag{5.14}\]</span></span> と近似します. <span class="math inline">\(\chi_t\)</span> は税負担の比例部分, <span class="math inline">\(\kappa_t\)</span> は累進度を表します. <span class="math inline">\(\kappa_t &gt; 0\)</span> なら, 配偶者の稼ぎが増えると世帯の税引き前の稼ぎが増え, 自分がもう1時間働いたときの税引き後の手取りは減ります.</p>
+<div id="prp-commitment-framework" class="theorem proposition">
+<p><span class="theorem-title"><strong>命題 5.6 (労働時間の成長率と交渉効果)</strong></span> 労働時間は内点にあり, 労働の限界不効用は正で労働時間とともに増加するとする. 累進度 <span class="math inline">\(\kappa_t \geq 0\)</span> が隣り合う期で一定のとき, <a href="#eq-commit-tax" class="quarto-xref">式&nbsp;<span>5.14</span></a> のもとで労働時間の一階条件を前期の消費と労働時間のまわりで一次近似すると, <span class="math display">\[
+\Delta \log h_{jt} \approx \underbrace{\cdots}_{\text{taxes, income and wealth, consumption, own wage}} - \delta_{jt}\, h_{jt-1}^{-1}\, \Delta \log \mu_{jt}, \qquad \delta_{jt} &gt; 0
+\]</span> と書ける. 最後の項がウェイトの変化による交渉効果である.</p>
+<p>限定コミットメントで, 時間とともに変わる distribution factor を <span class="math inline">\(z_t&gt;0\)</span>, 結婚時の要因を <span class="math inline">\(\theta_0\)</span> とする. ウェイトは正とし, 更新を滑らかな関数 <span class="math inline">\(\mu_j(z_t,\mu_{j,t-1})\)</span> で近似して, 対数線形化の係数を時点間で一定とする. 結婚時のウェイトの変化を <span class="math inline">\(\Delta\log\mu_{j0}=e_\theta\theta_0\)</span> と置けば, <span class="math inline">\(t\geq 1\)</span> では <span class="math display">\[
 \Delta \log \mu_{jt} \approx \sum_{\tau = 0}^{t - 1} e_L^{\tau}\, e_z\, \Delta \log z_{t - \tau} + e_L^{t}\, e_{\theta}\, \theta_0
-\]</span> となります. <span class="math inline">\(z_t\)</span> は時間とともに変わる distribution factor, <span class="math inline">\(\theta_0\)</span> は結婚時に決まる distribution factor (<span class="math inline">\(\Omega_0\)</span> の一部), <span class="math inline">\(e_z\)</span> と <span class="math inline">\(e_\theta\)</span> はそれらへのウェイトの弾力性, <span class="math inline">\(e_L \in \left[0, 1\right]\)</span> は前期のウェイトへの弾力性, つまりウェイトの持続性です. 3つの型は, この弾力性で区別できます.</p>
+\]</span> となる. <span class="math inline">\(e_z\)</span> と <span class="math inline">\(e_L\)</span> はそれぞれ <span class="math inline">\(z_t\)</span> と前期のウェイトに対する弾力性で, 和の <span class="math inline">\(\tau=0\)</span> の項は <span class="math inline">\(e_z\,\Delta\log z_t\)</span> である.</p>
+<div class="proof-link">
+<a href="../../lesson/appendix/proof.html#prf-commitment-framework" title="付録の証明">証明<span class="arrow" aria-hidden="true">→</span></a>
+</div>
+</div>
+<p>労働時間の式で省略した項には, 税負担の変化や, 累進課税のもとで配偶者の稼ぎが自分の手取りに及ぼす効果が含まれます (<a href="../appendix/proof.html#eq-commitment-hours" class="quarto-xref">式&nbsp;<span>A.7</span></a>). これらの項を所与とすると, 自分のウェイトが上がるほど自分の労働時間は減ります. この式は3つの型に共通で, 検定には <span class="math inline">\(\Delta \log \mu_{jt}\)</span> の動き方の違いを使います.</p>
+<p><span class="math inline">\(z_t\)</span> が <span class="math inline">\(j\)</span> の交渉力を高めると仮定すると, 現在のショックが効く型では <span class="math inline">\(e_z&gt;0\)</span> が予測されます. <span class="math inline">\(e_L\)</span> はウェイトの持続性で, 論文の近似では限定コミットメントで <span class="math inline">\(0&lt;e_L\leq 1\)</span> です. 各型をウェイト成長率の式で表すと, 次のようになります.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -726,21 +746,44 @@ V_t\left(\Omega_t\right) = \max_{\boldsymbol{C}_t}\ \mu_{1t}\, u_1\left(q_t, h_{
 </tbody>
 </table>
 <p>成長率で見ているので, 結婚時の <span class="math inline">\(\theta_0\)</span> も持続性 <span class="math inline">\(e_L^{t}\)</span> を通じてしか効かず, 効くのは限定コミットメントのときだけです.</p>
-<p><strong>回帰式.</strong> データは PSID の 1999-2019年 (隔年) で, 夫婦とも働いている世帯を3期以上続けて観察した標本を使います. 時間とともに変わる distribution factor <span class="math inline">\(z_t\)</span> としては, 夫婦それぞれの賃金を使います. 世帯所得, 資産, 配偶者の稼ぎを制御すれば, 配偶者の賃金が自分の労働時間に効く経路は交渉力しか残らない, という考え方です. 賃金の変化のうち年齢などで予期できる部分は除き, 予期しなかった賃金ショック <span class="math inline">\(\omega_{jt}\)</span> だけが交渉力を動かすとします. 結婚時の distribution factor <span class="math inline">\(\theta_0\)</span> としては, 結婚時の年齢差のダミー (夫が妻より年下, 夫が妻よりかなり年上) を使います. 年下の方が結婚市場で有利だ, という想定です. 2つの式を合わせると, 推定する式は <span class="math display">\[
+</section>
+<section id="回帰式" class="level4">
+<h4 class="anchored" data-anchor-id="回帰式">回帰式</h4>
+<p>データは PSID の 1999-2019年 (隔年) で, 夫婦とも働いている世帯を3期以上続けて観察した標本を使います. 時間とともに変わる distribution factor <span class="math inline">\(z_t\)</span> としては, 夫婦それぞれの賃金を使います. 世帯所得, 資産, 配偶者の稼ぎを制御すれば, 配偶者の賃金が自分の労働時間に効く経路は交渉力しか残らない, という考え方です. 賃金の変化のうち年齢などで予期できる部分は除き, 予期しなかった賃金ショック <span class="math inline">\(\omega_{jt}\)</span> だけが交渉力を動かすとします. 結婚時の distribution factor <span class="math inline">\(\theta_0\)</span> としては, 結婚時の年齢差のダミー (夫が妻より年下, 夫が妻よりかなり年上) を使います. 年下の方が結婚市場で有利だ, という想定です. 2つの式を合わせると, 推定する式は <span class="math display">\[
 \begin{aligned}
-\Delta \log h_{jt} = {} &amp; \beta_{j[w_{jt}]}\, \omega_{jt} + \beta_{j[w_{-jt}]}\, \omega_{-jt} + \sum_{\tau \geq 1} \left( \beta_{j[w_{jt-\tau}]}\, \omega_{jt-\tau} + \beta_{j[w_{-jt-\tau}]}\, \omega_{-jt-\tau} \right) \\
-&amp; + \beta_{j[\text{young}_j]}\, D_j + \beta_{j[\text{young}_{-j}]}\, D_{-j} + \boldsymbol{\psi}_j^{\top} \boldsymbol{x}_{jt} + \varepsilon_{jt}
+\Delta\log h_{jt}
+= \frac{1}{h_{j,t-1}}\biggl[
+&amp;\beta_{j[w_{jt}]}\omega_{jt}
++\beta_{j[w_{-jt}]}\omega_{-jt}
++\sum_{\tau=1}^{L}\sum_{k=1}^{2}
+\beta_{j[w_{k,t-\tau}]}\omega_{k,t-\tau}\\
+&amp;+\sum_{k=1}^{2}\beta_{j[\text{young}_k]}D_k
++\boldsymbol{\psi}_j^\top\boldsymbol{x}_{jt}\biggr]
++ \varepsilon_{jt},
 \end{aligned}
-\]</span> です. <span class="math inline">\(-j\)</span> は配偶者, <span class="math inline">\(D_j\)</span> は自分が年下の側であることを表すダミー (夫の式では「夫が妻より年下」, 妻の式では「夫が妻よりかなり年上」), <span class="math inline">\(\boldsymbol{x}_{jt}\)</span> は世帯所得と資産の変化, 配偶者の稼ぎなどの制御変数です. 簡単のため省きましたが, 1つ目の式と同じく右辺の各項には前期の労働時間の逆数 <span class="math inline">\(h_{jt-1}^{-1}\)</span> が掛かります. 4期以上の標本では, 和に2期前 (<span class="math inline">\(\tau = 2\)</span>) のショックまで入れます.</p>
-<p><strong>帰無仮説.</strong> 自分の現在の賃金 <span class="math inline">\(\omega_{jt}\)</span> は交渉と関係なく労働時間の価格としても効くので, 検定には使いません. それ以外の係数は交渉力を通じてしか効かず, 符号はそのショックが誰の交渉力を上げるかで決まります. 自分に有利なショックは自分のウェイトを上げて労働時間を減らすので負, 配偶者に有利なショックは正です. 2つ目の式から, 帰無仮説は <span class="math display">\[
+\]</span> です. <span class="math inline">\(-j\)</span> は配偶者, <span class="math inline">\(D_j\)</span> は自分が年下の側であることを表すダミー (夫の式では「夫が妻より年下」, 妻の式では「夫が妻よりかなり年上」) です. コントロール変数 <span class="math inline">\(\boldsymbol{x}_{jt}\)</span> には, 世帯所得や資産の変化に加え, 累進課税の効果を捉えるために配偶者の稼ぎの対数変化に前期の稼ぎのシェアを掛けた項が入ります. <span class="math inline">\(L\)</span> は回帰に含めるラグの数で, 3期以上の標本では <span class="math inline">\(L=1\)</span>, 4期以上の標本では <span class="math inline">\(L=2\)</span> です.</p>
+</section>
+<section id="帰無仮説" class="level4">
+<h4 class="anchored" data-anchor-id="帰無仮説">帰無仮説</h4>
+<div id="prp-commitment-test" class="theorem proposition">
+<p><span class="theorem-title"><strong>命題 5.7 (労働供給によるコミットメントの検定)</strong></span> <a href="#prp-commitment-framework" class="quarto-xref">命題&nbsp;<span>5.6</span></a> の一次近似を用いる. 賃金のうち予期しなかった成分だけが交渉力を動かし, 回帰式の制御変数で配偶者の賃金による税・所得効果を捉えられると仮定する. このとき, 各配偶者 <span class="math inline">\(j\)</span> の労働時間の回帰式には, コミットメントの型に応じて次の係数制約が成り立つ. <span class="math display">\[
 \begin{aligned}
 \mathcal{H}_0^{\text{FC}} &amp;: \beta_{j[w_{-jt}]} = \beta_{j[w_{kt-\tau}]} = \beta_{j[\text{young}_k]} = 0, \\
 \mathcal{H}_0^{\text{NC}} &amp;: \beta_{j[w_{kt-\tau}]} = \beta_{j[\text{young}_k]} = 0
 \end{aligned}
 \qquad \left(\tau \geq 1,\ k \in \left\{1, 2\right\}\right)
-\]</span> となります. 完全コミットメントでは交渉を通じる係数がすべて <span class="math inline">\(0\)</span>, コミットメントなしでは過去のショックと結婚時のダミーの係数だけが <span class="math inline">\(0\)</span> です. 限定コミットメントは最も一般的なモデルなので帰無仮説にはならず, 係数の符号が予測と合うかで確かめます. 式は夫と妻で別々に OLS で推定し, 制約もそれぞれの式で同時に検定します. なお成長率で見ると完全コミットメントと unitary model は区別できず, <span class="math inline">\(\mathcal{H}_0^{\text{FC}}\)</span> は unitary model の帰無仮説でもあります.</p>
-<p><strong>検定の結果.</strong> <a href="#fig-theloudis2025-table1" class="quarto-xref">図&nbsp;<span>5.5</span></a> がその結果です. 表の左の3列 FC, NC, LC は各型が予測する係数の符号で, 「.」は検定に使わない自分の現在の賃金です. 最後の2行が <span class="math inline">\(\mathcal{H}_0^{\text{FC}}\)</span> と <span class="math inline">\(\mathcal{H}_0^{\text{NC}}\)</span> の検定の <span class="math inline">\(p\)</span> 値で, どの列でも 0.1% 水準で棄却されます. なお係数が大きいのは右辺に <span class="math inline">\(h_{jt-1}^{-1}\)</span> が掛かっているためで, そのまま弾力性としては読めません.</p>
-<div id="fig-theloudis2025-table1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-notes="@theloudis2025 の Table 1." data-fig-notes-title="出典:">
+\]</span> ここで <span class="math inline">\(\tau\)</span> は回帰式に含めるラグを表す. 自分の現在の賃金の係数には代替効果が含まれるため, いずれの帰無仮説でも自由である.</p>
+<div class="proof-link">
+<a href="../../lesson/appendix/proof.html#prf-commitment-test" title="付録の証明">証明<span class="arrow" aria-hidden="true">→</span></a>
+</div>
+</div>
+<p>限定コミットメントでは, 賃金ショックがその賃金を得る人の交渉力を高めると仮定すると, 自分の過去のショックの係数は負, 配偶者の現在と過去のショックの係数は正と予測されます. 結婚時の年齢差ダミーの符号も, どちらの交渉力を高めるかで決まります. 限定コミットメントとの整合性は, こうした符号とあわせて判断します.</p>
+<p>式は夫と妻で別々に OLS で推定し, <a href="#prp-commitment-test" class="quarto-xref">命題&nbsp;<span>5.7</span></a> の制約をそれぞれの式で同時に検定します. 成長率で見ると完全コミットメントと unitary model は同じ制約を課すため, <span class="math inline">\(\mathcal{H}_0^{\text{FC}}\)</span> は unitary model の帰無仮説でもあります.</p>
+</section>
+<section id="検定の結果" class="level4">
+<h4 class="anchored" data-anchor-id="検定の結果">検定の結果</h4>
+<p><a href="#fig-theloudis2025-table1" class="quarto-xref">図&nbsp;<span>5.5</span></a> がその結果です. 表の左の3列 FC, NC, LC は各型が予測する係数の符号で, 「.」は検定に使わない自分の現在の賃金です. 最後の2行が <span class="math inline">\(\mathcal{H}_0^{\text{FC}}\)</span> と <span class="math inline">\(\mathcal{H}_0^{\text{NC}}\)</span> の検定の <span class="math inline">\(p\)</span> 値で, どの列でも 0.1% 水準で棄却されます. なお係数が大きいのは右辺に <span class="math inline">\(h_{jt-1}^{-1}\)</span> が掛かっているためで, そのまま弾力性としては読めません.</p>
+<div id="fig-theloudis2025-table1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-align="center" data-fig-notes="@theloudis2025 の Table 1.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-theloudis2025-table1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../static/img/article/theloudis2025/table1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="図&nbsp;5.5: Commitment test, reduced form@theloudis2025 の Table 1."><img src="../../static/img/article/theloudis2025/table1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></a>
@@ -751,8 +794,11 @@ V_t\left(\Omega_t\right) = \max_{\boldsymbol{C}_t}\ \mu_{1t}\, u_1\left(q_t, h_{
 </figure>
 </div>
 <p>符号も, おおむね限定コミットメントの予測どおりです. 3期以上の標本 (列 (1), (2)) では, 1期前の自分のショックは男女とも労働時間を減らし, 配偶者のショックは増やします. 4期以上の標本 (列 (3), (4)) では, 2期前 (4年前) のショックも予測どおりの符号を持ちます (有意性は下がります). ただし, すべてが合うわけではありません. 妻の式では夫の現在のショックの係数が有意でなく, 夫の式の「自分がかなり年上」のダミー (<span class="math inline">\(\beta_{j[\text{young}_{-j}]}\)</span>) の係数は予測 (正) と逆に負です. また, 係数の構造を課して Pareto ウェイトの弾力性を推定した特定化 (論文の Table 2) では, コミットメントなしの棄却は <span class="math inline">\(p\)</span> 値 0.025 から 0.052 と弱くなります.</p>
-<p><strong>家計の異質性.</strong> 論文の3つ目の特定化では, Pareto ウェイトの弾力性が過去の賃金の水準に依存することを許し, 夫婦ごとに賃金ショックに対する労働時間の偏効果 <span class="math inline">\(\partial \Delta \log h_{jt} / \partial \omega_{kt-\tau}\)</span> を計算します. <a href="#fig-theloudis2025-heterogeneity" class="quarto-xref">図&nbsp;<span>5.6</span></a> は, それを4期以上観察される夫婦について描いたものです. 横軸が偏効果, 縦軸が <span class="math inline">\(t\)</span> 期の労働時間で, 左の列が自分のショック, 右の列が配偶者のショック, 上から現在, 1期前, 2期前のショックです. 限定コミットメントのもとでは, 過去の自分に有利なショックは自分の交渉力を上げて労働時間を減らし (左の列で <span class="math inline">\(0\)</span> より左), 配偶者に有利なショックは労働時間を増やします (右の列で <span class="math inline">\(0\)</span> より右). 2期前のショック (パネル (c)) では, 多くの夫婦の偏効果が <span class="math inline">\(0\)</span> かこの符号の側にあります. その後の賃金ショックや所得・資産を制御しても, 4年前のショックがなお労働時間に効いているということです. 1期前のショックには, 夫の自分のショックの平均効果のように予測と逆の符号のものもありますが, 対応するパラメータは有意ではありません. 一方で偏効果がほぼ <span class="math inline">\(0\)</span> の夫婦も多く, 論文はこれを, 完全コミットメントのように振る舞う夫婦と限定コミットメントの夫婦が混在していると解釈しています. 平均的な大きさは, 過去のショックの効果が絶対値で 0.01 から 0.05, つまり賃金が 10% 変わると労働時間が 0.1% から 0.5% 動く程度です.</p>
-<div id="fig-theloudis2025-heterogeneity" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-notes="@theloudis2025 の Figure 1." data-fig-notes-title="出典:">
+</section>
+<section id="家計の異質性" class="level4">
+<h4 class="anchored" data-anchor-id="家計の異質性">家計の異質性</h4>
+<p>論文の3つ目の特定化では, Pareto ウェイトの弾力性が過去の賃金の水準に依存することを許し, 夫婦ごとに賃金ショックに対する労働時間の偏効果 <span class="math inline">\(\partial \Delta \log h_{jt} / \partial \omega_{kt-\tau}\)</span> を計算します. <a href="#fig-theloudis2025-heterogeneity" class="quarto-xref">図&nbsp;<span>5.6</span></a> は, それを4期以上観察される夫婦について描いたものです. 横軸が偏効果, 縦軸が <span class="math inline">\(t\)</span> 期の労働時間で, 左の列が自分のショック, 右の列が配偶者のショック, 上から現在, 1期前, 2期前のショックです. 限定コミットメントのもとでは, 過去の自分に有利なショックは自分の交渉力を上げて労働時間を減らし (左の列で <span class="math inline">\(0\)</span> より左), 配偶者に有利なショックは労働時間を増やします (右の列で <span class="math inline">\(0\)</span> より右). 2期前のショック (パネル (c)) では, 多くの夫婦の偏効果が <span class="math inline">\(0\)</span> かこの符号の側にあります. その後の賃金ショックや所得・資産を制御しても, 4年前のショックがなお労働時間に効いているということです. 1期前のショックには, 夫の自分のショックの平均効果のように予測と逆の符号のものもありますが, 対応するパラメータは有意ではありません. 一方で偏効果がほぼ <span class="math inline">\(0\)</span> の夫婦も多く, 論文はこれを, 完全コミットメントのように振る舞う夫婦と限定コミットメントの夫婦が混在していると解釈しています. 平均的な大きさは, 過去のショックの効果が絶対値で 0.01 から 0.05, つまり賃金が 10% 変わると労働時間が 0.1% から 0.5% 動く程度です.</p>
+<div id="fig-theloudis2025-heterogeneity" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-align="center" data-fig-notes="@theloudis2025 の Figure 1.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-theloudis2025-heterogeneity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../static/img/article/theloudis2025/fig1.jpeg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="図&nbsp;5.6: Partial effects of wage shocks on hours@theloudis2025 の Figure 1."><img src="../../static/img/article/theloudis2025/fig1.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a>
@@ -822,6 +868,7 @@ Samuelson, Paul A. 1956. <span>“Social Indifference Curves.”</span> <em>The 
 Theloudis, Alexandros, Jorge Velilla, Pierre-André Chiappori, José Ignacio Giménez-Nadal, and José Alberto Molina. 2025. <span>“Commitment and the Dynamics of Household Labour Supply.”</span> <em>The Economic Journal</em> 135 (665): 354–86. <a href="https://doi.org/10.1093/ej/ueae065">https://doi.org/10.1093/ej/ueae065</a>.
 </div>
 </div>
+</section>
 </section>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
@@ -1578,105 +1625,160 @@ Theloudis, Alexandros, Jorge Velilla, Pierre-André Chiappori, José Ignacio Gim
 <span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a>V_t\left(\Omega_t\right) = \max_{\boldsymbol{C}_t}\ \mu_{1t}\, u_1\left(q_t, h_{1t}\right) + \mu_{2t}\, u_2\left(q_t, h_{2t}\right) + \beta\, \mathbb{E}_t V_{t+1}\left(\Omega_{t+1}\right)</span>
 <span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a>$$ {#eq-commit-recursive}</span>
-<span id="cb1-284"><a href="#cb1-284" aria-hidden="true" tabindex="-1"></a>に書けます (予算制約のもとで. $\boldsymbol{C}_t$ は消費・労働時間・貯蓄の選択). 3つの型の違いは, ウェイト $\mu_{jt}$ の動きに課される制約の違いとして表れます.</span>
-<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 完全コミットメント (full commitment, FC)</span></span>
-<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a>結婚時に, 将来のあらゆる状態に応じた配分計画に完全に約束できる. 計画は事前に (ex ante) 第一最善で効率的で, Pareto ウェイトは結婚時の情報だけで決まり, その後は一定です.</span>
-<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a>\mu_{jt} = \mu_j\left(\Omega_0\right) \qquad \text{for all } t.</span>
-<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a>賃金や distribution factor に事後的にどんなショックが来ても, 夫婦は余剰の分け方を変えずにリスクを完全に共有します. 結婚後に女性の交渉力を高めようとする政策 (女性に帰属する給付など) は, $\Omega_0$ を変えない限り配分に影響しません. 誓いの言葉の 「病めるときも, 健やかなるときも, 富めるときも, 貧しきときも」のように規範的には美しい仮定ですが, これを法的に強制する手段はほとんどなく, 現実性は疑問視されています.</span>
-<span id="cb1-293"><a href="#cb1-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-294"><a href="#cb1-294" aria-hidden="true" tabindex="-1"></a><span class="fu">#### コミットメントなし (no commitment, NC)</span></span>
-<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a>逆に, 結婚時に将来の配分について何も約束しない. 各期の配分は, そのときの環境 (賃金, distribution factor, 資産) を所与とする交渉ゲームで決まり,</span>
-<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a>\mu_{jt} = \mu_j\left(\Omega_0, \boldsymbol{W}_t, \boldsymbol{Z}_t, a_t\right)</span>
-<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a>$$ {#eq-nc-weight}</span>
-<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a>と, 現在の情報だけに連続的に反応します. 過去のショックは (資産を通じる以外は) 忘れられ, ウェイトに履歴はありません. 各期の配分は事後的には効率的ですが, 期をまたぐ移転を約束できないので事前には非効率で, リスクの共有は大きく制限されます. 関係が短期の交渉ゲームの繰り返しになる, というこの見方の理論的な分析が Lundberg と Pollak の一連の研究で <span class="co">[</span><span class="ot">@lundberg1993</span><span class="co">]</span>, 実証的な応用が結婚の部で読む @gousse2017 です. @sec-allocation-nash の Nash 交渉を毎期やり直すモデルは, ちょうどこの型です. 脅威点 $\boldsymbol{T}_t$ が毎期の外部オプションで更新されれば, @eq-nash-weight の $\mu_t^*$ は現在の $\boldsymbol{T}_t$ だけの関数になり, 履歴を持ちません.</span>
-<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 限定コミットメント (limited commitment, LC)</span></span>
-<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a>FCもLCも極端な仮定で, 現実はその中間にあるような気がします. LC は, 結婚時に決めた配分計画が状況によっては修正されるということを許す仮定です. これを機械的に記述するために, ショックによって離婚のインセンティブが生じるときだけ, その人のウェイトを上げることにします.</span>
-<span id="cb1-305"><a href="#cb1-305" aria-hidden="true" tabindex="-1"></a>配偶者は一方的に関係を離れられる (アメリカのような単意離婚) とします. すると, ある状態で一方の外部オプションが結婚内の価値を上回るような計画は実行できません. 夫婦は, 各期・各人の参加制約</span>
-<span id="cb1-306"><a href="#cb1-306" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a>\underbrace{\mathbb{E}_t \sum_{\tau \geq t} \beta^{\tau - t} u_j\left(q_\tau, h_{j\tau}\right)}_{\text{inside value}}</span>
-<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a>\ \geq\</span>
-<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a>\underbrace{\tilde{V}_{jt}\left(\Omega_{jt}\right)}_{\text{outside value}}</span>
-<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a>$$ {#eq-participation}</span>
-<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a>を満たす範囲で, 結婚時の計画に約束します. 配分は参加制約つきの第二最善で効率的です. 参加制約の Lagrange 乗数を $\nu_{jt}$ と書くと, Pareto ウェイトは</span>
-<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-313"><a href="#cb1-313" aria-hidden="true" tabindex="-1"></a>\mu_{jt} = \mu_{j,t-1} + \nu_{jt}, \qquad \mu_{j0} = \mu_j\left(\Omega_0\right)</span>
-<span id="cb1-314"><a href="#cb1-314" aria-hidden="true" tabindex="-1"></a>$$ {#eq-lc-weight}</span>
-<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a>と動きます (導出は<span class="co">[</span><span class="ot">付録</span><span class="co">](../appendix/proof.qmd#prf-lc-weight)</span>にあります). 前期までの配分を続けると誰かの参加制約が破れるときだけ, その人のウェイトが「留まることと去ることが無差別になる最小の幅」だけ跳ね上がり, それ以外の期には動きません.</span>
+<span id="cb1-284"><a href="#cb1-284" aria-hidden="true" tabindex="-1"></a>に書けます. $\boldsymbol{C}_t$ は消費 $q_t$, 労働時間 $h_{1t}, h_{2t}$, 次期の資産 $a_{t+1}$ の選択です. 世帯の税引き前の稼ぎを $y_t = w_{1t}h_{1t} + w_{2t}h_{2t}$, 税・給付を反映した可処分所得を $T_t(y_t)$ とすると, 利子率 $r$ のもとで予算制約は</span>
+<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a>q_t + a_{t+1} = (1+r)a_t + T_t(y_t)</span>
+<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a>$$ {#eq-commit-budget}</span>
+<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a>となります. 3つの型の違いは, ウェイト $\mu_{jt}$ の動きに課される制約の違いとして表れます. ウェイトの更新則を導く段階では $T_t$ を一般の関数として扱い, 労働供給の検定式を導く段階で関数形を特定します.</span>
+<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 完全コミットメント (full commitment, FC)</span></span>
+<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a>結婚時に, 将来のあらゆる状態に応じた配分計画に完全に約束できる. 計画は事前に (ex ante) 第一最善で効率的で, Pareto ウェイトは結婚時の情報だけで決まり, その後は一定です.</span>
+<span id="cb1-293"><a href="#cb1-293" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-294"><a href="#cb1-294" aria-hidden="true" tabindex="-1"></a>\mu_{jt} = \mu_j\left(\Omega_0\right) \qquad \text{for all } t.</span>
+<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a>賃金や distribution factor に事後的にどんなショックが来ても, 夫婦は余剰の分け方を変えずにリスクを完全に共有します. 結婚後に給付の受取人だけを変える政策は, 家計の可処分所得も Pareto ウェイトも変えないため, 配分に影響しません. 誓いの言葉の 「病めるときも, 健やかなるときも, 富めるときも, 貧しきときも」のように規範的には美しい仮定ですが, これを法的に強制する手段はほとんどなく, 現実性は疑問視されています.</span>
+<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a><span class="fu">#### コミットメントなし (no commitment, NC)</span></span>
+<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a>逆に, 結婚時に将来の配分について何も約束しない. 各期の配分は, そのときの環境 (賃金, distribution factor, 資産) を所与とする交渉ゲームで決まり,</span>
+<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a>\mu_{jt} = \mu_j\left(\Omega_0, \boldsymbol{W}_t, \boldsymbol{Z}_t, a_t\right)</span>
+<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a>$$ {#eq-nc-weight}</span>
+<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a>と, 現在の情報だけに連続的に反応します. 過去のショックは (資産を通じる以外は) 忘れられ, ウェイトに履歴はありません. 各期の配分は事後的には効率的ですが, 期をまたぐ移転を約束できないので事前には非効率で, リスクの共有は大きく制限されます. 関係が短期の交渉ゲームの繰り返しになる, というこの見方の理論的な分析が Lundberg と Pollak の一連の研究で <span class="co">[</span><span class="ot">@lundberg1993</span><span class="co">]</span>, 実証的な応用が結婚の部で読む @gousse2017 です. @sec-allocation-nash の Nash 交渉を毎期やり直すモデルは, ちょうどこの型です. 脅威点 $\boldsymbol{T}_t$ が毎期の外部オプションで更新されれば, @eq-nash-weight の $\mu_t^*$ は現在の $\boldsymbol{T}_t$ だけの関数になり, 履歴を持ちません.</span>
+<span id="cb1-305"><a href="#cb1-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-306"><a href="#cb1-306" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 限定コミットメント (limited commitment, LC)</span></span>
+<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a>FCもLCも極端な仮定で, 現実はその中間にあるような気がします. LC は, 結婚時に決めた配分計画が状況によっては修正されるということを許す仮定です. これを機械的に記述するために, ショックによって離婚のインセンティブが生じるときだけ, その人のウェイトを上げることにします.</span>
+<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a>配偶者は一方的に関係を離れられる (アメリカのような単意離婚) とします. すると, ある状態で一方の外部オプションが結婚内の価値を上回るような計画は実行できません. 夫婦は, 各期・各人の参加制約</span>
+<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a>\underbrace{\mathbb{E}_t \sum_{\tau \geq t} \beta^{\tau - t} u_j\left(q_\tau, h_{j\tau}\right)}_{\text{inside value}}</span>
+<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a>\ \geq\</span>
+<span id="cb1-313"><a href="#cb1-313" aria-hidden="true" tabindex="-1"></a>\underbrace{\tilde{V}_{jt}\left(\Omega_{jt}\right)}_{\text{outside value}}</span>
+<span id="cb1-314"><a href="#cb1-314" aria-hidden="true" tabindex="-1"></a>$$ {#eq-participation}</span>
+<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a>を満たす範囲で, 結婚時の計画に約束します. 配分は参加制約つきの第二最善で効率的です.</span>
 <span id="cb1-316"><a href="#cb1-316" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a>限定コミットメントの夫婦は, 結婚時に「どちらかが別れたくなる事態にならない限り, 決めた分け方を守る」と約束しています. 妻によい仕事の話が来て, 今の分け方のままだと別れて一人になった方が得になる時だけ, 妻が残ってもいいと思えるところまで妻の取り分を増やします. そして増やした取り分は, 妻の外の条件が元に戻っても減らしません. 減るのは, 今度は夫の側が出て行きそうになり, 夫の取り分を増やすときだけです. ウェイトが「必要なときに必要なだけ上がり, 上がったまま残る」のはこのためです.</span>
+<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a>::: {#prp-lc-weight proof="prf-lc-weight"}</span>
 <span id="cb1-318"><a href="#cb1-318" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a><span class="fu">#### コミットメントの比較</span></span>
+<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a><span class="fu">## 限定コミットメントの Pareto ウェイトの更新則</span></span>
 <span id="cb1-320"><a href="#cb1-320" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a>3つの型は, ウェイトの状態変数の形で区別されます.</span>
-<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> Pareto ウェイト <span class="pp">|</span> 何が動かすか <span class="pp">|</span> 履歴 <span class="pp">|</span> 効率性 <span class="pp">|</span></span>
-<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------------|------------------------|----------------------------|:-----:|-----------------------|</span></span>
-<span id="cb1-325"><a href="#cb1-325" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 完全コミットメント <span class="pp">|</span> $\mu_j\left(\Omega_0\right)$ <span class="pp">|</span> 結婚時の情報のみ <span class="pp">|</span> なし <span class="pp">|</span> 事前に第一最善 <span class="pp">|</span></span>
-<span id="cb1-326"><a href="#cb1-326" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 限定コミットメント <span class="pp">|</span> $\mu_{j,t-1} + \nu_{jt}$ <span class="pp">|</span> 参加制約が縛る $\boldsymbol{Z}_t$, $\boldsymbol{W}_t$ のショック <span class="pp">|</span> あり <span class="pp">|</span> 参加制約つきの第二最善 <span class="pp">|</span></span>
-<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> コミットメントなし <span class="pp">|</span> $\mu_j\left(\Omega_0, \boldsymbol{W}_t, \boldsymbol{Z}_t, a_t\right)$ <span class="pp">|</span> 現在の $\boldsymbol{Z}_t$, $\boldsymbol{W}_t$, $a_t$ <span class="pp">|</span> なし <span class="pp">|</span> 事後のみ効率的 <span class="pp">|</span></span>
+<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a>家計が結婚時に @eq-participation を満たす配分計画を選び, 最適な計画に対する Lagrange 乗数が存在するとする. 実現した履歴での $j$ の参加制約の乗数を, その履歴の実現確率と割引因子 $\beta^t$ の積で割ったものを $\nu_{jt} \geq 0$ とする. このとき, 効用に掛かる正規化前の Pareto ウェイトは</span>
+<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a>\mu_{jt} = \mu_{j,t-1} + \nu_{jt} \quad (t \geq 1), \qquad \mu_{j0} = \mu_j\left(\Omega_0\right)</span>
+<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a>$$ {#eq-lc-weight}</span>
+<span id="cb1-325"><a href="#cb1-325" aria-hidden="true" tabindex="-1"></a>を満たす. 参加制約に余裕があれば $\nu_{jt}=0$ でウェイトは据え置かれ, $\nu_{jt}&gt;0$ なら参加制約は等号で成り立つ.</span>
+<span id="cb1-326"><a href="#cb1-326" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-328"><a href="#cb1-328" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a><span class="fu">### 実証</span></span>
+<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a>限定コミットメントの夫婦は, 結婚時に「どちらかが別れたくなる事態にならない限り, 決めた分け方を守る」と約束しています. 妻によい仕事の話が来て, 今の分け方のままだと別れて一人になった方が得になる時だけ, 妻が残ってもいいと思えるところまで妻の取り分を増やします. そして増やした取り分は, 妻の外の条件が元に戻っても減らしません. 減るのは, 今度は夫の側が出て行きそうになり, 夫の取り分を増やすときだけです. ウェイトが「必要なときに必要なだけ上がり, 上がったまま残る」のはこのためです.</span>
 <span id="cb1-330"><a href="#cb1-330" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-331"><a href="#cb1-331" aria-hidden="true" tabindex="-1"></a>3つの型は, 家計の行動が**いつの**ショックに反応するかで区別できます. @theloudis2025 はこれを労働供給の検定にしました. Distribution factor へのショックが労働供給に及ぼす「交渉効果」(予算集合を通じる効果を除いた, Pareto ウェイト経由の効果) を考えると, 完全コミットメントでは現在のショックも過去のショックも効かず, コミットメントなしでは現在のショックだけが効き, 限定コミットメントでは現在と過去の両方が効きます. しかも効き方には符号の制約があります. 女性に帰属する給付が女性のウェイトを上げれば, 女性の余暇は増えて労働供給は減り, 男性は逆に働くようになる, という夫婦で非対称な反応です. 米国の PSID を使った推定では, 完全コミットメントとコミットメントなしは棄却され, 限定コミットメントが強く支持されました. ただし家計間の異質性は大きく, 約束の強さは家計によって違います.</span>
+<span id="cb1-331"><a href="#cb1-331" aria-hidden="true" tabindex="-1"></a><span class="fu">#### コミットメントの比較</span></span>
 <span id="cb1-332"><a href="#cb1-332" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a>@mazzocco2007 の先駆的な検定は「現在のニュースが消費の分け方を動かすか」を見るもので, 完全コミットメントを棄却しました. @lise2019 も同様です. しかしこの種の検定は, 限定コミットメントとコミットメントなしを区別できません. どちらも現在のショックに反応するからです. 両者を分けるのは過去のショックの役割で, それが @theloudis2025 の検定の要点です.</span>
+<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a>3つの型は, ウェイトの状態変数の形で区別されます.</span>
 <span id="cb1-334"><a href="#cb1-334" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-335"><a href="#cb1-335" aria-hidden="true" tabindex="-1"></a>**検定の枠組み.** @theloudis2025 の検定は2つの式を組み合わせたものです. 1つ目は労働時間の式です. 労働時間の一階条件を対数線形化すると, 労働時間の成長率は</span>
-<span id="cb1-336"><a href="#cb1-336" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a>\Delta \log h_{jt} = \underbrace{\cdots}_{\text{taxes, income and wealth, own wage}} - \delta_{jt}\, h_{jt-1}^{-1}\, \Delta \log \mu_{jt}, \qquad \delta_{jt} &gt; 0</span>
-<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a>と書けます ($j = 1$ が夫, $j = 2$ が妻). Pareto ウェイトは最後の項にだけ現れ, 自分のウェイトが上がると自分の労働時間は減ります. この式は3つの型に共通で, 型の違いは $\Delta \log \mu_{jt}$ の動き方にだけ現れます.</span>
+<span id="cb1-335"><a href="#cb1-335" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> Pareto ウェイト <span class="pp">|</span> 何が動かすか <span class="pp">|</span> 履歴 <span class="pp">|</span> 効率性 <span class="pp">|</span></span>
+<span id="cb1-336"><a href="#cb1-336" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------------|------------------------|----------------------------|:-----:|-----------------------|</span></span>
+<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 完全コミットメント <span class="pp">|</span> $\mu_j\left(\Omega_0\right)$ <span class="pp">|</span> 結婚時の情報のみ <span class="pp">|</span> なし <span class="pp">|</span> 事前に第一最善 <span class="pp">|</span></span>
+<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 限定コミットメント <span class="pp">|</span> $\mu_{j,t-1} + \nu_{jt}$ <span class="pp">|</span> 参加制約が縛る $\boldsymbol{Z}_t$, $\boldsymbol{W}_t$ のショック <span class="pp">|</span> あり <span class="pp">|</span> 参加制約つきの第二最善 <span class="pp">|</span></span>
+<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> コミットメントなし <span class="pp">|</span> $\mu_j\left(\Omega_0, \boldsymbol{W}_t, \boldsymbol{Z}_t, a_t\right)$ <span class="pp">|</span> 現在の $\boldsymbol{Z}_t$, $\boldsymbol{W}_t$, $a_t$ <span class="pp">|</span> なし <span class="pp">|</span> 事後のみ効率的 <span class="pp">|</span></span>
 <span id="cb1-340"><a href="#cb1-340" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a>2つ目は Pareto ウェイトの式です. 限定コミットメントのウェイト $\mu_{jt} = \mu_j\left(z_t, \mu_{j,t-1}\right)$ を対数線形化し, 前期のウェイトを結婚時までさかのぼって代入すると</span>
-<span id="cb1-342"><a href="#cb1-342" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-343"><a href="#cb1-343" aria-hidden="true" tabindex="-1"></a>\Delta \log \mu_{jt} \approx \sum_{\tau = 0}^{t - 1} e_L^{\tau}\, e_z\, \Delta \log z_{t - \tau} + e_L^{t}\, e_{\theta}\, \theta_0</span>
-<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a>となります. $z_t$ は時間とともに変わる distribution factor, $\theta_0$ は結婚時に決まる distribution factor ($\Omega_0$ の一部), $e_z$ と $e_\theta$ はそれらへのウェイトの弾力性, $e_L \in \left<span class="co">[</span><span class="ot">0, 1\right</span><span class="co">]</span>$ は前期のウェイトへの弾力性, つまりウェイトの持続性です. 3つの型は, この弾力性で区別できます.</span>
+<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a><span class="fu">### 実証</span></span>
+<span id="cb1-342"><a href="#cb1-342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-343"><a href="#cb1-343" aria-hidden="true" tabindex="-1"></a>3つの型は, 家計の行動が**いつの**ショックに反応するかで区別できます. @theloudis2025 はこれを労働供給の検定にしました. Distribution factor へのショックが労働供給に及ぼす「交渉効果」(予算集合を通じる効果を除いた, Pareto ウェイト経由の効果) を考えると, 完全コミットメントでは現在のショックも過去のショックも効かず, コミットメントなしでは現在のショックだけが効き, 限定コミットメントでは現在と過去の両方が効きます. しかも効き方には符号の制約があります. 女性に帰属する給付が女性のウェイトを上げれば, 女性の余暇は増えて労働供給は減り, 男性は逆に働くようになる, という夫婦で非対称な反応です. 米国の PSID を使った推定では, 完全コミットメントとコミットメントなしは棄却され, 限定コミットメントが強く支持されました. ただし家計間の異質性は大きく, 約束の強さは家計によって違います.</span>
+<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a>@mazzocco2007 の先駆的な検定は「現在のニュースが消費の分け方を動かすか」を見るもので, 完全コミットメントを棄却しました. @lise2019 も同様です. しかしこの種の検定は, 限定コミットメントとコミットメントなしを区別できません. どちらも現在のショックに反応するからです. 両者を分けるのは過去のショックの役割で, それが @theloudis2025 の検定の要点です.</span>
 <span id="cb1-346"><a href="#cb1-346" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-347"><a href="#cb1-347" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> $e_z$ (現在のショックが効く) <span class="pp">|</span> $e_L$ (過去のショックが残る) <span class="pp">|</span></span>
-<span id="cb1-348"><a href="#cb1-348" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--:<span class="pp">|</span>:--:<span class="pp">|</span></span>
-<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 完全コミットメント <span class="pp">|</span> $0$ <span class="pp">|</span> $0$ <span class="pp">|</span></span>
-<span id="cb1-350"><a href="#cb1-350" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> コミットメントなし <span class="pp">|</span> $+$ <span class="pp">|</span> $0$ <span class="pp">|</span></span>
-<span id="cb1-351"><a href="#cb1-351" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 限定コミットメント <span class="pp">|</span> $+$ <span class="pp">|</span> $+$ <span class="pp">|</span></span>
-<span id="cb1-352"><a href="#cb1-352" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-353"><a href="#cb1-353" aria-hidden="true" tabindex="-1"></a>成長率で見ているので, 結婚時の $\theta_0$ も持続性 $e_L^{t}$ を通じてしか効かず, 効くのは限定コミットメントのときだけです.</span>
+<span id="cb1-347"><a href="#cb1-347" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 検定の枠組み</span></span>
+<span id="cb1-348"><a href="#cb1-348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a>@theloudis2025 にならい, @eq-commit-budget の税・給付関数を</span>
+<span id="cb1-350"><a href="#cb1-350" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-351"><a href="#cb1-351" aria-hidden="true" tabindex="-1"></a>T_t(y_t) \approx (1-\chi_t)y_t^{1-\kappa_t}</span>
+<span id="cb1-352"><a href="#cb1-352" aria-hidden="true" tabindex="-1"></a>$$ {#eq-commit-tax}</span>
+<span id="cb1-353"><a href="#cb1-353" aria-hidden="true" tabindex="-1"></a>と近似します. $\chi_t$ は税負担の比例部分, $\kappa_t$ は累進度を表します. $\kappa_t &gt; 0$ なら, 配偶者の稼ぎが増えると世帯の税引き前の稼ぎが増え, 自分がもう1時間働いたときの税引き後の手取りは減ります.</span>
 <span id="cb1-354"><a href="#cb1-354" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-355"><a href="#cb1-355" aria-hidden="true" tabindex="-1"></a>**回帰式.** データは PSID の 1999-2019年 (隔年) で, 夫婦とも働いている世帯を3期以上続けて観察した標本を使います. 時間とともに変わる distribution factor $z_t$ としては, 夫婦それぞれの賃金を使います. 世帯所得, 資産, 配偶者の稼ぎを制御すれば, 配偶者の賃金が自分の労働時間に効く経路は交渉力しか残らない, という考え方です. 賃金の変化のうち年齢などで予期できる部分は除き, 予期しなかった賃金ショック $\omega_{jt}$ だけが交渉力を動かすとします. 結婚時の distribution factor $\theta_0$ としては, 結婚時の年齢差のダミー (夫が妻より年下, 夫が妻よりかなり年上) を使います. 年下の方が結婚市場で有利だ, という想定です. 2つの式を合わせると, 推定する式は</span>
-<span id="cb1-356"><a href="#cb1-356" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-357"><a href="#cb1-357" aria-hidden="true" tabindex="-1"></a>\begin{aligned}</span>
-<span id="cb1-358"><a href="#cb1-358" aria-hidden="true" tabindex="-1"></a>\Delta \log h_{jt} = {} &amp; \beta_{j<span class="co">[</span><span class="ot">w_{jt}</span><span class="co">]</span>}\, \omega_{jt} + \beta_{j<span class="co">[</span><span class="ot">w_{-jt}</span><span class="co">]</span>}\, \omega_{-jt} + \sum_{\tau \geq 1} \left( \beta_{j<span class="co">[</span><span class="ot">w_{jt-\tau}</span><span class="co">]</span>}\, \omega_{jt-\tau} + \beta_{j<span class="co">[</span><span class="ot">w_{-jt-\tau}</span><span class="co">]</span>}\, \omega_{-jt-\tau} \right) <span class="sc">\\</span></span>
-<span id="cb1-359"><a href="#cb1-359" aria-hidden="true" tabindex="-1"></a>&amp; + \beta_{j<span class="co">[</span><span class="ot">\text{young}_j</span><span class="co">]</span>}\, D_j + \beta_{j<span class="co">[</span><span class="ot">\text{young}_{-j}</span><span class="co">]</span>}\, D_{-j} + \boldsymbol{\psi}_j^{\top} \boldsymbol{x}_{jt} + \varepsilon_{jt}</span>
-<span id="cb1-360"><a href="#cb1-360" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
-<span id="cb1-361"><a href="#cb1-361" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-362"><a href="#cb1-362" aria-hidden="true" tabindex="-1"></a>です. $-j$ は配偶者, $D_j$ は自分が年下の側であることを表すダミー (夫の式では「夫が妻より年下」, 妻の式では「夫が妻よりかなり年上」), $\boldsymbol{x}_{jt}$ は世帯所得と資産の変化, 配偶者の稼ぎなどの制御変数です. 簡単のため省きましたが, 1つ目の式と同じく右辺の各項には前期の労働時間の逆数 $h_{jt-1}^{-1}$ が掛かります. 4期以上の標本では, 和に2期前 ($\tau = 2$) のショックまで入れます.</span>
-<span id="cb1-363"><a href="#cb1-363" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-364"><a href="#cb1-364" aria-hidden="true" tabindex="-1"></a>**帰無仮説.** 自分の現在の賃金 $\omega_{jt}$ は交渉と関係なく労働時間の価格としても効くので, 検定には使いません. それ以外の係数は交渉力を通じてしか効かず, 符号はそのショックが誰の交渉力を上げるかで決まります. 自分に有利なショックは自分のウェイトを上げて労働時間を減らすので負, 配偶者に有利なショックは正です. 2つ目の式から, 帰無仮説は</span>
-<span id="cb1-365"><a href="#cb1-365" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-366"><a href="#cb1-366" aria-hidden="true" tabindex="-1"></a>\begin{aligned}</span>
-<span id="cb1-367"><a href="#cb1-367" aria-hidden="true" tabindex="-1"></a>\mathcal{H}_0^{\text{FC}} &amp;: \beta_{j[w_{-jt}]} = \beta_{j[w_{kt-\tau}]} = \beta_{j<span class="co">[</span><span class="ot">\text{young}_k</span><span class="co">]</span>} = 0, <span class="sc">\\</span></span>
-<span id="cb1-368"><a href="#cb1-368" aria-hidden="true" tabindex="-1"></a>\mathcal{H}_0^{\text{NC}} &amp;: \beta_{j[w_{kt-\tau}]} = \beta_{j<span class="co">[</span><span class="ot">\text{young}_k</span><span class="co">]</span>} = 0</span>
-<span id="cb1-369"><a href="#cb1-369" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
-<span id="cb1-370"><a href="#cb1-370" aria-hidden="true" tabindex="-1"></a>\qquad \left(\tau \geq 1,\ k \in \left<span class="sc">\{</span>1, 2\right<span class="sc">\}</span>\right)</span>
-<span id="cb1-371"><a href="#cb1-371" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-372"><a href="#cb1-372" aria-hidden="true" tabindex="-1"></a>となります. 完全コミットメントでは交渉を通じる係数がすべて $0$, コミットメントなしでは過去のショックと結婚時のダミーの係数だけが $0$ です. 限定コミットメントは最も一般的なモデルなので帰無仮説にはならず, 係数の符号が予測と合うかで確かめます. 式は夫と妻で別々に OLS で推定し, 制約もそれぞれの式で同時に検定します. なお成長率で見ると完全コミットメントと unitary model は区別できず, $\mathcal{H}_0^{\text{FC}}$ は unitary model の帰無仮説でもあります.</span>
-<span id="cb1-373"><a href="#cb1-373" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-374"><a href="#cb1-374" aria-hidden="true" tabindex="-1"></a>**検定の結果.** @fig-theloudis2025-table1 がその結果です. 表の左の3列 FC, NC, LC は各型が予測する係数の符号で, 「.」は検定に使わない自分の現在の賃金です. 最後の2行が $\mathcal{H}_0^{\text{FC}}$ と $\mathcal{H}_0^{\text{NC}}$ の検定の $p$ 値で, どの列でも 0.1% 水準で棄却されます. なお係数が大きいのは右辺に $h_{jt-1}^{-1}$ が掛かっているためで, そのまま弾力性としては読めません.</span>
-<span id="cb1-375"><a href="#cb1-375" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-376"><a href="#cb1-376" aria-hidden="true" tabindex="-1"></a><span class="al">![Commitment test, reduced form](/static/img/article/theloudis2025/table1.svg)</span>{#fig-theloudis2025-table1 width=100% fig-align="center" fig-notes="@theloudis2025 の Table 1." fig-notes-title="出典:"}</span>
-<span id="cb1-377"><a href="#cb1-377" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-378"><a href="#cb1-378" aria-hidden="true" tabindex="-1"></a>符号も, おおむね限定コミットメントの予測どおりです. 3期以上の標本 (列 (1), (2)) では, 1期前の自分のショックは男女とも労働時間を減らし, 配偶者のショックは増やします. 4期以上の標本 (列 (3), (4)) では, 2期前 (4年前) のショックも予測どおりの符号を持ちます (有意性は下がります). ただし, すべてが合うわけではありません. 妻の式では夫の現在のショックの係数が有意でなく, 夫の式の「自分がかなり年上」のダミー ($\beta_{j<span class="co">[</span><span class="ot">\text{young}_{-j}</span><span class="co">]</span>}$) の係数は予測 (正) と逆に負です. また, 係数の構造を課して Pareto ウェイトの弾力性を推定した特定化 (論文の Table 2) では, コミットメントなしの棄却は $p$ 値 0.025 から 0.052 と弱くなります.</span>
-<span id="cb1-379"><a href="#cb1-379" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-380"><a href="#cb1-380" aria-hidden="true" tabindex="-1"></a>**家計の異質性.** 論文の3つ目の特定化では, Pareto ウェイトの弾力性が過去の賃金の水準に依存することを許し, 夫婦ごとに賃金ショックに対する労働時間の偏効果 $\partial \Delta \log h_{jt} / \partial \omega_{kt-\tau}$ を計算します. @fig-theloudis2025-heterogeneity は, それを4期以上観察される夫婦について描いたものです. 横軸が偏効果, 縦軸が $t$ 期の労働時間で, 左の列が自分のショック, 右の列が配偶者のショック, 上から現在, 1期前, 2期前のショックです. 限定コミットメントのもとでは, 過去の自分に有利なショックは自分の交渉力を上げて労働時間を減らし (左の列で $0$ より左), 配偶者に有利なショックは労働時間を増やします (右の列で $0$ より右). 2期前のショック (パネル (c)) では, 多くの夫婦の偏効果が $0$ かこの符号の側にあります. その後の賃金ショックや所得・資産を制御しても, 4年前のショックがなお労働時間に効いているということです. 1期前のショックには, 夫の自分のショックの平均効果のように予測と逆の符号のものもありますが, 対応するパラメータは有意ではありません. 一方で偏効果がほぼ $0$ の夫婦も多く, 論文はこれを, 完全コミットメントのように振る舞う夫婦と限定コミットメントの夫婦が混在していると解釈しています. 平均的な大きさは, 過去のショックの効果が絶対値で 0.01 から 0.05, つまり賃金が 10% 変わると労働時間が 0.1% から 0.5% 動く程度です.</span>
-<span id="cb1-381"><a href="#cb1-381" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-382"><a href="#cb1-382" aria-hidden="true" tabindex="-1"></a><span class="al">![Partial effects of wage shocks on hours](/static/img/article/theloudis2025/fig1.jpeg)</span>{#fig-theloudis2025-heterogeneity width=80% fig-align="center" fig-notes="@theloudis2025 の Figure 1." fig-notes-title="出典:"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-355"><a href="#cb1-355" aria-hidden="true" tabindex="-1"></a>::: {#prp-commitment-framework proof="prf-commitment-framework"}</span>
+<span id="cb1-356"><a href="#cb1-356" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-357"><a href="#cb1-357" aria-hidden="true" tabindex="-1"></a><span class="fu">## 労働時間の成長率と交渉効果</span></span>
+<span id="cb1-358"><a href="#cb1-358" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-359"><a href="#cb1-359" aria-hidden="true" tabindex="-1"></a>労働時間は内点にあり, 労働の限界不効用は正で労働時間とともに増加するとする. 累進度 $\kappa_t \geq 0$ が隣り合う期で一定のとき, @eq-commit-tax のもとで労働時間の一階条件を前期の消費と労働時間のまわりで一次近似すると,</span>
+<span id="cb1-360"><a href="#cb1-360" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-361"><a href="#cb1-361" aria-hidden="true" tabindex="-1"></a>\Delta \log h_{jt} \approx \underbrace{\cdots}_{\text{taxes, income and wealth, consumption, own wage}} - \delta_{jt}\, h_{jt-1}^{-1}\, \Delta \log \mu_{jt}, \qquad \delta_{jt} &gt; 0</span>
+<span id="cb1-362"><a href="#cb1-362" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-363"><a href="#cb1-363" aria-hidden="true" tabindex="-1"></a>と書ける. 最後の項がウェイトの変化による交渉効果である.</span>
+<span id="cb1-364"><a href="#cb1-364" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-365"><a href="#cb1-365" aria-hidden="true" tabindex="-1"></a>限定コミットメントで, 時間とともに変わる distribution factor を $z_t&gt;0$, 結婚時の要因を $\theta_0$ とする. ウェイトは正とし, 更新を滑らかな関数 $\mu_j(z_t,\mu_{j,t-1})$ で近似して, 対数線形化の係数を時点間で一定とする. 結婚時のウェイトの変化を $\Delta\log\mu_{j0}=e_\theta\theta_0$ と置けば, $t\geq 1$ では</span>
+<span id="cb1-366"><a href="#cb1-366" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-367"><a href="#cb1-367" aria-hidden="true" tabindex="-1"></a>\Delta \log \mu_{jt} \approx \sum_{\tau = 0}^{t - 1} e_L^{\tau}\, e_z\, \Delta \log z_{t - \tau} + e_L^{t}\, e_{\theta}\, \theta_0</span>
+<span id="cb1-368"><a href="#cb1-368" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-369"><a href="#cb1-369" aria-hidden="true" tabindex="-1"></a>となる. $e_z$ と $e_L$ はそれぞれ $z_t$ と前期のウェイトに対する弾力性で, 和の $\tau=0$ の項は $e_z\,\Delta\log z_t$ である.</span>
+<span id="cb1-370"><a href="#cb1-370" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-371"><a href="#cb1-371" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-372"><a href="#cb1-372" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-373"><a href="#cb1-373" aria-hidden="true" tabindex="-1"></a>労働時間の式で省略した項には, 税負担の変化や, 累進課税のもとで配偶者の稼ぎが自分の手取りに及ぼす効果が含まれます (@eq-commitment-hours). これらの項を所与とすると, 自分のウェイトが上がるほど自分の労働時間は減ります. この式は3つの型に共通で, 検定には $\Delta \log \mu_{jt}$ の動き方の違いを使います.</span>
+<span id="cb1-374"><a href="#cb1-374" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-375"><a href="#cb1-375" aria-hidden="true" tabindex="-1"></a>$z_t$ が $j$ の交渉力を高めると仮定すると, 現在のショックが効く型では $e_z&gt;0$ が予測されます. $e_L$ はウェイトの持続性で, 論文の近似では限定コミットメントで $0&lt;e_L\leq 1$ です. 各型をウェイト成長率の式で表すと, 次のようになります.</span>
+<span id="cb1-376"><a href="#cb1-376" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-377"><a href="#cb1-377" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> $e_z$ (現在のショックが効く) <span class="pp">|</span> $e_L$ (過去のショックが残る) <span class="pp">|</span></span>
+<span id="cb1-378"><a href="#cb1-378" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--:<span class="pp">|</span>:--:<span class="pp">|</span></span>
+<span id="cb1-379"><a href="#cb1-379" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 完全コミットメント <span class="pp">|</span> $0$ <span class="pp">|</span> $0$ <span class="pp">|</span></span>
+<span id="cb1-380"><a href="#cb1-380" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> コミットメントなし <span class="pp">|</span> $+$ <span class="pp">|</span> $0$ <span class="pp">|</span></span>
+<span id="cb1-381"><a href="#cb1-381" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 限定コミットメント <span class="pp">|</span> $+$ <span class="pp">|</span> $+$ <span class="pp">|</span></span>
+<span id="cb1-382"><a href="#cb1-382" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-383"><a href="#cb1-383" aria-hidden="true" tabindex="-1"></a>成長率で見ているので, 結婚時の $\theta_0$ も持続性 $e_L^{t}$ を通じてしか効かず, 効くのは限定コミットメントのときだけです.</span>
+<span id="cb1-384"><a href="#cb1-384" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-385"><a href="#cb1-385" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 回帰式</span></span>
+<span id="cb1-386"><a href="#cb1-386" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-387"><a href="#cb1-387" aria-hidden="true" tabindex="-1"></a>データは PSID の 1999-2019年 (隔年) で, 夫婦とも働いている世帯を3期以上続けて観察した標本を使います. 時間とともに変わる distribution factor $z_t$ としては, 夫婦それぞれの賃金を使います. 世帯所得, 資産, 配偶者の稼ぎを制御すれば, 配偶者の賃金が自分の労働時間に効く経路は交渉力しか残らない, という考え方です. 賃金の変化のうち年齢などで予期できる部分は除き, 予期しなかった賃金ショック $\omega_{jt}$ だけが交渉力を動かすとします. 結婚時の distribution factor $\theta_0$ としては, 結婚時の年齢差のダミー (夫が妻より年下, 夫が妻よりかなり年上) を使います. 年下の方が結婚市場で有利だ, という想定です. 2つの式を合わせると, 推定する式は</span>
+<span id="cb1-388"><a href="#cb1-388" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-389"><a href="#cb1-389" aria-hidden="true" tabindex="-1"></a>\begin{aligned}</span>
+<span id="cb1-390"><a href="#cb1-390" aria-hidden="true" tabindex="-1"></a>\Delta\log h_{jt}</span>
+<span id="cb1-391"><a href="#cb1-391" aria-hidden="true" tabindex="-1"></a>= \frac{1}{h_{j,t-1}}\biggl[</span>
+<span id="cb1-392"><a href="#cb1-392" aria-hidden="true" tabindex="-1"></a>&amp;\beta_{j<span class="co">[</span><span class="ot">w_{jt}</span><span class="co">]</span>}\omega_{jt}</span>
+<span id="cb1-393"><a href="#cb1-393" aria-hidden="true" tabindex="-1"></a>+\beta_{j<span class="co">[</span><span class="ot">w_{-jt}</span><span class="co">]</span>}\omega_{-jt}</span>
+<span id="cb1-394"><a href="#cb1-394" aria-hidden="true" tabindex="-1"></a>+\sum_{\tau=1}^{L}\sum_{k=1}^{2}</span>
+<span id="cb1-395"><a href="#cb1-395" aria-hidden="true" tabindex="-1"></a>\beta_{j<span class="co">[</span><span class="ot">w_{k,t-\tau}</span><span class="co">]</span>}\omega_{k,t-\tau}<span class="sc">\\</span></span>
+<span id="cb1-396"><a href="#cb1-396" aria-hidden="true" tabindex="-1"></a>&amp;+\sum_{k=1}^{2}\beta_{j<span class="co">[</span><span class="ot">\text{young}_k</span><span class="co">]</span>}D_k</span>
+<span id="cb1-397"><a href="#cb1-397" aria-hidden="true" tabindex="-1"></a>+\boldsymbol{\psi}_j^\top\boldsymbol{x}_{jt}\biggr]</span>
+<span id="cb1-398"><a href="#cb1-398" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>\varepsilon_{jt},</span>
+<span id="cb1-399"><a href="#cb1-399" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
+<span id="cb1-400"><a href="#cb1-400" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-401"><a href="#cb1-401" aria-hidden="true" tabindex="-1"></a>です. $-j$ は配偶者, $D_j$ は自分が年下の側であることを表すダミー (夫の式では「夫が妻より年下」, 妻の式では「夫が妻よりかなり年上」) です. コントロール変数 $\boldsymbol{x}_{jt}$ には, 世帯所得や資産の変化に加え, 累進課税の効果を捉えるために配偶者の稼ぎの対数変化に前期の稼ぎのシェアを掛けた項が入ります. $L$ は回帰に含めるラグの数で, 3期以上の標本では $L=1$, 4期以上の標本では $L=2$ です.</span>
+<span id="cb1-402"><a href="#cb1-402" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-403"><a href="#cb1-403" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 帰無仮説</span></span>
+<span id="cb1-404"><a href="#cb1-404" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-405"><a href="#cb1-405" aria-hidden="true" tabindex="-1"></a>::: {#prp-commitment-test proof="prf-commitment-test"}</span>
+<span id="cb1-406"><a href="#cb1-406" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-407"><a href="#cb1-407" aria-hidden="true" tabindex="-1"></a><span class="fu">## 労働供給によるコミットメントの検定</span></span>
+<span id="cb1-408"><a href="#cb1-408" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-409"><a href="#cb1-409" aria-hidden="true" tabindex="-1"></a>@prp-commitment-framework の一次近似を用いる. 賃金のうち予期しなかった成分だけが交渉力を動かし, 回帰式の制御変数で配偶者の賃金による税・所得効果を捉えられると仮定する. このとき, 各配偶者 $j$ の労働時間の回帰式には, コミットメントの型に応じて次の係数制約が成り立つ.</span>
+<span id="cb1-410"><a href="#cb1-410" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-411"><a href="#cb1-411" aria-hidden="true" tabindex="-1"></a>\begin{aligned}</span>
+<span id="cb1-412"><a href="#cb1-412" aria-hidden="true" tabindex="-1"></a>\mathcal{H}_0^{\text{FC}} &amp;: \beta_{j[w_{-jt}]} = \beta_{j[w_{kt-\tau}]} = \beta_{j<span class="co">[</span><span class="ot">\text{young}_k</span><span class="co">]</span>} = 0, <span class="sc">\\</span></span>
+<span id="cb1-413"><a href="#cb1-413" aria-hidden="true" tabindex="-1"></a>\mathcal{H}_0^{\text{NC}} &amp;: \beta_{j[w_{kt-\tau}]} = \beta_{j<span class="co">[</span><span class="ot">\text{young}_k</span><span class="co">]</span>} = 0</span>
+<span id="cb1-414"><a href="#cb1-414" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
+<span id="cb1-415"><a href="#cb1-415" aria-hidden="true" tabindex="-1"></a>\qquad \left(\tau \geq 1,\ k \in \left<span class="sc">\{</span>1, 2\right<span class="sc">\}</span>\right)</span>
+<span id="cb1-416"><a href="#cb1-416" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-417"><a href="#cb1-417" aria-hidden="true" tabindex="-1"></a>ここで $\tau$ は回帰式に含めるラグを表す. 自分の現在の賃金の係数には代替効果が含まれるため, いずれの帰無仮説でも自由である.</span>
+<span id="cb1-418"><a href="#cb1-418" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-419"><a href="#cb1-419" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-420"><a href="#cb1-420" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-421"><a href="#cb1-421" aria-hidden="true" tabindex="-1"></a>限定コミットメントでは, 賃金ショックがその賃金を得る人の交渉力を高めると仮定すると, 自分の過去のショックの係数は負, 配偶者の現在と過去のショックの係数は正と予測されます. 結婚時の年齢差ダミーの符号も, どちらの交渉力を高めるかで決まります. 限定コミットメントとの整合性は, こうした符号とあわせて判断します.</span>
+<span id="cb1-422"><a href="#cb1-422" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-423"><a href="#cb1-423" aria-hidden="true" tabindex="-1"></a>式は夫と妻で別々に OLS で推定し, @prp-commitment-test の制約をそれぞれの式で同時に検定します. 成長率で見ると完全コミットメントと unitary model は同じ制約を課すため, $\mathcal{H}_0^{\text{FC}}$ は unitary model の帰無仮説でもあります.</span>
+<span id="cb1-424"><a href="#cb1-424" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-425"><a href="#cb1-425" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 検定の結果</span></span>
+<span id="cb1-426"><a href="#cb1-426" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-427"><a href="#cb1-427" aria-hidden="true" tabindex="-1"></a>@fig-theloudis2025-table1 がその結果です. 表の左の3列 FC, NC, LC は各型が予測する係数の符号で, 「.」は検定に使わない自分の現在の賃金です. 最後の2行が $\mathcal{H}_0^{\text{FC}}$ と $\mathcal{H}_0^{\text{NC}}$ の検定の $p$ 値で, どの列でも 0.1% 水準で棄却されます. なお係数が大きいのは右辺に $h_{jt-1}^{-1}$ が掛かっているためで, そのまま弾力性としては読めません.</span>
+<span id="cb1-428"><a href="#cb1-428" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-429"><a href="#cb1-429" aria-hidden="true" tabindex="-1"></a><span class="al">![Commitment test, reduced form](/static/img/article/theloudis2025/table1.svg)</span>{#fig-theloudis2025-table1 width=100% fig-align="center" fig-notes="@theloudis2025 の Table 1." fig-notes-title="出典:"}</span>
+<span id="cb1-430"><a href="#cb1-430" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a>符号も, おおむね限定コミットメントの予測どおりです. 3期以上の標本 (列 (1), (2)) では, 1期前の自分のショックは男女とも労働時間を減らし, 配偶者のショックは増やします. 4期以上の標本 (列 (3), (4)) では, 2期前 (4年前) のショックも予測どおりの符号を持ちます (有意性は下がります). ただし, すべてが合うわけではありません. 妻の式では夫の現在のショックの係数が有意でなく, 夫の式の「自分がかなり年上」のダミー ($\beta_{j<span class="co">[</span><span class="ot">\text{young}_{-j}</span><span class="co">]</span>}$) の係数は予測 (正) と逆に負です. また, 係数の構造を課して Pareto ウェイトの弾力性を推定した特定化 (論文の Table 2) では, コミットメントなしの棄却は $p$ 値 0.025 から 0.052 と弱くなります.</span>
+<span id="cb1-432"><a href="#cb1-432" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 家計の異質性</span></span>
+<span id="cb1-434"><a href="#cb1-434" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-435"><a href="#cb1-435" aria-hidden="true" tabindex="-1"></a>論文の3つ目の特定化では, Pareto ウェイトの弾力性が過去の賃金の水準に依存することを許し, 夫婦ごとに賃金ショックに対する労働時間の偏効果 $\partial \Delta \log h_{jt} / \partial \omega_{kt-\tau}$ を計算します. @fig-theloudis2025-heterogeneity は, それを4期以上観察される夫婦について描いたものです. 横軸が偏効果, 縦軸が $t$ 期の労働時間で, 左の列が自分のショック, 右の列が配偶者のショック, 上から現在, 1期前, 2期前のショックです. 限定コミットメントのもとでは, 過去の自分に有利なショックは自分の交渉力を上げて労働時間を減らし (左の列で $0$ より左), 配偶者に有利なショックは労働時間を増やします (右の列で $0$ より右). 2期前のショック (パネル (c)) では, 多くの夫婦の偏効果が $0$ かこの符号の側にあります. その後の賃金ショックや所得・資産を制御しても, 4年前のショックがなお労働時間に効いているということです. 1期前のショックには, 夫の自分のショックの平均効果のように予測と逆の符号のものもありますが, 対応するパラメータは有意ではありません. 一方で偏効果がほぼ $0$ の夫婦も多く, 論文はこれを, 完全コミットメントのように振る舞う夫婦と限定コミットメントの夫婦が混在していると解釈しています. 平均的な大きさは, 過去のショックの効果が絶対値で 0.01 から 0.05, つまり賃金が 10% 変わると労働時間が 0.1% から 0.5% 動く程度です.</span>
+<span id="cb1-436"><a href="#cb1-436" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-437"><a href="#cb1-437" aria-hidden="true" tabindex="-1"></a><span class="al">![Partial effects of wage shocks on hours](/static/img/article/theloudis2025/fig1.jpeg)</span>{#fig-theloudis2025-heterogeneity width=80% fig-align="center" fig-notes="@theloudis2025 の Figure 1." fig-notes-title="出典:"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

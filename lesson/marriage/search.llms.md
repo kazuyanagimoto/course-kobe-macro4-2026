@@ -289,7 +289,7 @@ Greenwood and Guner ([2009](#ref-greenwood2009)) に対する拡張のポイン�
 
 男性のタイプ \\i\\, 女性のタイプ \\j\\ は, それぞれ (賃金 \\w\\, 学歴, 家族観指数) の組です. タイプ \\i\\ の独身男性の分布を \\n_m\left(i\right)\\, タイプ \\j\\ の独身女性の分布を \\n_f\left(j\right)\\, タイプの組 \\\left(i, j\right)\\ の夫婦の分布を \\m\left(i, j\right)\\ と書き, 独身の総数を \\N_m = \int n_m\left(i\right) di\\, \\N_f = \int n_f\left(j\right) dj\\ とします. これらはいずれも内生変数です.
 
-サーチをするのは独身者だけです. 出会いは CRS のマッチング関数で生まれ, 1人あたりの出会い率は \\\lambda = \xi \left(N_m N_f\right)^{-1/2}\\ です. 出会った男女はマッチの質 \\z \sim \log \mathcal{N}(0, \sigma)\\ (CDF を \\G(z)\\ とおく) を引き, 双方が合意すれば結婚します. 合意するかどうかはタイプの組と \\z\\ の実現で決まるので, 観察される \\i, j\\ から結婚に至る確率は [式 eq-gousse2017-alpha](#eq-gousse2017-alpha) で表されます. \\ \alpha\_{ij} = \int \mathbb{1}\_{ij}\left(z\right) dG\left(z\right). \tag{6.3}\\ ここで, \\\mathbb{1}\_{ij}(z)\\ は, タイプの組 \\\left(i, j\right)\\ がマッチの質 \\z\\ で結婚するかどうかを示すインディケータです.
+サーチをするのは独身者だけです. 出会いは CRS のマッチング関数で生まれ,[^3] 1人あたりの出会い率は \\\lambda = \xi \left(N_m N_f\right)^{-1/2}\\ です. 出会った男女はマッチの質 \\z \sim \log \mathcal{N}(0, \sigma)\\ (CDF を \\G(z)\\ とおく) を引き, 双方が合意すれば結婚します. 合意するかどうかはタイプの組と \\z\\ の実現で決まるので, 観察される \\i, j\\ から結婚に至る確率は [式 eq-gousse2017-alpha](#eq-gousse2017-alpha) で表されます. \\ \alpha\_{ij} = \int \mathbb{1}\_{ij}\left(z\right) dG\left(z\right). \tag{6.3}\\ ここで, \\\mathbb{1}\_{ij}(z)\\ は, タイプの組 \\\left(i, j\right)\\ がマッチの質 \\z\\ で結婚するかどうかを示すインディケータです.
 
 結婚後は, 率 \\\delta\\ でマッチの質が引き直されます. 新しい \\z'\\ は同じ \\G\\ から独立に引かれるので, 引き直しを1回生き延びる確率はふたたび \\\alpha\_{ij}\\ です. したがって離婚ハザードは \\\delta \left(1 - \alpha\_{ij}\right)\\ になります. 結婚と離婚を同じ \\\alpha\_{ij}\\ が決めていると言う構造が重要です. \\\alpha\_{ij}\\ が高い組は, 「結婚しやすく壊れにくい」 と言う構造を作ります. 逆に, 一目惚れのような高い \\z\\ の実現で結婚した組は, 引き直しに弱く壊れやすい, という予測が出ます.
 
@@ -366,9 +366,9 @@ Nash 交渉の解として, 夫が受け取る純私的支出のシェアは \\ 
 
 **1. 結婚・離婚フロー**: タイプの組ごとの結婚・離婚フローは次のようになります. \\ \begin{aligned} MF\left(i, j\right) &= \lambda n_m\left(i\right) n_f\left(j\right) \alpha\_{ij}, \\ DF\left(i, j\right) &= \delta \left(1 - \alpha\_{ij}\right) m\left(i, j\right). \end{aligned} \\ ここで, 結婚率 \\MR(i, j) := \frac{MF(i, j)}{n_m(i) n_f(j)}\\, 離婚率 \\DR(i, j) := \frac{DF(i, j)}{m(i, j)}\\ と書くと, \\\alpha\_{ij}\\ を消去して, 次のように書けます. \\ \frac{MR(i, j)}{\lambda} + \frac{DR(i, j)}{\delta} = 1. \\ 出会い関数 \\\lambda = \xi \left(N_m N_f\right)^{-\frac{1}{2}}\\ を代入すると, 次の式を得ます. \\ \frac{1}{\xi}\left(N_m N_f\right)^{\frac{1}{2}} MR(i, j) + \frac{1}{\delta} DR(i, j) = 1. \tag{6.12}\\
 
-フローはサンプルが小さいので, \\MR(i, j), DR(i, j)\\ は学歴 (男女それぞれ3カテゴリ) のセルごとに集計し, 4つの期間 (94-96, 97-99, 00-02, 03-05) をプールして推定します[^3]. 推定は1を被説明変数, \\\left(N_m N_f\right)^{1/2} MR(i, j)\\ と \\DR(i, j)\\ を説明変数とする切片なしの回帰です[^4]. これにより \\\hat{\xi} = 0.151\\, \\\hat{\delta} = 0.0378\\ を得ます. これは, 出会いの間隔は中央値で4年半ほど, 引き直し率は18年に1回ほどという意味です. また, \\\alpha\_{ij}\\ は [式 eq-gousse-steady](#eq-gousse-steady) を変形して, \\ \alpha\_{ij} = \frac{\delta m(i, j)}{\lambda n_m(i) n_f(j) + \delta m(i, j)}, \\ から復元されます.
+フローはサンプルが小さいので, \\MR(i, j), DR(i, j)\\ は学歴 (男女それぞれ3カテゴリ) のセルごとに集計し, 4つの期間 (94-96, 97-99, 00-02, 03-05) をプールして推定します[^4]. 推定は1を被説明変数, \\\left(N_m N_f\right)^{1/2} MR(i, j)\\ と \\DR(i, j)\\ を説明変数とする切片なしの回帰です[^5]. これにより \\\hat{\xi} = 0.151\\, \\\hat{\delta} = 0.0378\\ を得ます. これは, 出会いの間隔は中央値で4年半ほど, 引き直し率は18年に1回ほどという意味です. また, \\\alpha\_{ij}\\ は [式 eq-gousse-steady](#eq-gousse-steady) を変形して, \\ \alpha\_{ij} = \frac{\delta m(i, j)}{\lambda n_m(i) n_f(j) + \delta m(i, j)}, \\ から復元されます.
 
-ここで注意すべきなのは, この復元がセルごとに流入と流出が一致する \\MF(i, j) = DF(i, j)\\ を課していることです. この仮定はグラフで確認できます. タイプの組・期間ごとの結婚フロー \\MF(i, j)\\ を横軸, 離婚フロー \\DF(i, j)\\ を縦軸にとったのが [図 fig-gousse2017-flows](#fig-gousse2017-flows) で, 定常状態が成り立っていれば点は45度線に乗るはずです[^5]. 回帰直線の傾きは 0.86 (\\R^2 = 64\\\\) と45度線からやや外れますが, 系統的なズレは見られません.
+ここで注意すべきなのは, この復元がセルごとに流入と流出が一致する \\MF(i, j) = DF(i, j)\\ を課していることです. この仮定はグラフで確認できます. タイプの組・期間ごとの結婚フロー \\MF(i, j)\\ を横軸, 離婚フロー \\DF(i, j)\\ を縦軸にとったのが [図 fig-gousse2017-flows](#fig-gousse2017-flows) で, 定常状態が成り立っていれば点は45度線に乗るはずです[^6]. 回帰直線の傾きは 0.86 (\\R^2 = 64\\\\) と45度線からやや外れますが, 系統的なズレは見られません.
 
 [![](../../static/img/article/gousse2017/fig6.svg)](../../static/img/article/gousse2017/fig6.svg "図 6.22: Marriage and divorce flows by type and period@gousse2017 の Figure 6.")
 
@@ -499,6 +499,8 @@ Binder, Ariel J., and David Lam. 2022. “Is There a Male-Breadwinner Norm? The 
 
 Chiappori, Pierre-André, Monica Costa Dias, Costas Meghir, and Hanzhe Zhang. 2025. “Changes in Marital Sorting: Theory and Evidence from the United States.” *Journal of Political Economy* 133 (10): 3045–77. <https://doi.org/10.1086/736764>.
 
+Galichon, Alfred, Scott Duke Kominers, and Simon Weber. 2019. “Costly Concessions: An Empirical Framework for Matching with Imperfectly Transferable Utility.” *Journal of Political Economy* 127 (6): 2875–925. <https://doi.org/10.1086/702020>.
+
 Gordon, Robert J. 1990. *The Measurement of Durable Goods Prices*. University of Chicago Press. <https://doi.org/10.7208/chicago/9780226304601.001.0001>.
 
 Goussé, Marion, Nicolas Jacquemet, and Jean-Marc Robin. 2017. “Marriage, Labor Supply, and Home Production.” *Econometrica* 85 (6): 1873–919. <https://doi.org/10.3982/ECTA11221>.
@@ -517,8 +519,10 @@ Yanagimoto, Kazuharu. 2026. *Marriage and Divorce in Continuous Time*. arXiv:260
 
 [^2]: この部分のターゲットは論文の記述からは正確には特定できませんが, おおよそ次の表のような対応と読めます.
 
-[^3]: 両端の期間 (91-93, 06-08) は, 1991年の離婚フローと2008年の結婚フローが計算できないため除かれています.
+[^3]: ここでのマッチング関数はサーチ理論の意味で, 探している人の数から出会いの数を与えます. 第[sec-frictionless](#sec-frictionless)章で扱う Galichon et al. ([2019](#ref-galichon2019)) のマッチング関数 ([命題 prp-matching-function](#prp-matching-function)) は, 独身者の数から夫婦の数を与える均衡の関係で, 別のものです.
 
-[^4]: 丁度識別のモーメント条件なので, GMM と OLS は一致します. 論文はこれを OLS と呼んでいます.
+[^4]: 両端の期間 (91-93, 06-08) は, 1991年の離婚フローと2008年の結婚フローが計算できないため除かれています.
 
-[^5]: この図のセルは学歴 (3) × 家族観 (2) を男女それぞれにとり, 4年幅の4期間 (92-95, 96-99, 00-03, 04-07) と組み合わせた \\3 \times 3 \times 2 \times 2 \times 4 = 144\\ 点です.
+[^5]: 丁度識別のモーメント条件なので, GMM と OLS は一致します. 論文はこれを OLS と呼んでいます.
+
+[^6]: この図のセルは学歴 (3) × 家族観 (2) を男女それぞれにとり, 4年幅の4期間 (92-95, 96-99, 00-03, 04-07) と組み合わせた \\3 \times 3 \times 2 \times 2 \times 4 = 144\\ 点です.
