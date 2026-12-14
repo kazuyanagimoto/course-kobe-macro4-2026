@@ -515,7 +515,7 @@ S\left(\boldsymbol{\pi}, Y\right) = \Sigma\left(\boldsymbol{\pi}, Y\right) + \bo
 \min_{\boldsymbol{\eta}}\ \left(\hat{\boldsymbol{\theta}} - \boldsymbol{f}\left(\boldsymbol{\eta}\right)\right)^{\top} \widehat{\mathrm{Var}}\left(\hat{\boldsymbol{\theta}}\right)^{-1} \left(\hat{\boldsymbol{\theta}} - \boldsymbol{f}\left(\boldsymbol{\eta}\right)\right)
 \]</span> を解くと, 最小値は制約が正しいという帰無仮説のもとで自由度 <span class="math inline">\(\dim \boldsymbol{\theta} - \dim \boldsymbol{\eta}\)</span> (制約の本数) の <span class="math inline">\(\chi^2\)</span> 分布に従います <span class="citation" data-cites="browning1998">(<a href="../../references.html#ref-browning1998" role="doc-biblioref">Browning and Chiappori 1998, sec. 5.2</a>)</span>. 制約をかけない推定値が制約を満たす値からどれだけ離れているかを, 推定のばらつきと比べて測っているわけです. <span class="math inline">\(\hat{\boldsymbol{\theta}}\)</span> をデータのモーメント, <span class="math inline">\(\boldsymbol{f}\left(\boldsymbol{\eta}\right)\)</span> をモデル側の対応物とみなせば, <a href="../numerical/gmm.html#sec-md" class="quarto-xref"><span>4.2</span></a>節の最小距離推定と同じ形です.</p>
 <p><a href="#fig-browning1998-unitary" class="quarto-xref">図&nbsp;<span>5.2</span></a> は, 3つの標本で unitary model を推定した結果です. 各セルは <span class="math inline">\(\chi^2\)</span> 統計量, 括弧内が自由度, 角括弧内が <span class="math inline">\(p\)</span> 値です. 単身者ではどちらの制約も棄却されず, 夫婦ではどちらも 1% 水準で棄却されます. なお著者たちは, 標本が大きいほど棄却の基準を厳しくする Schwarz の基準を使えば夫婦でも unitary model が選ばれる, という読み方もありうることを認めたうえで, 単身者との対比から unitary model の方を疑う立場をとっています.</p>
-<div id="fig-browning1998-unitary" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-notes="@browning1998 の Table I." data-fig-notes-title="出典:">
+<div id="fig-browning1998-unitary" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-notes="@browning1998 の Table I." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-browning1998-unitary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../static/img/article/browning1998/table1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="図&nbsp;5.2: Tests of the unitary model@browning1998 の Table I."><img src="../../static/img/article/browning1998/table1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
@@ -526,7 +526,7 @@ S\left(\boldsymbol{\pi}, Y\right) = \Sigma\left(\boldsymbol{\pi}, Y\right) + \bo
 </figure>
 </div>
 <p><a href="#fig-browning1998-collective" class="quarto-xref">図&nbsp;<span>5.3</span></a> は, 夫婦の標本で, 妻と夫の稼ぎの対数の差と妻の稼ぎの対数を distribution factor <span class="math inline">\(\boldsymbol{z}_h\)</span> として式に加えた collective model の結果です. 過剰識別の検定は 5% 水準では棄却されなくなり (<span class="math inline">\(p\)</span> = 9.3%), 個人の所得を式から除く制約は棄却されます (<span class="math inline">\(p\)</span> = 2.7%). Unitary model で過剰識別が棄却されたのは, 所得の内訳が需要に直接効いていたためだと読めます. 対称性はやはり棄却されます (<span class="math inline">\(p\)</span> = 0.41%) が, collective model の制約である SR1 (<span class="math inline">\(p\)</span> = 44.3%), 比例条件 (<span class="math inline">\(p\)</span> = 26.0%), それらに本文では扱わない線形性の条件を加えた同時検定 (<span class="math inline">\(p\)</span> = 15.7%) はどれも棄却されません.</p>
-<div id="fig-browning1998-collective" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-notes="@browning1998 の Table III." data-fig-notes-title="出典:">
+<div id="fig-browning1998-collective" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-notes="@browning1998 の Table III." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-browning1998-collective-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../static/img/article/browning1998/table3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="図&nbsp;5.3: Tests of the collective model, couples@browning1998 の Table III."><img src="../../static/img/article/browning1998/table3.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%"></a>
@@ -783,7 +783,7 @@ T_t(y_t) \approx (1-\chi_t)y_t^{1-\kappa_t}
 <section id="検定の結果" class="level4">
 <h4 class="anchored" data-anchor-id="検定の結果">検定の結果</h4>
 <p><a href="#fig-theloudis2025-table1" class="quarto-xref">図&nbsp;<span>5.5</span></a> がその結果です. 表の左の3列 FC, NC, LC は各型が予測する係数の符号で, 「.」は検定に使わない自分の現在の賃金です. 最後の2行が <span class="math inline">\(\mathcal{H}_0^{\text{FC}}\)</span> と <span class="math inline">\(\mathcal{H}_0^{\text{NC}}\)</span> の検定の <span class="math inline">\(p\)</span> 値で, どの列でも 0.1% 水準で棄却されます. なお係数が大きいのは右辺に <span class="math inline">\(h_{jt-1}^{-1}\)</span> が掛かっているためで, そのまま弾力性としては読めません.</p>
-<div id="fig-theloudis2025-table1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-notes="@theloudis2025 の Table 1." data-fig-notes-title="出典:">
+<div id="fig-theloudis2025-table1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-notes="@theloudis2025 の Table 1." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-theloudis2025-table1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../static/img/article/theloudis2025/table1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="図&nbsp;5.5: Commitment test, reduced form@theloudis2025 の Table 1."><img src="../../static/img/article/theloudis2025/table1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></a>
@@ -798,7 +798,7 @@ T_t(y_t) \approx (1-\chi_t)y_t^{1-\kappa_t}
 <section id="家計の異質性" class="level4">
 <h4 class="anchored" data-anchor-id="家計の異質性">家計の異質性</h4>
 <p>論文の3つ目の特定化では, Pareto ウェイトの弾力性が過去の賃金の水準に依存することを許し, 夫婦ごとに賃金ショックに対する労働時間の偏効果 <span class="math inline">\(\partial \Delta \log h_{jt} / \partial \omega_{kt-\tau}\)</span> を計算します. <a href="#fig-theloudis2025-heterogeneity" class="quarto-xref">図&nbsp;<span>5.6</span></a> は, それを4期以上観察される夫婦について描いたものです. 横軸が偏効果, 縦軸が <span class="math inline">\(t\)</span> 期の労働時間で, 左の列が自分のショック, 右の列が配偶者のショック, 上から現在, 1期前, 2期前のショックです. 限定コミットメントのもとでは, 過去の自分に有利なショックは自分の交渉力を上げて労働時間を減らし (左の列で <span class="math inline">\(0\)</span> より左), 配偶者に有利なショックは労働時間を増やします (右の列で <span class="math inline">\(0\)</span> より右). 2期前のショック (パネル (c)) では, 多くの夫婦の偏効果が <span class="math inline">\(0\)</span> かこの符号の側にあります. その後の賃金ショックや所得・資産を制御しても, 4年前のショックがなお労働時間に効いているということです. 1期前のショックには, 夫の自分のショックの平均効果のように予測と逆の符号のものもありますが, 対応するパラメータは有意ではありません. 一方で偏効果がほぼ <span class="math inline">\(0\)</span> の夫婦も多く, 論文はこれを, 完全コミットメントのように振る舞う夫婦と限定コミットメントの夫婦が混在していると解釈しています. 平均的な大きさは, 過去のショックの効果が絶対値で 0.01 から 0.05, つまり賃金が 10% 変わると労働時間が 0.1% から 0.5% 動く程度です.</p>
-<div id="fig-theloudis2025-heterogeneity" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-notes="@theloudis2025 の Figure 1." data-fig-notes-title="出典:">
+<div id="fig-theloudis2025-heterogeneity" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-notes="@theloudis2025 の Figure 1." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-theloudis2025-heterogeneity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../static/img/article/theloudis2025/fig1.jpeg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="図&nbsp;5.6: Partial effects of wage shocks on hours@theloudis2025 の Figure 1."><img src="../../static/img/article/theloudis2025/fig1.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a>
@@ -835,7 +835,7 @@ Chiappori, Pierre-André. 1992. <span>“Collective Labor Supply and Welfare.”
 Chiappori, Pierre-André. 2017. <em>Matching with Transfers: The Economics of Love and Marriage</em>. The <span>Gorman Lectures</span> in <span>Economics</span>. Princeton University Press.
 </div>
 <div id="ref-chiappori2017b" class="csl-entry" role="listitem">
-Chiappori, Pierre-Andre, and Maurizio Mazzocco. 2017. <span>“Static and Intertemporal Household Decisions.”</span> <em>Journal of Economic Literature</em> 55 (3): 985–1045. <a href="https://doi.org/10.1257/jel.20150715">https://doi.org/10.1257/jel.20150715</a>.
+Chiappori, Pierre-André, and Maurizio Mazzocco. 2017. <span>“Static and Intertemporal Household Decisions.”</span> <em>Journal of Economic Literature</em> 55 (3): 985–1045. <a href="https://doi.org/10.1257/jel.20150715">https://doi.org/10.1257/jel.20150715</a>.
 </div>
 <div id="ref-gousse2017" class="csl-entry" role="listitem">
 Goussé, Marion, Nicolas Jacquemet, and Jean-Marc Robin. 2017. <span>“Marriage, Labor Supply, and Home Production.”</span> <em>Econometrica</em> 85 (6): 1873–919. <a href="https://doi.org/10.3982/ECTA11221">https://doi.org/10.3982/ECTA11221</a>.

@@ -301,7 +301,7 @@ Chiappori, Pierre-André. 1992. “Collective Labor Supply and Welfare.” *Jour
 
 Chiappori, Pierre-André. 2017. *Matching with Transfers: The Economics of Love and Marriage*. The Gorman Lectures in Economics. Princeton University Press.
 
-Chiappori, Pierre-Andre, and Maurizio Mazzocco. 2017. “Static and Intertemporal Household Decisions.” *Journal of Economic Literature* 55 (3): 985–1045. <https://doi.org/10.1257/jel.20150715>.
+Chiappori, Pierre-André, and Maurizio Mazzocco. 2017. “Static and Intertemporal Household Decisions.” *Journal of Economic Literature* 55 (3): 985–1045. <https://doi.org/10.1257/jel.20150715>.
 
 Goussé, Marion, Nicolas Jacquemet, and Jean-Marc Robin. 2017. “Marriage, Labor Supply, and Home Production.” *Econometrica* 85 (6): 1873–919. <https://doi.org/10.3982/ECTA11221>.
 

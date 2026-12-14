@@ -49,7 +49,7 @@ Doepke, Matthias, Anne Hannusch, Fabian Kindermann, and Michèle Tertilt. 2023. 
 
 Galichon, Alfred, Scott Duke Kominers, and Simon Weber. 2019. “Costly Concessions: An Empirical Framework for Matching with Imperfectly Transferable Utility.” *Journal of Political Economy* 127 (6): 2875–925. <https://doi.org/10.1086/702020>.
 
-Greenwood, Jeremy, and Nezih Guner. 2009. “Marriage and Divorce Since World War II: Analyzing the Role of Technological Progress on the Formation of Households.” In *NBER Macroeconomics Annual 2008, Volume 23*. University of Chicago Press.
+Greenwood, Jeremy, and Nezih Guner. 2009. “Marriage and Divorce Since World War II: Analyzing the Role of Technological Progress on the Formation of Households.” In *NBER Macroeconomics Annual 2008*, edited by Daron Acemoglu, Kenneth Rogoff, and Michael Woodford, vol. 23. University of Chicago Press. <https://doi.org/10.1086/593087>.
 
 Greenwood, Jeremy, Nezih Guner, Georgi Kocharkov, and Cezar Santos. 2016. “Technology and the Changing Family: A Unified Model of Marriage, Divorce, Educational Attainment, and Married Female Labor-Force Participation.” *American Economic Journal: Macroeconomics* 8 (1): 1–41. <https://doi.org/10.1257/mac.20130156>.
 

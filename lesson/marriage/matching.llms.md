@@ -194,6 +194,14 @@ TU マッチングの均衡は, 誰と誰が結婚するかだけでなく, 各�
 
 以下では, 系統的効用 \\\left(U_i, V_j\right)\\ が個人ではなくタイプの組 \\\left(x, y\right)\\ だけで決まる, つまり \\U_i = U\_{x_i y_j}\\, \\V_j = V\_{x_i y_j}\\ とします. これが仮定ではなく均衡の性質であることは, 定義のあとで [定理 thm-type-payoffs](#thm-type-payoffs) として示します. 分離可能性と合わせると, 各人の問題は離散選択になります. \\ u_i = \max\_{y \in \mathcal{Y}\_0}\left\\U\_{x_i y} + \varepsilon\_{iy}\right\\, \qquad v_j = \max\_{x \in \mathcal{X}\_0}\left\\V\_{x y_j} + \eta\_{xj}\right\\. \\ 男女それぞれの期待最大効用の総和を \\ G\left(U\right) = \sum\_{x} n_x\\ \mathbb{E}\left\[\max\_{y \in \mathcal{Y}\_0}\left\\U\_{xy} + \varepsilon\_{iy}\right\\\right\], \qquad H\left(V\right) = \sum\_{y} m_y\\ \mathbb{E}\left\[\max\_{x \in \mathcal{X}\_0}\left\\V\_{xy} + \eta\_{xj}\right\\\right\] \\ と定義します. Daly–Zachary–Williams の定理 ([Williams 1977](#ref-williams1977)) により, タイプ \\y\\ の相手を望むタイプ \\x\\ の男性の質量は \\\partial G / \partial U\_{xy}\\, その逆は \\\partial H / \partial V\_{xy}\\ です. ショックが第一種極値分布なら, \\G\\ は対数和 (log-sum) の形になり, それを \\U\_{xy}\\ で微分するとロジットの選択確率が得られます. これは第[sec-frictionless](#sec-frictionless)章で見る対数和 [式 eq-logsum](#eq-logsum) と選択確率 [式 eq-logit](#eq-logit) の関係そのものです.
 
+直感は包絡線定理です ([図 fig-dzw-envelope](#fig-dzw-envelope)). タイプ \\x\\ の男性 \\i\\ がタイプ \\y\\ の相手から得る効用と, 他で最良の選択肢から得る効用の差を \\d_i\\ とすると, \\U\_{xy}\\ を \\h\\ 上げたときの最大効用の増分は \\d_i\\ で決まります. \\d_i \> 0\\ の男性はもともとタイプ \\y\\ を選んでいたので, 増分はちょうど \\h\\ です. \\d_i \leq -h\\ の男性は選択を変えず, 増分は \\0\\ です. その間の \\-h \< d_i \leq 0\\ の男性はタイプ \\y\\ に乗り換え, 増分は \\d_i + h\\ で, \\0\\ から \\h\\ の間です. 乗り換える男性は幅 \\h\\ の帯に入る人だけなので, \\h\\ を小さくするとその質量は \\0\\ に近づき, 乗り換えによる増分の合計は \\h\\ より速く小さくなります. よって \\G\\ の増分を \\h\\ で割ると, \\h \to 0\\ でタイプ \\y\\ を選ぶ男性の質量が残ります.
+
+[![](../../static/cetz/dzw_envelope.svg)](../../static/cetz/dzw_envelope.svg "図 7.3: U_{xy} を上げたときの最大効用の増分上: U_{xy} を h 上げたときの, タイプ x の男性の最大効用の増分 \Delta u. 下: タイプ x の男性の間での d の分布 (形は模式的). 青はもともとタイプ y を選んでいた男性で増分は h, 赤はタイプ y に乗り換える男性で増分は d + h.")
+
+図 7.3: \\U\_{xy}\\ を上げたときの最大効用の増分
+
+*注:* 上: \\U\_{xy}\\ を \\h\\ 上げたときの, タイプ \\x\\ の男性の最大効用の増分 \\\Delta u\\. 下: タイプ \\x\\ の男性の間での \\d\\ の分布 (形は模式的). 青はもともとタイプ \\y\\ を選んでいた男性で増分は \\h\\, 赤はタイプ \\y\\ に乗り換える男性で増分は \\d + h\\.
+
 **定義 7.6 (集計均衡 ([Galichon et al. 2019](#ref-galichon2019)))** \\\left(\mu\_{xy}, U\_{xy}, V\_{xy}\right)\\ が集計均衡であるとは,
 
 1.  \\\mu\\ が内点のマッチングである (\\\mu\_{xy} \> 0\\, \\\sum_y \mu\_{xy} \< n_x\\, \\\sum_x \mu\_{xy} \< m_y\\)
@@ -219,9 +227,9 @@ TU マッチングの均衡は, 誰と誰が結婚するかだけでなく, 各�
 
 条件2 (\\D\_{xy}\left(U\_{xy}, V\_{xy}\right) = 0\\) はフロンティア上の1点を指定する条件なので, フロンティアを1次元でパラメトライズすればこの制約は自動的に満たせます. Galichon et al. ([2019](#ref-galichon2019)) はそのパラメータとして **wedge** \\W\_{xy} = U\_{xy} - V\_{xy}\\, すなわち夫婦の効用の差を使います. 実際, \\v = u - w\\ と書いて平行移動不変性 [式 eq-dist-translation](#eq-dist-translation) を \\a = u\\ で使うと \\D\_{xy}\left(u, u - w\right) = u + D\_{xy}\left(0, -w\right)\\ となり, これは \\u\\ について狭義増加なので, \\0\\ にする \\u\\ はちょうど1つです. 同様に \\u = v + w\\ と書いて \\a = v\\ とおけば \\D\_{xy}\left(v + w, v\right) = v + D\_{xy}\left(w, 0\right)\\ なので, \\D\_{xy}\left(u, v\right) = 0\\ かつ \\u - v = w\\ を満たす \\\left(u, v\right)\\ は一意で, \\ \mathcal{U}\_{xy}\left(w\right) = -D\_{xy}\left(0, -w\right), \qquad \mathcal{V}\_{xy}\left(w\right) = -D\_{xy}\left(w, 0\right) \tag{7.8}\\ と閉形式で書けます (\\\mathcal{U}\_{xy}\\ は非減少, \\\mathcal{V}\_{xy}\\ は非増加). 図で見ると, wedge \\w\\ を動かすことはフロンティア上を滑ることに対応し, \\w\\ が大きいほど男性に有利な点が選ばれます.
 
-[![](../../static/cetz/itu_wedge.svg)](../../static/cetz/itu_wedge.svg "図 7.3: wedge によるパラメトライズ傾き 1 の直線 v = u - w とフロンティアの交点 (赤い点) が \left(\mathcal{U}_{xy}\left(w\right), \mathcal{V}_{xy}\left(w\right)\right) である. w' > w のように wedge を大きくすると, 男性に有利な点に移る. [@galichon2019] にもとづく.")
+[![](../../static/cetz/itu_wedge.svg)](../../static/cetz/itu_wedge.svg "図 7.4: wedge によるパラメトライズ傾き 1 の直線 v = u - w とフロンティアの交点 (赤い点) が \left(\mathcal{U}_{xy}\left(w\right), \mathcal{V}_{xy}\left(w\right)\right) である. w' > w のように wedge を大きくすると, 男性に有利な点に移る. [@galichon2019] にもとづく.")
 
-図 7.3: wedge によるパラメトライズ
+図 7.4: wedge によるパラメトライズ
 
 *注:* 傾き \\1\\ の直線 \\v = u - w\\ とフロンティアの交点 (赤い点) が \\\left(\mathcal{U}\_{xy}\left(w\right), \mathcal{V}\_{xy}\left(w\right)\right)\\ である. \\w' \> w\\ のように wedge を大きくすると, 男性に有利な点に移る. ([Galichon et al. 2019](#ref-galichon2019)) にもとづく.
 
