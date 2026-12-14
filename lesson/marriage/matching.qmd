@@ -383,6 +383,10 @@ H\left(V\right) = \sum_{y} m_y\, \mathbb{E}\left[\max_{x \in \mathcal{X}_0}\left
 $$
 と定義します. Daly–Zachary–Williams の定理 [@williams1977] により, タイプ $y$ の相手を望むタイプ $x$ の男性の質量は $\partial G / \partial U_{xy}$, その逆は $\partial H / \partial V_{xy}$ です. ショックが第一種極値分布なら, $G$ は対数和 (log-sum) の形になり, それを $U_{xy}$ で微分するとロジットの選択確率が得られます. これは @sec-frictionless で見る対数和 @eq-logsum と選択確率 @eq-logit の関係そのものです.
 
+直感は包絡線定理です (@fig-dzw-envelope). タイプ $x$ の男性 $i$ がタイプ $y$ の相手から得る効用と, 他で最良の選択肢から得る効用の差を $d_i$ とすると, $U_{xy}$ を $h$ 上げたときの最大効用の増分は $d_i$ で決まります. $d_i > 0$ の男性はもともとタイプ $y$ を選んでいたので, 増分はちょうど $h$ です. $d_i \leq -h$ の男性は選択を変えず, 増分は $0$ です. その間の $-h < d_i \leq 0$ の男性はタイプ $y$ に乗り換え, 増分は $d_i + h$ で, $0$ から $h$ の間です. 乗り換える男性は幅 $h$ の帯に入る人だけなので, $h$ を小さくするとその質量は $0$ に近づき, 乗り換えによる増分の合計は $h$ より速く小さくなります. よって $G$ の増分を $h$ で割ると, $h \to 0$ でタイプ $y$ を選ぶ男性の質量が残ります.
+
+![$U_{xy}$ を上げたときの最大効用の増分](/static/cetz/dzw_envelope.svg){#fig-dzw-envelope fig-align="center" fig-notes="上: $U_{xy}$ を $h$ 上げたときの, タイプ $x$ の男性の最大効用の増分 $\Delta u$. 下: タイプ $x$ の男性の間での $d$ の分布 (形は模式的). 青はもともとタイプ $y$ を選んでいた男性で増分は $h$, 赤はタイプ $y$ に乗り換える男性で増分は $d + h$."}
+
 ::: {#def-aggregate-equilibrium}
 
 ## 集計均衡 [@galichon2019]
