@@ -342,7 +342,7 @@ Greenwood et al. ([2023](#ref-greenwood2023)) は Kuznets ([1957](#ref-kuznets19
 
 **Step 7–8 (\\\nu\\, \\\beta\\): 家事.** 家事労働 \\h\\ の一階条件は \\ \beta \varepsilon^{1-\nu} \left(1-\theta\right)\left(\theta d^{\sigma} + \left(1-\theta\right)\left(h + \chi k\right)^{\sigma}\right)^{\frac{1-\nu-\sigma}{\sigma}} \left(h + \chi k\right)^{\sigma - 1} = \delta l^{-\lambda}. \tag{9.5}\\ 2時点の比 \\ \left(\frac{\theta d\_{2020}^\sigma + \left(1 - \theta\right)\left(h\_{2020} + \chi\_{2020} k\_{2020}\right)^{\sigma}}{\theta d\_{1880}^{\sigma} + \left(1 - \theta\right)\left(h\_{1880} + \chi\_{1880} k\_{1880}\right)^{\sigma}}\right)^{\frac{1-\nu-\sigma}{\sigma}} \left(\frac{h\_{2020} + \chi\_{2020} k\_{2020}}{h\_{1880} + \chi\_{1880} k\_{1880}}\right)^{\sigma - 1} = \left(\frac{l\_{2020}}{l\_{1880}}\right)^{-\lambda} \\ から \\\nu\\ が, 1880年の水準から \\\beta\\ が求まります.
 
-**外側のループ.** 残った \\\left(\alpha, q\_{1880}\right)\\ は, 独身者の市場労働時間と家事労働時間 (1880, 2020) をターゲットに \\ \min\_{\alpha, q\_{1880}} \sum\_{i} \left(\frac{\mathcal{D}\_i - \mathcal{M}\_{i}\left(\alpha, q\_{1880}\right)}{\mathcal{D}\_i}\right) \\ を最小化して決めます. 有配偶者側のモーメント (出生率, 教育, 時間配分) は内側のループの構成上, データと完全に一致します ([表 tbl-greenwood2023-table5-3](#tbl-greenwood2023-table5-3)).
+**外側のループ.** 残った \\\left(\alpha, q\_{1880}\right)\\ は, 独身者の時間配分 (市場労働時間, 家事労働時間, 余暇; 1880, 2020) をターゲットに \\ \min\_{\alpha, q\_{1880}} \sum\_{i} \left(\frac{\mathcal{D}\_i - \mathcal{M}\_{i}\left(\alpha, q\_{1880}\right)}{\mathcal{D}\_i}\right)^2 \\ を最小化して決めます. 有配偶者側のモーメント (出生率, 教育, 時間配分) は内側のループの構成上, データと完全に一致します ([表 tbl-greenwood2023-table5-3](#tbl-greenwood2023-table5-3)).
 
 [![](../../static/img/article/greenwood2023/table5_3.svg)](../../static/img/article/greenwood2023/table5_3.svg "表 9.1: Results, data and model. Table 5.3 of @greenwood2023")
 
@@ -358,17 +358,17 @@ Greenwood et al. ([2023](#ref-greenwood2023)) は Kuznets ([1957](#ref-kuznets19
 
 1880年から2020年への変化を駆動する力として, 論文は3つに注目します.
 
-1.  全体的な技術革新 (neutral technological progress, \\Z\\)
-2.  スキル偏向的な技術革新 (skill-biased technological progress, \\X\\)
+1.  全体的な技術革新 (neutral technological progress, \\\mathrm{z}\\)
+2.  スキル偏向的な技術革新 (skill-biased technological progress, \\\mathrm{x}\\)
 3.  家庭内生産用耐久財の価格低下 (\\p\\)
 
-技術革新をモデル化するため, brawn 労働 \\U\\ と brain 労働 \\V\\ を CES で束ねる代表的企業を導入します. \\ \max\_{U, V} Z\left(\left(1-\omega\right)U^{\iota} + \omega X V^{\iota}\right)^{\frac{1}{\iota}} - u U - v V. \\ 一階条件から, 大卒プレミアム \\q\\ は \\ q = \frac{v}{u} = \frac{\omega X}{1-\omega} \left(\frac{V}{U}\right)^{\iota-1} = \frac{\omega X}{1-\omega} \left(\frac{s}{1-s}\right)^{\iota-1} \tag{9.7}\\ と書けます (最後の等式は, 総労働時間を \\T\\ として \\U = \left(1 - s\right)T\\, \\V = sT\\ を代入したものです). CES のパラメータ \\\left(\omega, \iota\right)\\ は Acemoglu and Autor ([2011](#ref-acemoglu2011)) の値を使い, [式 eq-college-premium](#eq-college-premium) から各時点の \\X\\ が, brawn 労働の一階条件から \\Z\\ が逆算できます ([表 tbl-greenwood2023-table6-1](#tbl-greenwood2023-table6-1)). この表と以下の図では, 論文の表記に従って \\X\\, \\Z\\ が \\x\\, \\z\\ と書かれています.
+技術革新をモデル化するため, brawn 労働 \\\mathrm{u}\\ と brain 労働 \\\mathrm{v}\\ を CES で束ねる代表的企業を導入します. 論文に従い, 経済全体の労働量は立体の \\\mathrm{u}\\, \\\mathrm{v}\\ で書き, 斜体の賃金 \\u\\, \\v\\ と区別します. \\ \max\_{\mathrm{u}, \mathrm{v}} \mathrm{z}\left(\left(1-\omega\right)\mathrm{u}^{\iota} + \omega \mathrm{x} \mathrm{v}^{\iota}\right)^{\frac{1}{\iota}} - u \mathrm{u} - v \mathrm{v}. \\ 一階条件から, 大卒プレミアム \\q\\ は \\ q = \frac{v}{u} = \frac{\omega \mathrm{x}}{1-\omega} \left(\frac{\mathrm{v}}{\mathrm{u}}\right)^{\iota-1} = \frac{\omega \mathrm{x}}{1-\omega} \left(\frac{s}{1-s}\right)^{\iota-1} \tag{9.7}\\ と書けます (最後の等式は, 総労働時間を \\\mathrm{t}\\ として \\\mathrm{u} = \left(1 - s\right)\mathrm{t}\\, \\\mathrm{v} = s\mathrm{t}\\ を代入したものです). CES のパラメータ \\\left(\omega, \iota\right)\\ は Acemoglu and Autor ([2011](#ref-acemoglu2011)) の値を使い, [式 eq-college-premium](#eq-college-premium) から各時点の \\\mathrm{x}\\ が, brawn 労働の一階条件から \\\mathrm{z}\\ が逆算できます ([表 tbl-greenwood2023-table6-1](#tbl-greenwood2023-table6-1)).
 
 [![](../../static/img/article/greenwood2023/table6_1.svg)](../../static/img/article/greenwood2023/table6_1.svg "表 9.3: Technology parameter values. Table 6.1 of @greenwood2023")
 
 表 9.3: Technology parameter values. Table 6.1 of Greenwood et al. ([2023](#ref-greenwood2023))
 
-3つの駆動力を \\Z_t = Z\_{1880} e^{\Delta Z\left(t-1880\right)}\\, \\X_t = X\_{1880} e^{\Delta X\left(t-1880\right)}\\, \\p_t = p\_{1880} e^{\Delta p\left(t-1880\right)}\\ と指数的に動かし, モデルに1880年から2020年までの移行経路を生成させます.
+3つの駆動力を \\\mathrm{z}\_t = \mathrm{z}\_{1880} e^{\Delta \mathrm{z}\left(t-1880\right)}\\, \\\mathrm{x}\_t = \mathrm{x}\_{1880} e^{\Delta \mathrm{x}\left(t-1880\right)}\\, \\p_t = p\_{1880} e^{\Delta p\left(t-1880\right)}\\ と指数的に動かし, モデルに1880年から2020年までの移行経路を生成させます.
 
 [![](../../static/img/article/greenwood2023/fig6_1.svg)](../../static/img/article/greenwood2023/fig6_1.svg "図 9.21: Transitional dynamics: fertility, schooling, and marriage@greenwood2023 の Figure 6.1.")
 
@@ -380,7 +380,7 @@ Greenwood et al. ([2023](#ref-greenwood2023)) は Kuznets ([1957](#ref-kuznets19
 
 では, どの駆動力がどの事実を担っているのでしょうか. 反実仮想で1つずつ止めてみます.
 
-**スキル偏向的な技術革新 \\X\\ を止めると.**
+**スキル偏向的な技術革新 \\\mathrm{x}\\ を止めると.**
 
 [![](../../static/img/article/greenwood2023/fig6_2.svg)](../../static/img/article/greenwood2023/fig6_2.svg "図 9.22: Comparative dynamics: fertility and schooling@greenwood2023 の Figure 6.2.")
 
@@ -388,7 +388,7 @@ Greenwood et al. ([2023](#ref-greenwood2023)) は Kuznets ([1957](#ref-kuznets19
 
 *出典:* Greenwood et al. ([2023](#ref-greenwood2023)) の Figure 6.2.
 
-大卒プレミアムが上昇しない世界 ([図 fig-greenwood2023-fig6-2](#fig-greenwood2023-fig6-2)) では, 出生率は高止まりし, 大卒者の割合も増えません. 教育のリターンが低いままなので, 親は子どもの「質」ではなく「数」に投資し続けるからです. 出生率の低下と教育の拡大が, quantity-quality トレードオフを通じて同じ1つの力 (\\X\\) から出ていることが分かります.
+大卒プレミアムが上昇しない世界 ([図 fig-greenwood2023-fig6-2](#fig-greenwood2023-fig6-2)) では, 出生率は高止まりし, 大卒者の割合も増えません. 教育のリターンが低いままなので, 親は子どもの「質」ではなく「数」に投資し続けるからです. 出生率の低下と教育の拡大が, quantity-quality トレードオフを通じて同じ1つの力 (\\\mathrm{x}\\) から出ていることが分かります.
 
 **耐久財価格 \\p\\ の低下を止めると.**
 
@@ -412,7 +412,7 @@ Greenwood et al. ([2023](#ref-greenwood2023)) は Kuznets ([1957](#ref-kuznets19
 
 6つの Kuznets facts は, 実質的に2つの駆動力に整理されます.
 
-**スキル偏向的な技術革新** (\\X\\: 大卒プレミアムの上昇)
+**スキル偏向的な技術革新** (\\\mathrm{x}\\: 大卒プレミアムの上昇)
 
 - 高学歴者の増加 (⑤) とホワイトカラーへの転換 (⑥) を直接駆動する
 - Quantity-quality トレードオフを通じて, 出生率の低下 (②) と世帯サイズの縮小 (④) を駆動する
